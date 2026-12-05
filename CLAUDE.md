@@ -6,11 +6,11 @@ React 19 + Vite, HashRouter, deployed to Cloudflare Pages on push to `main`
 The reference library (`b-gowland/ai-risk-kb`) and the Governance Baseline
 (`b-gowland/ai-risk-baseline`) were retired on 28 Nov 2026; their pages redirect.
 
-Start with [`docs/STATUS.md`](docs/STATUS.md) for where things stand and
-what is open, then [`ARCHITECTURE.md`](ARCHITECTURE.md) and
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for how it works and the rules.
-[`docs/OPERATING_MODEL.md`](docs/OPERATING_MODEL.md) covers how work is run
-across the four sites and the standards they share.
+Start with [`ARCHITECTURE.md`](ARCHITECTURE.md) for how it works and
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for the rules. **This repo is public:**
+planning, strategy, status, outreach, budgets and anything naming a person
+live in the owner's private working repo, never here (decided 28 Nov and
+6 Dec 2026; `scripts/public-guard.mjs` checks it in CI).
 
 ## Before you push
 
@@ -41,6 +41,7 @@ scenario branches or endings, also read `npm run joins`.
 - **Hosting:** don't change hosting, DNS or Cloudflare settings. List the change
   for the owner to make. The sites are on Cloudflare Pages; `public/_headers`
   and `public/404.html` are part of that and must stay in the build.
-- **Keep work in the repo.** Cloud containers can be rebuilt and lose anything
-  not pushed (this happened in November 2026). Commit plans and reviews to
-  `docs/`, not to scratch files.
+- **Keep work in a repo, but the right one.** Cloud containers can be rebuilt
+  and lose anything not pushed (this happened in November 2026). Push code and
+  public docs here. Plans, reviews and status go to the owner's private working
+  repo, not to `docs/` and not to scratch files.

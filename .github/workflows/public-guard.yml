@@ -1,0 +1,18 @@
+name: Public repo guard
+
+# Fails if planning, strategy, outreach or budget material lands in this public repo (6 Dec 2026).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/public-guard.mjs
