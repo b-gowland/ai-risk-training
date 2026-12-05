@@ -1,0 +1,70 @@
+name: Merge Dependabot updates
+
+# Once a week, merge Dependabot's minor and patch updates whose checks are all green (added 5 Dec 2026;
+# replaces the Claude upkeep routine, which couldn't reach GitHub). Major updates, unknown update types,
+# and anything with a failing, pending or missing check are left open for a person, with a note in the log.
+# Merges made with this workflow's token don't start other workflows, so afterwards it starts the
+# test-and-deploy runs itself; their results show on main as usual.
+
+on:
+  schedule:
+    - cron: "17 22 * * 2"   # Wednesday 9:17am Sydney time (AEDT), after Monday's Dependabot run has had its checks
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: dependabot-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Merge green minor and patch updates
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          merged=0
+          for n in $(gh api "repos/$REPO/pulls?state=open&per_page=50" --jq '.[] | select(.user.login == "dependabot[bot]") | .number'); do
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            sha=$(jq -r .head.sha <<<"$pr"); title=$(jq -r .title <<<"$pr")
+            msg=$(gh api "repos/$REPO/commits/$sha" --jq .commit.message)
+            if grep -q 'version-update:semver-major' <<<"$msg"; then
+              echo "::notice::#$n is a major update; left for review: $title"; continue
+            fi
+            if ! grep -Eq 'version-update:semver-(minor|patch)' <<<"$msg"; then
+              echo "::notice::#$n has no recognisable update type; left for review: $title"; continue
+            fi
+            runs=$(gh api "repos/$REPO/commits/$sha/check-runs?per_page=100")
+            total=$(jq '.check_runs | length' <<<"$runs")
+            pending=$(jq '[.check_runs[] | select(.status != "completed")] | length' <<<"$runs")
+            bad=$(jq '[.check_runs[] | select(.status == "completed" and ((.conclusion // "") | IN("success", "skipped", "neutral") | not))] | length' <<<"$runs")
+            if [ "$total" -eq 0 ] || [ "$pending" -gt 0 ] || [ "$bad" -gt 0 ]; then
+              echo "::notice::#$n checks not all green ($total runs, $pending pending, $bad not passed); left: $title"; continue
+            fi
+            if gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$sha" >/dev/null 2>&1; then
+              echo "Merged #$n: $title"; merged=$((merged + 1))
+            else
+              echo "::warning::#$n could not be merged (probably out of date after an earlier merge; Dependabot will rebase it): $title"
+            fi
+          done
+          echo "Merged $merged update(s)."
+          echo "merged=$merged" >> "$GITHUB_OUTPUT"
+
+      - name: Start the tests and deploy on main
+        if: steps.merge.outputs.merged != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for wf in deploy.yml; do
+            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main && echo "Started $wf on main"
+          done
