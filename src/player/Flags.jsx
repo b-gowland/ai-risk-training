@@ -1,7 +1,7 @@
 // Flags — "what makes you pause", before the choices (27 Nov 2026).
 //
 // Ported from the commercial module's evidence-flagging step, which the free
-// product review (docs/PRODUCT_REVIEW.md §2) had listed as a trial. Tapping
+// product review (kept privately) had listed as a trial. Tapping
 // details before choosing is a small forcing step: it asks the player to look
 // at the evidence before acting on the feeling. After the choice, the reveal
 // separates the warning signs from the details that settle nothing either
