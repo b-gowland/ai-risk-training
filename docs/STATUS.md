@@ -83,7 +83,7 @@ The working plan is `docs/PLAN.md` (what to do, in order) and
 
 | When | What |
 |---|---|
-| Overdue (was 29 Oct) | **Good Things Australia.** Follow up with Linda Wortel directly (not the no-reply address). They were reviewing the cards for Digital Mentors. Offer printed cards or a 15-minute walkthrough. |
+| Overdue (was 29 Oct) | **Good Things Australia.** Follow up with our named contact directly (not the no-reply address; contact details are kept privately). They were reviewing the cards for Digital Mentors. Offer printed cards or a 15-minute walkthrough. |
 | Now | **Search Console and Bing.** The sites returned errors for about three weeks. Request indexing for the three home pages and resubmit the sitemaps; then compare indexed pages with the 7 on 12 Oct. |
 | Dropped | Organic LinkedIn posting: repeated posts drew little response. Paid seed traffic and published findings replace it (see `docs/STRATEGY.md`). |
 
