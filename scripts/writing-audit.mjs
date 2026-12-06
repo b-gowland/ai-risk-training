@@ -37,7 +37,7 @@ const clean = (s) => s.replace(/^[^<]*?\}\s*>\s*/, '').replace(/&rsquo;|&#8217;/
 // and removed until nothing changes, so a nested or split tag can't survive
 // one pass (CodeQL, 6 Dec 2026). This only reads our own files for the
 // wording audit; nothing here is shown to visitors.
-const NOT_WORDING = /<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|\{\/\*[\s\S]*?\*\/\}|<!--[\s\S]*?-->/gi;
+const NOT_WORDING = /<script\b[\s\S]*?<\/script\b[^>]*>|<style\b[\s\S]*?<\/style\b[^>]*>|\{\/\*[\s\S]*?\*\/\}|<!--[\s\S]*?-->/gi;
 function withoutNonWording(src) {
   let out = src;
   for (let prev = null; prev !== out;) { prev = out; out = out.replace(NOT_WORDING, ''); }
