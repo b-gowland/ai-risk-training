@@ -18,7 +18,8 @@
     "joins": "node scripts/branch-joins.mjs",
     "og": "node scripts/render-og.mjs",
     "review-pack": "node scripts/review-pack.mjs",
-    "build:study": "vite build --config vite.study.config.js"
+    "build:study": "vite build --config vite.study.config.js",
+    "writing": "node scripts/writing-audit.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

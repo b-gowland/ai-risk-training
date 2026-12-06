@@ -46,6 +46,8 @@ jobs:
         run: node scripts/route-audit.mjs
       - name: Scenario audit — every registered scenario
         run: node scripts/scenario-audit.mjs
+      - name: Writing standard (warnings only)
+        run: npm run writing
       - name: SCORM adapter check
         run: npm run test:scorm
       - run: npm run build
