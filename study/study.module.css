@@ -1,0 +1,24 @@
+/* Study page layout. Colours, type and spacing come from the app's tokens in
+   src/index.css; nothing here sets a colour of its own. */
+.wrap { max-width: 44rem; margin: 0 auto; padding: var(--sp-4) var(--sp-4) var(--sp-6); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2);
+  border-bottom: 1px solid var(--ink); padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); }
+.brand, .progress { font-family: var(--display); font-size: var(--t-sm); color: var(--ink-soft); margin: 0; }
+.preview { flex-basis: 100%; margin: 0; font-family: var(--display); font-size: var(--t-sm); color: var(--ink); }
+.h2 { font-family: var(--display); font-size: var(--t-base); margin: var(--sp-4) 0 var(--sp-2); }
+.caseTitle { font-family: var(--display); font-size: 1.375rem; line-height: 1.3; margin: 0 0 var(--sp-3); }
+.fieldset { border: 0; padding: 0; margin: var(--sp-4) 0; }
+.legend { display: block; font-family: var(--display); font-weight: 600; margin-bottom: var(--sp-2); }
+.option { display: flex; gap: var(--sp-2); align-items: flex-start; min-height: 44px; padding: var(--sp-2);
+  border: 1px solid var(--ink-faint); border-radius: 4px; margin-bottom: var(--sp-2); cursor: pointer;
+  font-size: var(--t-read); line-height: 1.4; }
+.option input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; flex: none; }
+.agree { display: flex; gap: var(--sp-2); align-items: flex-start; margin: var(--sp-4) 0; font-weight: 600; }
+.agree input { width: 1.25rem; height: 1.25rem; flex: none; margin-top: 0.15rem; }
+.textLabel { display: block; margin: var(--sp-4) 0; }
+.textLabel textarea { width: 100%; font: inherit; font-size: var(--t-base); padding: var(--sp-2);
+  border: 1px solid var(--ink-faint); border-radius: 4px; }
+.optional { font-weight: 400; color: var(--ink-soft); }
+.note { color: var(--ink-soft); }
+.reveal { border-left: 3px solid var(--ink); padding-left: var(--sp-3); margin: var(--sp-4) 0; }
+.pre { white-space: pre-wrap; font-size: 0.8125rem; background: var(--ground-sunk); padding: var(--sp-3); overflow-x: auto; }

@@ -1,0 +1,11 @@
+# The study's own Cloudflare Pages project. Separate from the public app
+# (project ai-risk-app): different project, no analytics, noindex.
+name = "airp-study"
+pages_build_output_dir = "../dist-study"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "airp-study"
+# Paste the id that `npx wrangler d1 create airp-study` prints.
+database_id = "REPLACE_WITH_DATABASE_ID"

@@ -35,3 +35,4 @@ review-pack/
 
 # Cloudflare local emulator state (wrangler pages dev)
 .wrangler/
+dist-study

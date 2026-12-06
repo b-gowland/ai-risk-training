@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: false,
-    include: ['src/**/*.test.{js,jsx}'],
+    include: ['src/**/*.test.{js,jsx}', 'study/**/*.test.{js,jsx}'],
     setupFiles: ['src/__tests__/setup.js'],
   },
 });
