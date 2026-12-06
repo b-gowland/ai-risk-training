@@ -18,7 +18,7 @@ Validate with `npm run audit` (all registered) or
 export const scenario = {
   id:          `f2-shadow-ai`,      // matches the filename
   door:        `work`,              // 'home' | 'work' — situational, not identity
-  title:       `The Shortcut`,
+  title:       `Pasting client work into a free AI tool`,
   shelfLine:   `A colleague tells you to paste the client brief into a free AI tool.`,
   question:    `Can I paste work documents into a free AI tool?`, // what someone would search; `tell` answers it
   scene:       `desk-casual`,       // optional; must exist as public/scenes/<key>.webp

@@ -102,7 +102,7 @@ export function checkHook(t) {
 
 // Verbs a reader can act on. An ending should contain one as an instruction:
 // at the start of a sentence or clause, or after "when/if …,".
-const ACTION = '(?:hang up|call|ring|check|ask|look|say|send|report|open|save|tell|agree|stop|wait|pause|read|find out|note|raise|use|put|keep|go|scan|search|compare|confirm|write|request)';
+const ACTION = '(?:hang up|call|ring|check|ask|look|say|send|report|open|save|tell|agree|stop|wait|pause|read|find out|note|raise|use|put|keep|go|scan|search|compare|confirm|write|request|run)';
 const ACTION_AT_START = new RegExp(`(?:^|[.!?:;]\\s+|,\\s+(?:then\\s+)?|\\bthen\\s+)${ACTION}\\b`, 'i');
 
 export function isMaxim(t) {

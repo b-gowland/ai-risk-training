@@ -1,4 +1,4 @@
-// f1-automation-bias.js — Trust the Machine
+// f1-automation-bias.js — The AI says the scan is normal
 // At Work. Migrated to the four-beat schema (FREE_PRODUCT §4) July 2026.
 // Perspective: the radiologist reading scan 75 of the day — a staff decision
 // about whether to exercise judgement against a confident AI, under real time
@@ -19,12 +19,12 @@ export const scenario = {
   id: `f1-automation-bias`,
   door: `work`,
   risk_ref: `F1`,
-  title: `Trust the Machine`,
-  shelfLine: `The AI flags the scan as normal. Your own eye caught something. You have six more to read.`,
+  title: `The AI says the scan is normal`,
+  shelfLine: `The AI marks a scan normal at 91% confidence, but something in it caught your eye.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `Should I trust an AI result over my own judgement?`,
-  hook: `The AI says the scan is normal, 91% confidence. Your eye caught something. You have six more to read.`,
+  hook: `The AI has overruled you three times this week, rightly each time, and now it calls this scan normal.`,
   scene: `xray-ai`,
   determinacy: `clean`,
 
@@ -275,7 +275,7 @@ export const scenario = {
     },
 
     outcome_warn: {
-      heading: `Handled, but the fix stopped at the person`,
+      heading: `The fix stopped at the person`,
       tone: `warn`,
       score: 35,
       reaction: `"I'll be more careful" and "more training" both feel responsible. Both put the problem in the person, not the screen that nudged them.`,

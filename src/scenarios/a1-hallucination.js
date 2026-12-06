@@ -1,4 +1,4 @@
-// a1-hallucination.js — Confident and Wrong
+// a1-hallucination.js — Your AI briefing cited a fake regulation
 // At Work. Migrated to the four-beat schema (FREE_PRODUCT §4) July 2026.
 // Perspective: the person whose name is on the briefing, not the person who
 // rolled the tool out. Decision tree carried from the business_user tree;
@@ -12,12 +12,12 @@ export const scenario = {
   id: `a1-hallucination`,
   door: `work`,
   risk_ref: `A1`,
-  title: `Confident and Wrong`,
+  title: `Your AI briefing cited a fake regulation`,
   shelfLine: `A client can't find one of the regulations your AI-drafted briefing cited.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `How do I know if an AI-written report made up its sources?`,
-  hook: `A client is on the phone. One of the regulations your briefing cited doesn't exist.`,
+  hook: `A client is on the phone, asking about a regulation your AI-drafted briefing cited that doesn't exist.`,
   scene: `document-error`,
   determinacy: `clean`,
 
@@ -196,7 +196,7 @@ export const scenario = {
 
   outcomes: {
     outcome_great: {
-      heading: `Owned, fixed, and the hole got closed`,
+      heading: `You owned it and the hole got closed`,
       tone: `good`,
       score: 100,
       reaction: `Owning an AI error to a client is uncomfortable. It's also the only version of this that keeps them.`,
@@ -287,5 +287,5 @@ export const scenario = {
       context: `The difference between the best and worst endings was how quickly someone said "this is wrong" out loud.` },
   ],
 
-  tell: `An AI citation that looks right hasn't been checked. A real source is one you've opened yourself.`,
+  tell: `Before you send anything that cites a law or regulation an AI found, open the source yourself and find the words.`,
 };

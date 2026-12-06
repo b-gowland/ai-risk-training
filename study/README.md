@@ -13,7 +13,7 @@ or third-party script. The public app gains no tracking from it.
 1. **Consent** (`CONSENT` in `questions.js`): who runs it, what's stored, how
    long it's kept, how to withdraw.
 2. **Question 1, before the scenario:** one of two matched cases (A or B).
-3. **The scenario** *Is That Really Mum?*, played in the real player (engine,
+3. **The scenario** *Mum calls asking for money* (formerly *Is That Really Mum?*), played in the real player (engine,
    setup, decisions and debrief from `src/`), without the Close screen.
 4. **What it teaches:** the scenario's debrief frame and its tell.
 5. **Question 2, after:** the other matched case.

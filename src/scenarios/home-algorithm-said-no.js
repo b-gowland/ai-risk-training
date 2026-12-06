@@ -1,4 +1,4 @@
-// home-algorithm-said-no.js — The Algorithm Said No
+// home-algorithm-said-no.js — Your job application, rejected automatically
 // At Home. Four-beat schema (FREE_PRODUCT §4). Built from the everyday-p3
 // employment-screening scenario, July 2026.
 // Perspective: a job applicant rejected by an automated screening tool before
@@ -24,12 +24,12 @@ export const scenario = {
   id: `home-algorithm-said-no`,
   door: `home`,
   risk_ref: `E1`,
-  title: `The Algorithm Said No`,
-  shelfLine: `An automated system rejected you before a human saw your application. You're qualified.`,
+  title: `Your job application, rejected automatically`,
+  shelfLine: `An automated system rejected your job application before anyone read it, though you met every requirement in the ad.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `What can I do if an automated system rejected my job application?`,
-  hook: `You met every requirement. An automated system rejected you before a human saw your name.`,
+  hook: `Your application met every requirement in the ad, and was rejected before any person could have read it.`,
   scene: `rejection-email`,
   determinacy: `clean`,
 
@@ -234,7 +234,7 @@ export const scenario = {
 
   outcomes: {
     outcome_systemic: {
-      heading: `Challenged it, and fixed it for the next person`,
+      heading: `Your challenge fixed it for the next person`,
       tone: `good`,
       score: 100,
       reaction: `Asking why takes nerve when no human signed the rejection. Turning your interview into a fix for everyone after you is rarer.`,
@@ -270,7 +270,7 @@ export const scenario = {
     },
 
     outcome_silent: {
-      heading: `Learned it, kept it`,
+      heading: `You learned it and kept it to yourself`,
       tone: `warn`,
       score: 40,
       reaction: `"AI hiring is dodgy" feels like saying something. It leaves the listener wary but no better able to act.`,

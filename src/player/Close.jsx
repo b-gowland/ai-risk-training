@@ -246,7 +246,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
         <div className={s.closeFoot}>
           <button type="button" className={s.secondary} onClick={onReplay}>Play it differently</button>
           <Link className={s.secondaryLink} to="/about">
-            Where to go next
+            See where to go next
           </Link>
         </div>
       </div>

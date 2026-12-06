@@ -35,7 +35,7 @@ describe('privacy claims match what the code sends', () => {
       fireEvent.click(opts[0]);
       fireEvent.click(screen.getByRole('button', { name: 'Keep going' }));
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Go on' }));
+    fireEvent.click(screen.getByRole('button', { name: 'See the takeaway' }));
     fireEvent.click(screen.getByRole('button', { name: sc.recall.options[0].label }));
 
     const labels = Object.values(sc.nodes).flatMap((n) => n.decision.choices.map((c) => c.label));

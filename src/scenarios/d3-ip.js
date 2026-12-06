@@ -1,4 +1,4 @@
-// d3-ip.js — Who Owns This?
+// d3-ip.js — Your AI-written code matches licensed code
 // At Work. Migrated to the four-beat schema (FREE_PRODUCT §4) July 2026.
 // Perspective: the developer who accepted an AI-suggested function that turns
 // out to match GPL-licensed source — a staff decision about disclosure and
@@ -14,12 +14,12 @@ export const scenario = {
   id: `d3-ip`,
   door: `work`,
   risk_ref: `D3`,
-  title: `Who Owns This?`,
-  shelfLine: `Legal says code you wrote with AI matches someone else's licensed code. You checked it carefully.`,
+  title: `Your AI-written code matches licensed code`,
+  shelfLine: `Legal says code you wrote with AI and shipped three months ago is almost identical to someone else's licensed code.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `Is AI-generated code safe to use in a product I sell?`,
-  hook: `Legal says code you shipped is almost identical to someone else's licensed code. You wrote it with AI.`,
+  hook: `Your code passed review and has run cleanly for three months, but now Legal asks where it came from.`,
   scene: `desk-working`,
   determinacy: `clean`,
 
@@ -189,7 +189,7 @@ export const scenario = {
 
   outcomes: {
     outcome_great: {
-      heading: `Found everywhere, and blocked for the future`,
+      heading: `Found everywhere and blocked from now on`,
       tone: `good`,
       score: 100,
       reaction: `A scan that blocks problem code, with five minutes on why it's there, is the fix people don't work around.`,
@@ -275,5 +275,5 @@ export const scenario = {
       context: `People work around checks they don't understand. Five minutes explaining the purpose stops that.` },
   ],
 
-  tell: `AI can hand you licensed code with no trace of where it came from. Review shows it works. Only a scan shows what it is.`,
+  tell: `When AI writes code you'll ship, run a licence scan on it before you merge; review only shows that it works.`,
 };

@@ -34,7 +34,7 @@ export default function Debrief({ outcome, path, onClose }) {
         </div>
 
         <button type="button" className={s.primary} onClick={onClose}>
-          Go on
+          See the takeaway
         </button>
       </div>
     </article>
