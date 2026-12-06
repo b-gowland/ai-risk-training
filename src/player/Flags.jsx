@@ -14,6 +14,7 @@ import s from './Player.module.css';
 
 export function FlagPicker({ flags, onDone }) {
   const [picked, setPicked] = useState([]);
+  const [nudged, setNudged] = useState(false);
   const toggle = (id) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -34,9 +35,22 @@ export function FlagPicker({ flags, onDone }) {
           </li>
         ))}
       </ul>
+      {/* The instruction is text, not a disabled button's label: a disabled
+          button is skipped by Tab, so keyboard and screen-reader users never
+          reached it (6 Dec 2026). The button stays focusable and says what it
+          does; pressing it with nothing chosen points back to the hint. */}
+      <p id="flags-hint" className={nudged ? s.flagHintOn : s.flagHint} aria-live="polite">
+        {nudged ? "Choose at least one first, or skip this." : "Choose at least one, or skip this."}
+      </p>
       <div className={s.flagActions}>
-        <button type="button" className={s.primary} disabled={picked.length === 0} onClick={() => onDone(picked)}>
-          {picked.length === 0 ? 'Tap at least one' : 'Now decide'}
+        <button
+          type="button"
+          className={s.primary}
+          aria-disabled={picked.length === 0}
+          aria-describedby="flags-hint"
+          onClick={() => (picked.length === 0 ? setNudged(true) : onDone(picked))}
+        >
+          Now decide
         </button>
         <button type="button" className={s.skip} onClick={() => onDone([])}>
           Skip this

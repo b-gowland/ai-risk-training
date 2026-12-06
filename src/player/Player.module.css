@@ -565,8 +565,10 @@
 }
 .flagActions .skip { margin-top: 0; }
 .flagActions .primary { width: auto; }
-.primary:disabled { opacity: 0.45; cursor: not-allowed; }
-.primary:disabled:hover { background: var(--ink); }
+.primary:disabled, .primary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.primary:disabled:hover, .primary[aria-disabled="true"]:hover { background: var(--ink); }
+.flagHint { margin: var(--sp-3) 0 var(--sp-2); font-size: var(--t-sm); color: var(--ink-soft); }
+.flagHintOn { margin: var(--sp-3) 0 var(--sp-2); font-size: var(--t-sm); color: var(--ink); font-weight: 600; }
 .flagReveal {
   margin-top: var(--sp-4);
   padding-top: var(--sp-3);
