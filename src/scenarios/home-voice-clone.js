@@ -72,19 +72,21 @@ export const scenario = {
         ],
         note: `The number that called is the one saved in your phone as Mum.`,
       },
-      // Flags (27 Nov 2026): look before you act. The reveal splits the
+      // Flags (27 Nov 2026): look before you act. `at` marks where each one is in
+      // the call (line numbers from 0, or `source` / `note`), so ticking it
+      // highlights that line; every item has one (same feedback, 6 Dec 2026). The reveal splits the
       // warning signs, which are about what is asked, from the details that
       // settle nothing, which are about how real it feels. Caller ID can be
       // faked and a cloned voice can't be told apart by ear.
       flags: {
         prompt: `Before you answer, tap anything in that call that makes you pause.`,
         items: [
-          { id: `voice`, label: `It sounds exactly like her`, matters: false },
-          { id: `deadline`, label: `A deadline: twenty minutes`, matters: true },
-          { id: `number`, label: `Her number is on the screen`, matters: false },
-          { id: `secret`, label: `"Don't tell your father"`, matters: true },
-          { id: `detail`, label: `The detail about the car park`, matters: false },
-          { id: `account`, label: `Money to an account she'll text you`, matters: true },
+          { id: `voice`, label: `It sounds exactly like her`, matters: false, at: [0, 2, 4] },
+          { id: `deadline`, label: `A deadline: twenty minutes`, matters: true, at: [7] },
+          { id: `number`, label: `Her number is on the screen`, matters: false, at: [`source`, `note`] },
+          { id: `secret`, label: `"Don't tell your father"`, matters: true, at: [5] },
+          { id: `detail`, label: `The detail about the car park`, matters: false, at: [4] },
+          { id: `account`, label: `Money to an account she'll text you`, matters: true, at: [7] },
         ],
         signsHead: `The warning signs`,
         neutralHead: `What settles nothing either way`,

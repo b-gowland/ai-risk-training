@@ -9,25 +9,27 @@ const s = {
     maxWidth: 640,
     margin: '0 auto',
     padding: '40px 24px 64px',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
+    fontFamily: 'var(--body)',
     lineHeight: 1.75,
-    color: '#1a1714',
+    color: 'var(--ink)',
   },
   back: {
-    display: 'inline-block',
+    display: 'inline-flex',
+    alignItems: 'center',
+    minHeight: 44,
     marginBottom: 32,
-    fontSize: 13,
-    color: '#6b6763',
+    fontSize: 16,
+    color: 'var(--muted)',
     textDecoration: 'none',
   },
-  h1: { fontSize: 26, fontWeight: 700, marginBottom: 8, color: '#1a1714' },
-  h2: { fontSize: 17, fontWeight: 600, marginTop: 36, marginBottom: 8, color: '#1a1714' },
-  p:  { marginBottom: 14, fontSize: 15, color: '#2e2b27' },
+  h1: { fontSize: 26, fontWeight: 700, marginBottom: 8, color: 'var(--ink)' },
+  h2: { fontSize: 17, fontWeight: 600, marginTop: 36, marginBottom: 8, color: 'var(--ink)' },
+  p:  { marginBottom: 14, fontSize: 17, color: 'var(--ink-2)' },
   ul: { paddingLeft: 20, marginBottom: 14 },
-  li: { fontSize: 15, color: '#2e2b27', marginBottom: 6 },
-  strong: { fontWeight: 600, color: '#1a1714' },
-  a:  { color: '#c4712a', textDecoration: 'underline' },
-  divider: { border: 'none', borderTop: '1px solid #e4dfd6', margin: '28px 0' },
+  li: { fontSize: 17, color: 'var(--ink-2)', marginBottom: 6 },
+  strong: { fontWeight: 600, color: 'var(--ink)' },
+  a:  { color: 'var(--ink)', textDecoration: 'underline' },
+  divider: { border: 'none', borderTop: '1px solid var(--rule)', margin: '28px 0' },
 };
 
 export function Privacy() {
@@ -111,6 +113,7 @@ export function Privacy() {
       <hr style={s.divider}/>
       <h2 style={s.h2}>Cookies and consent</h2>
       <p style={s.p}>This site sets no analytics cookies and does not create persistent visitor identifiers. It therefore does not show an analytics-cookie consent banner. You can inspect your browser's storage at any time.</p>
+      <p style={s.p}>If you change the text size, your browser remembers your choice on this device so the next page opens at the same size. It is stored only in your browser and is never sent to us or anyone else.</p>
 
       <hr style={s.divider}/>
       <h2 style={s.h2}>Contact</h2>

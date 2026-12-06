@@ -5,7 +5,7 @@
    language, not ours. Our register stops at the edge of the frame."
 
    So this is the ONE stylesheet in the project that does not inherit the
-   warm-ground / serif / amber system. Each frame borrows the conventions of
+   product's ink-and-paper system. Each frame borrows the conventions of
    the thing it imitates — cool greys, system sans, mono addresses, tight
    leading. If a frame here starts looking like the rest of the app, it has
    stopped doing its job.
@@ -25,15 +25,16 @@
 
 .caption {
   font-family: var(--display);
-  font-size: var(--t-sm);
-  color: var(--ink-faint);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
   margin-bottom: var(--sp-2);
 }
 
 .frame {
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: var(--shadow-frame);
+  box-shadow: var(--lift);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.45;
@@ -235,48 +236,68 @@
   border-top: 1px solid #e6e8eb;
 }
 
-/* ── Transcript ──────────────────────────────────────────────── */
+/* ── Transcript ──────────────────────────────────────────────────
+   Read at length by older players, so it is larger than the other frames
+   and speaker names are plain words, not small capitals. Lines the player
+   has flagged take the marker yellow (its reserved use). */
 
-.transcript { background: #fdfdfc; border: 1px solid #e0e2e6; }
+.transcript { background: #fdfdfc; border: 1px solid #d5d8dc; }
 
 .transcriptHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--sp-3);
+  gap: var(--sp-1) var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--frame-grey);
-  background: #f4f5f7;
-  border-bottom: 1px solid #e0e2e6;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  background: #eef0f2;
+  border-bottom: 1px solid #d5d8dc;
 }
-.transcriptDur { color: var(--frame-grey); }
+.transcriptDur { color: var(--frame-grey); font-weight: 400; font-variant-numeric: tabular-nums; }
 
-.lines { list-style: none; margin: 0; padding: var(--sp-4); display: grid; gap: var(--sp-3); }
-.lines li { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--sp-3); align-items: baseline; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 0 var(--sp-3);
+  padding: 0.6rem var(--sp-4);
+  border-bottom: 1px solid #e3e5e8;
+  border-left: 4px solid transparent;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lines li:last-child { border-bottom: 0; }
+.lines li.you { background: #f2f4f6; }
 
 .time {
-  grid-row: 1 / span 2;
-  font-family: var(--mono);
-  font-size: 0.6875rem;
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 0.8125rem;
   color: var(--frame-grey);
-  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
-.speaker {
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--frame-grey);
-}
-.said { grid-column: 2; }
+.speaker { grid-column: 1; grid-row: 1; font-weight: 700; font-size: 0.875rem; }
+.said { grid-column: 2; grid-row: 1 / span 2; min-width: 0; overflow-wrap: break-word; }
 
 .transcriptNote {
   margin: 0;
   padding: var(--sp-3) var(--sp-4);
-  border-top: 1px solid #e6e8eb;
-  background: #f7f8f9;
-  font-size: 0.8125rem;
-  color: var(--frame-grey);
+  border-top: 1px solid #d5d8dc;
+  background: #f4f5f7;
+  font-size: 0.9375rem;
+  color: #3c4048;
+}
+
+/* Flagged: marker yellow with an ink edge, so it reads without colour too. */
+.transcriptHead.marked, .lines li.marked, .transcriptNote.marked {
+  background: var(--marker);
+  color: var(--marker-ink);
+  border-left: 4px solid var(--marker-ink);
+}
+.lines li.marked .time { color: var(--marker-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .lines li, .transcriptHead, .transcriptNote { transition: background-color var(--t-base) var(--ease); }
 }
 
 @media (min-width: 40rem) {

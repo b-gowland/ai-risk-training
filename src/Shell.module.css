@@ -74,11 +74,13 @@
 }
 .barBtn:hover, .sizeBtn:hover { background: rgba(255, 255, 255, 0.12); }
 
-/* On a narrow phone the brand and the two buttons matter most. */
-@media (max-width: 30rem) {
-  .navLink { display: none; }
+/* On a narrow phone the bar wraps: the name on the first row, the buttons
+   on the second, so nothing runs off the edge at 360 px or at a larger text
+   size. */
+@media (max-width: 34rem) {
+  .headInner { flex-wrap: wrap; padding: 2px var(--sp-3) var(--sp-2); gap: 0 var(--sp-2); }
+  .headNav { width: 100%; flex-wrap: wrap; }
   .brand { font-size: 1rem; gap: 8px; }
-  .headInner { padding: 2px var(--sp-3); }
 }
 
 .foot {

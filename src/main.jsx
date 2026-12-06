@@ -9,7 +9,7 @@ import About from './pages/About.jsx';
 import Cards from './pages/Cards.jsx';
 import { NotFound } from './pages/NotFound.jsx';
 import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary.jsx';
-import { applyStoredTextSize } from './components/TextSize.jsx';
+import { applyStoredTextSize } from './components/textSize.js';
 import './index.css';
 
 // Before the first paint, so a chosen text size doesn't jump.

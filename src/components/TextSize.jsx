@@ -4,23 +4,13 @@
 // knows about (design sprint experience review, 6 Dec 2026, M4).
 
 import { useEffect, useState } from 'react';
+import { KEY, stored } from './textSize.js';
 
 const SIZES = [
   { id: 'standard', label: 'Standard' },
   { id: 'large', label: 'Large' },
   { id: 'larger', label: 'Larger' },
 ];
-const KEY = 'airp-text-size';
-
-function stored() {
-  try { return localStorage.getItem(KEY) || 'standard'; } catch { return 'standard'; }
-}
-
-export function applyStoredTextSize() {
-  const size = stored();
-  if (size !== 'standard') document.documentElement.dataset.size = size;
-}
-
 export default function TextSize({ className }) {
   const [size, setSize] = useState(stored);
 

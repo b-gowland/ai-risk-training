@@ -151,14 +151,10 @@ function Card({ sc, n, role, reveal, prompt, children }) {
 export function Deck({ sc, printedOn }) {
   const start = sc.nodes[sc.entry || 'start'];
   const decision = start.decision;
-  const base = import.meta.env?.BASE_URL ?? '/';
 
   const cards = [
     <Card key={1} sc={sc} n={1} role="The situation"
       prompt="Before anyone reads on: what would you want to know first?">
-      {sc.scene && (
-        <div className={s.scene}><img src={`${base}scenes/${sc.scene}.webp`} alt="" loading="lazy" /></div>
-      )}
       <h3 className={s.title}>{sc.title}</h3>
       {sc.coldOpen.map((t, i) => <p key={i}>{t}</p>)}
       <div className={s.can}>
@@ -281,7 +277,6 @@ export default function Cards() {
   const requested = params.get('s');
   const current = scenarios.some((x) => x.id === requested) ? requested : scenarios[0].id;
   const [all, setAll] = useState(false);
-  const [pictures, setPictures] = useState(true);
   const deckRef = useRef(null);
 
   const shown = all ? scenarios : scenarios.filter((x) => x.id === current);
@@ -309,7 +304,7 @@ export default function Cards() {
     });
   }, []);
 
-  useLayoutEffect(() => { fit(); }, [fit, current, all, pictures]);
+  useLayoutEffect(() => { fit(); }, [fit, current, all]);
 
   useEffect(() => {
     document.body.classList.add(s.printScope);
@@ -355,7 +350,7 @@ export default function Cards() {
             <li><strong>Single-sided, A4, actual size.</strong> Choose 100% or &ldquo;actual size&rdquo; in the print dialog, not &ldquo;fit to page&rdquo;, or the cut lines will be off.</li>
             <li><strong>Two sheets per scenario</strong>, plus a facilitator sheet at the end of every print job.</li>
             <li><strong>Cut along the dashed lines.</strong> Each card is a little under A6. Card stock helps but plain paper works.</li>
-            <li><strong>Black and white is fine.</strong> Nothing depends on colour. Turn pictures off below to save ink.</li>
+            <li><strong>Black and white is fine.</strong> Nothing depends on colour, and the cards have no pictures, so they use little ink.</li>
             <li><strong>Saving a PDF to share?</strong> Choose &ldquo;Save as PDF&rdquo; as the printer.</li>
           </ul>
         </section>
@@ -387,9 +382,6 @@ export default function Cards() {
             ))}
           </nav>
           <div className={s.actions}>
-            <label className={s.toggle}>
-              <input type="checkbox" checked={pictures} onChange={(e) => setPictures(e.target.checked)} /> Pictures
-            </label>
             <button type="button" className={s.ghost} onClick={printAll}>
               Print all {scenarios.length} ({scenarios.length * 2 + 1} sheets)
             </button>
@@ -400,7 +392,7 @@ export default function Cards() {
         </div>
       </div>
 
-      <div ref={deckRef} className={`${s.deck} ${pictures ? '' : s.noPictures}`}>
+      <div ref={deckRef} className={s.deck}>
         {shown.map((x) => <Deck key={x.id} sc={x} printedOn={today()} />)}
         <div className={s.facilPage}><FacilitatorSheet /></div>
       </div>
