@@ -23,7 +23,7 @@
 // made in the browser. Nothing is stored; the share method is the only thing
 // counted, as the Privacy page already says.
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
 import { reminderFile, scenarioUrl } from './reminder.js';
@@ -37,6 +37,21 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   const twinChosen = twin?.options.find((o) => o.id === twinAnswer);
   const link = scenarioUrl(scenario.id);
   const familyText = `${scenario.tell}\n\nTry it (about seven minutes, free): ${link}`;
+
+  // Answering or skipping unmounts the button that was pressed. Move focus to
+  // what appeared in its place (the answer, else the next question, else the
+  // tell), so keyboard and screen-reader users keep their place (WCAG 2.4.3).
+  const recallRef = useRef(null);
+  const twinRef = useRef(null);
+  const twinHeadRef = useRef(null);
+  const tellRef = useRef(null);
+  const focusAfter = (...refs) => requestAnimationFrame(() => refs.find((r) => r.current)?.current.focus());
+  const seen = useRef({ recallAnswer, twinAnswer });
+  useEffect(() => {
+    if (recallAnswer && recallAnswer !== seen.current.recallAnswer) focusAfter(recallRef, twinHeadRef, tellRef);
+    if (twinAnswer && twinAnswer !== seen.current.twinAnswer) focusAfter(twinRef, tellRef);
+    seen.current = { recallAnswer, twinAnswer };
+  }, [recallAnswer, twinAnswer]);
 
   const answerTwin = (id) => {
     setTwinAnswer(id);
@@ -132,16 +147,16 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             </>
           )}
           {answered && chosen && (
-            <>
+            <div ref={recallRef} tabIndex={-1}>
               <p className={s.chosen}>{chosen.label}</p>
               <div className={s.prose}><p>{chosen.note}</p></div>
-            </>
+            </div>
           )}
         </section>
 
         {twin && answered && (
           <section className={s.closeSection}>
-            <h2 className={s.sectionHead}>{twin.prompt}</h2>
+            <h2 className={s.sectionHead} ref={twinHeadRef} tabIndex={-1}>{twin.prompt}</h2>
             {!twinAnswer && (
               <>
                 <ul className={s.options}>
@@ -159,16 +174,16 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               </>
             )}
             {twinChosen && (
-              <>
+              <div ref={twinRef} tabIndex={-1}>
                 <p className={s.chosen}>{twinChosen.label}</p>
                 <div className={s.prose}><p>{twinChosen.note}</p></div>
-              </>
+              </div>
             )}
           </section>
         )}
 
         <section className={s.tellBlock}>
-          <blockquote className={s.tell}>{scenario.tell}</blockquote>
+          <blockquote className={s.tell} ref={tellRef} tabIndex={-1}>{scenario.tell}</blockquote>
           <div className={s.shareRow}>
             <button type="button" className={s.secondary} onClick={shareTell}>
               {copied ? 'Copied' : 'Share this'}

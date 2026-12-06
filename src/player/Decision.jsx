@@ -17,11 +17,18 @@ import s from './Player.module.css';
 
 export default function Decision({ node, path, revealedChoice, onCommit, onAdvance, index, minDepth, scenarioTitle }) {
   const consequenceRef = useRef(null);
+  const promptRef = useRef(null);
   // Flags are per node: what was picked is kept with the node it belongs
   // to, so a new node starts with nothing picked.
   const [flagState, setFlagState] = useState({ node: null, picked: null });
   const flagged = flagState.node === node ? flagState.picked : null;
-  const setFlagged = (picked) => setFlagState({ node, picked });
+  // The flags step unmounts the button that was just pressed; without this,
+  // focus falls to <body> and a keyboard or screen-reader user is sent back
+  // to the top of the page (WCAG 2.4.3, 6 Dec 2026). Focus the question.
+  const setFlagged = (picked) => {
+    setFlagState({ node, picked });
+    requestAnimationFrame(() => promptRef.current?.focus());
+  };
   const needsFlags = Boolean(node.flags) && flagged === null && !revealedChoice;
 
   useEffect(() => {
@@ -46,7 +53,8 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
             />
           ))}
         </div>
-        <p id="decision-step" className="srOnly">Decision {index}</p>
+        {/* The page's h1 (the question is an h2); visually hidden. */}
+        <h1 id="decision-step" className="srOnly">Decision {index}</h1>
       </div>
 
       <div className={s.body}>
@@ -58,7 +66,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
 
         {node.decision && (
           <>
-            {!needsFlags && <h2 className={s.prompt}>{node.decision.prompt}</h2>}
+            {!needsFlags && <h2 className={s.prompt} ref={promptRef} tabIndex={-1}>{node.decision.prompt}</h2>}
 
             {needsFlags && <FlagPicker flags={node.flags} onDone={setFlagged} />}
 

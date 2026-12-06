@@ -83,8 +83,14 @@ describe('flags: what makes you pause', () => {
     render(<Decision node={start} path={[]} revealedChoice={null} onCommit={() => {}} onAdvance={() => {}} index={1} minDepth={4} />);
     expect(screen.getByText(start.flags.prompt)).toBeTruthy();
     expect(screen.queryByText(start.decision.choices[0].label)).toBeNull();
-    const go = screen.getByRole('button', { name: 'Tap at least one' });
-    expect(go.disabled).toBe(true);
+    // Reachable by keyboard even before a flag is chosen; the instruction is
+    // visible text tied to the button, not the label of a disabled button.
+    const go = screen.getByRole('button', { name: 'Now decide' });
+    expect(go.disabled).toBe(false);
+    expect(go.getAttribute('aria-disabled')).toBe('true');
+    expect(go.getAttribute('aria-describedby')).toBe('flags-hint');
+    fireEvent.click(go);
+    expect(screen.queryByText(start.decision.choices[0].label)).toBeNull();
     fireEvent.click(screen.getByText(start.flags.items[0].label));
     fireEvent.click(screen.getByRole('button', { name: 'Now decide' }));
     expect(screen.getByText(start.decision.choices[0].label)).toBeTruthy();
