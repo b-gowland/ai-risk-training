@@ -1,81 +1,24 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   AI Risk Practice — one register.
+   AI Risk Practice: one system for the free app, the paid module and the
+   commercial site (design sprint, 6 Dec 2026).
 
-   §6: warm neutral ground, ink text, one amber accent, serif for what is
-   being told to you, quiet sans for interface. No dark surface, no second
-   dialect. "The product should read as evidence rather than as a course."
+   The structure is the "civic workbook" (prototype D, proto/d/): a plain
+   service bar, sheets of paper with one strong top rule, the evidence beside
+   the question on wide screens, and the takeaway as a card you can print.
+   The colours, type and motion are the shared brand tokens in tokens.css
+   (generated; never edit it). Ink and paper; the marker yellow is kept for
+   flagged evidence only.
 
-   That last line is the whole direction. The register is a CASE FILE, not a
-   magazine and not a course: hairlines doing structural work, tracked small
-   labels as a consistent system, tabular numerals for position, marginalia
-   carrying metadata, hard-edged imagery. Nothing floats.
-
-   Two things the research constrains (Research_Report Part C/D, Evidence
-   Review Area 4):
-   - Cognitive load. Decoration is extraneous load. So the answer to "this
-     looks plain" is structure and signposting, never ornament.
-   - Signposting and segmenting are Mayer principles with strong support.
-     Knowing what kind of screen this is and where you are in the sequence is
-     a learning feature, not a flourish.
-
-   The type pairing is deliberately inverted from the default: grotesque for
-   display and chrome, serif ONLY for narrative. Serif headline over sans body
-   is the house style of every generated template, and it also gets §6
-   backwards — the serif is for what is being told to you, which is the prose.
+   What it avoids, on purpose (frontend-design trait list, sprint M5): cream
+   grounds, serif display type, all-capitals labels, monospace eyebrows,
+   middle dots and arrow glyphs as decoration. Decoration is extraneous load
+   for learners (Sundararajan and Adesope, 2020), so pictures in the player
+   are the scenario's own objects (artefacts), never illustration.
    ───────────────────────────────────────────────────────────────────────── */
 
+@import './tokens.css';
+
 :root {
-  /* White, not cream. Warm cream at this value is the loudest tell of a
-     generated page, and it also works against the design: it mutes saturated
-     panels so they have to shout to cut through. On white the three tonal
-     steps — black bar, colour panels, black footer — read as deliberate.
-     It also makes the watercolours read as warm objects on a neutral field
-     rather than dissolving into the background. */
-  --ground:        #fbf8f2;
-  --ground-raised: #ffffff;
-  --ground-sunk:   #f4f2ee;
-
-  --ink:       #1c1a16;
-  --ink-soft:  #4f4a41;
-  --ink-faint: #6f685c;
-
-  --rule:      #ded8ca;
-  --rule-firm: #bdb6a8;
-
-  /* The two doors carry the colour. Pastel rather than the first pass's clay
-     and cobalt: the domestic scenario opens on a woman in distress, and a
-     carnival palette argues with what is happening in the picture. */
-  --door-home: #d4855f;
-  --door-work: #93a8a0;
-
-  /* One accent for links and interface, drawn from the home door and taken
-     deep enough to hold contrast on white. */
-  --amber:      #b0512b;
-  --amber-deep: #8a3d1f;
-  --amber-wash: #f7ece5;
-
-  /* Consequence tone. A 2px rule and nothing more (§4.4). */
-  --tone-good: #43602f;
-  --tone-warn: #8a5c10;
-  --tone-bad:  #8a2f22;
-
-  /* Poster register for everything the interface says; serif reserved for
-     the narrative itself, which is read at length rather than scanned. */
-  --display: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --heavy:   'Archivo Black', 'Archivo', sans-serif;
-  --serif:   'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-
-  --t-2xs:  0.6875rem;
-  --t-xs:   0.75rem;
-  --t-sm:   0.875rem;
-  --t-base: 1rem;
-  --t-read: 1.0625rem;
-  --t-lg:   1.25rem;
-  --t-xl:   1.625rem;
-  --t-2xl:  2.125rem;
-  --t-3xl:  3.25rem;
-
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -83,11 +26,15 @@
   --sp-5: 1.5rem;
   --sp-6: 2rem;
   --sp-7: 3rem;
-  --sp-8: 4.5rem;
-
-  --measure: 35rem;
-  --margin-col: 8.5rem;
+  --sp-8: 4rem;
+  --wide: 62rem;
+  --target: 44px;
 }
+
+/* Text size (sprint experience review, 6 Dec: Be Connected and Take Five
+   offer one; M4). Set from the header, remembered on this device only. */
+html[data-size='large'] { font-size: 112.5%; }
+html[data-size='larger'] { font-size: 125%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -96,21 +43,18 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--display);
-  font-size: var(--t-base);
-  line-height: 1.5;
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-/* Paper grain. Flat colour is the single loudest tell of a generated
-   template; a real substrate has tooth. Fixed, non-interactive, and far
-   below the threshold where it competes with content. */
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }
@@ -118,14 +62,14 @@ h1, h2, h3 {
 p { margin: 0 0 var(--sp-4); }
 p:last-child { margin-bottom: 0; }
 
-a { color: var(--amber-deep); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { color: var(--amber); }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
 
-button { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
 img { max-width: 100%; display: block; }
 
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 :focus:not(:focus-visible) { outline: none; }
@@ -140,18 +84,6 @@ img { max-width: 100%; display: block; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* The label system. One class of small tracked type used consistently for
-   every piece of metadata in the product — this is most of what makes a
-   set of screens read as one designed thing rather than as defaults. */
-.label {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
 }
 
 .srOnly {
