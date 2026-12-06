@@ -133,7 +133,7 @@ export function checkEnding(t) {
 // ── Buttons and calls to action ──────────────────────────────────────────
 
 export const GENERIC_BUTTONS = /^(?:ok|okay|submit|click here|here|learn more|read more|more|go|go on|continue|next|start)$/i;
-const VERBS = /^(?:remind|help|answer|open|read|go|take|look|start|try|play|print|share|send|save|see|download|check|ask|show|hide|choose|pick|finish|agree|copy|keep|back|return|skip|replay|begin|get|find|add|tell|call|ring|view|close|explore)\b/i;
+const VERBS = /^(?:email|remind|help|answer|open|read|go|take|look|start|try|play|print|share|send|save|see|download|check|ask|show|hide|choose|pick|finish|agree|copy|keep|back|return|skip|replay|begin|get|find|add|tell|call|ring|view|close|explore)\b/i;
 
 export function checkButton(t) {
   const out = [];
