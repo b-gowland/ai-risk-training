@@ -63,6 +63,14 @@ p { margin: 0 0 12px; }
 .list b { font: 700 19px/1.3 var(--display); display: block; }
 .list span { color: var(--ink-2); }
 /* Exhibit */
+.ask .again summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; margin-top: 20px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 3px; list-style: none; }
+.ask .again summary::-webkit-details-marker { display: none; }
+.ask .again[open] summary { border-color: var(--control); }
+@media (min-width: 900px) {
+  .wrap.ask { max-width: 66rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .ask .again { position: sticky; top: 12px; }
+  .ask .again[open] .exhibit { max-height: calc(100vh - 110px); overflow: auto; margin-top: 8px; }
+}
 .exhibit { border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); margin: 16px 0; }
 .exhibit .head { background: var(--sheet-2); padding: 10px 14px; display: flex; justify-content: space-between; font-size: 15px; color: var(--ink-2); }
 .exhibit ol { list-style: none; margin: 0; padding: 8px 14px; }
@@ -105,6 +113,11 @@ function transcript(m, marked) {
     for (const id of marked) if (SIGNS[id]) t = t.replace(SIGNS[id], (x) => `<mark>${x}</mark>`);
     return `<li><span class="t">${e(l.time)}</span><span><b>${l.speaker === 'You' ? 'You' : 'Caller'}:</b> ${t}</span></li>`; }).join('')}</ol><p class="note">${e(m.call.note)}</p></section>`;
 }
+// On the flags and decision screens the question comes first; the call sits
+// beside it on wide screens and under it on phones, so the choices are in view.
+function again(m, open) {
+  return `<details class="again"${open || matchMedia('(min-width: 900px)').matches ? ' open' : ''}><summary>Read the call again</summary>${transcript(m, []).replace('<section ', '<section tabindex="0" ')}</details>`;
+}
 let timer;
 function render(st, go, C) {
   clearInterval(timer);
@@ -126,12 +139,12 @@ function render(st, go, C) {
       <div class="row">${all ? `<button class="btn" data-goto="flags">Decide what to do</button>` : `<button class="btn quiet" data-goto="call">Show the whole call</button>`}</div></div></section>
       <div class="wrap"><p class="lede" style="margin-top:20px">${m.coldOpen.map(e).join(' ')}</p></div>`;
   } else if (st.screen === 'flags') {
-    h = `<div class="wrap">${transcript(m, [])}<h1 class="h2" data-focus>${e(m.flags.prompt)}</h1><p class="small" id="hint">Mark any that apply, then decide.</p>
+    h = `<div class="wrap ask"><div class="q"><h1 class="h2" data-focus>${e(m.flags.prompt)}</h1><p class="small" id="hint">Mark any that apply, then decide.</p>
       <ul class="opts flagopts">${m.flags.items.map((f) => `<li><button aria-pressed="${st.flags.includes(f.id)}" data-flag="${f.id}">${e(f.label)}</button></li>`).join('')}</ul>
-      <div class="row"><button class="btn" data-next aria-describedby="hint">See the choices</button><button class="skip" data-next>Skip this</button></div></div>`;
+      <div class="row"><button class="btn" data-next aria-describedby="hint">See the choices</button><button class="skip" data-next>Skip this</button></div></div>${again(m, true)}</div>`;
   } else if (st.screen === 'decide') {
-    h = `<div class="wrap">${transcript(m, [])}<h1 class="h2" data-focus>${e(m.decision.prompt)}</h1>
-      <ul class="opts">${Flow.shuffle(m.decision.choices).map((c) => `<li><button data-choice="${c.id}">${e(c.label)}</button></li>`).join('')}</ul></div>`;
+    h = `<div class="wrap ask"><div class="q"><h1 class="h2" data-focus>${e(m.decision.prompt)}</h1>
+      <ul class="opts">${Flow.shuffle(m.decision.choices).map((c) => `<li><button data-choice="${c.id}">${e(c.label)}</button></li>`).join('')}</ul></div>${again(m, false)}</div>`;
   } else if (st.screen === 'consequence') {
     h = `<div class="wrap"><h1 data-focus>${e(st.choice.consequence)}</h1><p class="small">You chose: ${e(st.choice.label)}</p>
       <h2>The warning signs, marked</h2>${transcript(m, Object.keys(SIGNS))}<p>${e(m.flags.note)}</p>

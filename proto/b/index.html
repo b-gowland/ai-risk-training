@@ -127,7 +127,7 @@ function render(st, go, C) {
       <h2>How the call was built</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<div class="row"><button class="btn" data-next>The one thing to remember</button></div></div>`;
   } else {
     h = `<div class="page">${top}<h1 data-focus>The one thing to remember</h1><blockquote class="tell">${e(m.tell)}</blockquote>
-      <div class="row"><button class="btn" data-share>Send it to your family</button><button class="btn quiet" data-home>Read another story</button></div></div>`;
+      <div class="row"><button class="btn" data-share>Send it to your family</button><button class="btn quiet" onclick="print()">Print it as a card</button><button class="btn quiet" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
   app.onclick = (ev) => {

@@ -11,3 +11,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 .proto-note { font: 12px/1.4 system-ui, sans-serif; padding: 6px 12px; background: #fff8c5; color: #3a3000; text-align: center; }
+@media print {
+  button, .proto-note, header, nav, [role="banner"] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}

@@ -156,7 +156,7 @@ function render(st, go, C) {
       <div class="stack"><button class="btn btn-answer btn-wide" data-next>See the one check to keep</button></div></div>`;
   } else {
     h = `<div class="screen">${bar}<h1 data-focus>Send this to someone you love</h1><p class="tell">${e(m.tell)}</p>
-      <div class="stack"><button class="btn btn-answer btn-wide" data-share>Send to family</button><button class="btn btn-plain btn-wide" data-home>Try another situation</button></div></div>`;
+      <div class="stack"><button class="btn btn-answer btn-wide" data-share>Send it to your family</button><button class="btn btn-plain btn-wide" onclick="print()">Print it as a card</button><button class="btn btn-plain btn-wide" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
   app.onclick = (ev) => {
