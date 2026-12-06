@@ -43,7 +43,7 @@ p { margin: 0 0 12px; }
 .btn.quiet { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--control); }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
 /* Film: the recording */
-.film { background: var(--film); color: var(--film-ink); padding: 28px 20px 32px; }
+.film { --focus: #ffe14d; background: var(--film); color: var(--film-ink); padding: 28px 20px 32px; }
 .film .inner { max-width: 44rem; margin: 0 auto; }
 .film .meta { font: 400 14px/1.4 var(--mono); color: var(--film-2); margin: 0 0 16px; }
 .wave { display: flex; gap: 3px; align-items: center; height: 56px; margin: 0 0 20px; }
@@ -81,7 +81,10 @@ mark { background: var(--marker); color: var(--marker-ink); padding: 0 2px; }
 /* Options */
 .opts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .opts button { width: 100%; text-align: left; border: 1px solid var(--control); background: var(--sheet); border-radius: 3px; padding: 14px 16px; min-height: 52px; font-size: 17px; display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
-.opts button::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--control); border-radius: 50%; margin-top: 2px; }
+.opts button::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--control); border-radius: 3px; margin-top: 2px; }
+.opts button:not([aria-pressed]) { grid-template-columns: 1fr; }
+.opts button:not([aria-pressed])::before { display: none; }
+.nosound { color: var(--film-2); font-size: 15px; margin: -8px 0 12px; }
 .opts button[aria-pressed="true"] { border: 2px solid var(--ink); }
 .opts button[aria-pressed="true"]::before { background: var(--ink); box-shadow: inset 0 0 0 3px var(--sheet); border-color: var(--ink); }
 .flagopts button::before { border-radius: 2px; }
@@ -89,10 +92,13 @@ mark { background: var(--marker); color: var(--marker-ink); padding: 0 2px; }
 .status { display: inline-flex; gap: 8px; align-items: center; font: 700 15px/1 var(--display); margin-top: 24px; }
 .status i { width: 14px; height: 14px; display: inline-block; }
 .good i { background: #17663a; border-radius: 50%; }
+@media (prefers-color-scheme: dark) { .good i { background: #4cc47a; } }
 .partial i { background: linear-gradient(90deg, #8a5300 50%, transparent 50%); border: 2px solid #8a5300; border-radius: 50%; }
 .poor i { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid #b0261d; }
 .tell { border-left: 4px solid var(--ink); padding: 4px 0 4px 16px; font: 600 24px/1.35 var(--display); margin: 16px 0; }
 .small { font-size: 15px; color: var(--muted); }
+/* Short landscape frames (960x600 LMS): last, so it wins. */
+@media (min-width: 700px) and (max-height: 700px) { .flagopts { grid-template-columns: 1fr 1fr; gap: 8px; } .opts button { padding: 10px 12px; min-height: 48px; } .wrap.ask { padding-top: 0; } .ask .h2 { margin-top: 12px; } }
 </style>
 </head>
 <body>
@@ -116,7 +122,7 @@ function transcript(m, marked) {
 // On the flags and decision screens the question comes first; the call sits
 // beside it on wide screens and under it on phones, so the choices are in view.
 function again(m, open) {
-  return `<details class="again"${open || matchMedia('(min-width: 900px)').matches ? ' open' : ''}><summary>Read the call again</summary>${transcript(m, []).replace('<section ', '<section tabindex="0" ')}</details>`;
+  return `<details class="again"${open || matchMedia('(min-width: 900px)').matches ? ' open' : ''}><summary>${Flow.UI.again}</summary>${transcript(m, []).replace('<section ', '<section tabindex="0" ')}</details>`;
 }
 let timer;
 function render(st, go, C) {
@@ -128,12 +134,12 @@ function render(st, go, C) {
     h = `<section class="film"><div class="inner"><p class="meta">Saturday afternoon. Incoming call from Mum (mobile)</p>${wave()}
       <ol class="caps"><li>${e(C.list[0].hook)}</li></ol>
       <div class="row"><button class="btn" data-id="home-voice-clone">Play this situation</button><span style="color:var(--film-2)">${e(m.minutesWords)}, free, nothing scored</span></div></div></section>
-      <div class="wrap"><h1 data-focus>Practise the moments AI is used to fool you</h1>
-      <p class="lede">Real situations, at home and at work. You make the call, then see what happens and how someone experienced reads it.</p>
+      <div class="wrap"><h1 data-focus>${Flow.UI.homeTitle}</h1>
+      <p class="lede">${Flow.UI.homeLede}</p>
       <div class="list"><h2>At home</h2>${C.list.filter((s) => s.door === 'home').map(item).join('')}<h2>At work</h2>${C.list.filter((s) => s.door === 'work').map(item).join('')}</div></div>`;
   } else if (st.screen === 'cold' || st.screen === 'call') {
     const all = st.screen === 'call' || Flow.reduce;
-    h = `<section class="film"><div class="inner"><p class="meta">${e(m.call.source)}, ${e(m.call.duration)}</p>${wave()}
+    h = `<section class="film"><div class="inner"><p class="meta">${e(m.call.source)}, ${e(m.call.duration)}</p>${wave()}<p class="nosound">No sound: read the captions as they come in.</p>
       <h1 class="sr" data-focus>${e(m.title)}: the call</h1>
       <ol class="caps" aria-live="polite">${(all ? m.call.lines : []).map((l) => `<li><span class="t">${e(l.time)}</span>${e(l.text)}<span class="s">${l.speaker === 'You' ? 'You' : 'Caller'}</span></li>`).join('')}</ol>
       <div class="row">${all ? `<button class="btn" data-goto="flags">Decide what to do</button>` : `<button class="btn quiet" data-goto="call">Show the whole call</button>`}</div></div></section>
@@ -147,7 +153,7 @@ function render(st, go, C) {
       <ul class="opts">${Flow.shuffle(m.decision.choices).map((c) => `<li><button data-choice="${c.id}">${e(c.label)}</button></li>`).join('')}</ul></div>${again(m, false)}</div>`;
   } else if (st.screen === 'consequence') {
     h = `<div class="wrap"><h1 data-focus>${e(st.choice.consequence)}</h1><p class="small">You chose: ${e(st.choice.label)}</p>
-      <h2>The warning signs, marked</h2>${transcript(m, Object.keys(SIGNS))}<p>${e(m.flags.note)}</p>
+      <h2>${Flow.UI.signsHeading}</h2>${transcript(m, Object.keys(SIGNS))}<p>${e(m.flags.note)}</p>
       ${st.flags.length ? `<p class="small">You marked: ${st.flags.map((f) => e(m.flags.items.find((x) => x.id === f).label)).join('; ')}.</p>` : ''}
       <div class="row"><button class="btn" data-next>Keep going</button></div></div>`;
   } else if (st.screen === 'callback') {
@@ -157,17 +163,17 @@ function render(st, go, C) {
     const o = m.outcomes[st.outcome]; const label = { good: 'Strong call', partial: 'Partly there', poor: 'Costly call' }[st.outcome];
     h = `<div class="wrap">${st.cb ? `<p class="lede" style="margin-top:24px">${e(st.cb.consequence)}</p>` : ''}<p class="status ${st.outcome}"><i aria-hidden="true"></i>${label}</p>
       <h1 data-focus style="margin-top:10px">${e(o.heading)}</h1><h2>What happened</h2><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}
-      <h2>How a practitioner reads it</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}${m.source ? `<p class="small">Source: ${e(m.source.who)}, ${e(m.source.title)}, ${e(m.source.date)}.</p>` : ''}
-      <div class="row"><button class="btn" data-next>See the check to keep</button></div></div>`;
+      <h2>${Flow.UI.frameHeading}</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<p class="small">${Flow.source(m)}</p>
+      <div class="row"><button class="btn" data-next>${Flow.UI.toTell}</button></div></div>`;
   } else {
-    h = `<div class="wrap"><h1 data-focus>The check to keep</h1><blockquote class="tell">${e(m.tell)}</blockquote>
+    h = `<div class="wrap"><h1 data-focus>${Flow.UI.tellHeading}</h1><blockquote class="tell">${e(m.tell)}</blockquote>
       <div class="row"><button class="btn" data-share>Send it to your family</button><button class="btn quiet" onclick="print()">Print it as a card</button><button class="btn quiet" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
   if (st.screen === 'cold' && !Flow.reduce) {
     const ol = app.querySelector('.caps'); let i = 0;
     timer = setInterval(() => {
-      const l = m.call.lines[i++]; if (!l) { clearInterval(timer); go({ screen: 'call' }); return; }
+      const l = m.call.lines[i++]; if (!l) { clearInterval(timer); app.querySelector('.film .row').innerHTML = '<button class="btn" data-goto="flags">Decide what to do</button>'; return; }
       ol.insertAdjacentHTML('beforeend', `<li><span class="t">${e(l.time)}</span>${e(l.text)}<span class="s">${l.speaker === 'You' ? 'You' : 'Caller'}</span></li>`);
     }, 1600);
   }
