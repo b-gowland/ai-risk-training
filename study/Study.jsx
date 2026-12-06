@@ -59,9 +59,9 @@ export default function Study() {
   const total = STEPS.length - 2;
 
   return (
-    <main id="main-content" className={st.wrap} tabIndex={-1} ref={top}>
+    <main id="main-content" className={step === 'scenario' ? `${st.wrap} ${st.wide}` : st.wrap} tabIndex={-1} ref={top}>
       <header className={st.head}>
-        <p className={st.brand}>AI Risk Practice · user study</p>
+        <p className={st.brand}>AI Risk Practice: user study</p>
         {step !== 'consent' && step !== 'done' && (
           <p className={st.progress}>Part {index} of {total}</p>
         )}
