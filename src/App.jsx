@@ -6,6 +6,7 @@
 
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import RouteFocus from './components/RouteFocus.jsx';
+import RoutePageview from './components/RoutePageview.jsx';
 import TextSize from './components/TextSize.jsx';
 import s from './Shell.module.css';
 
@@ -37,6 +38,7 @@ export default function App() {
     <div className={s.shell}>
       <a className={s.skipLink} href="#main-content" onClick={skipToMain}>Skip to main content</a>
       <RouteFocus />
+      <RoutePageview />
 
       <header className={s.head}>
         <div className={s.headInner}>
