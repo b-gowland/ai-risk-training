@@ -1,13 +1,13 @@
-// App — the shell. Black bar, black footer, outlet. No state; one hook, to
-// know when a scenario is being played.
-// The two black bands are load-bearing in the poster register: they are what
-// make the colour panels read as deliberate rather than as a tinted section.
-//
-// During play the footer shrinks to one line. The full footer under every
-// decision was noise, and five ways out.
+// App: the shell. A plain service bar, the outlet, a quiet footer.
+// The bar is the "civic workbook" from the 6 Dec 2026 design sprint
+// (prototype D): the name on the left, the few things you can do on the
+// right, and nothing that competes with the page. During play the footer
+// shrinks to one line.
 
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import RouteFocus from './components/RouteFocus.jsx';
+import RoutePageview from './components/RoutePageview.jsx';
+import TextSize from './components/TextSize.jsx';
 import s from './Shell.module.css';
 
 // HashRouter owns the URL fragment, so the browser's default jump to
@@ -21,6 +21,16 @@ function skipToMain(e) {
   main.scrollIntoView();
 }
 
+function Mark() {
+  return (
+    <svg className={s.mark} width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
+      <path d="M6 8h10M6 12h10" stroke="currentColor" strokeWidth="2" />
+      <path d="M6 16h6" stroke="var(--marker)" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
 export default function App() {
   const playing = useLocation().pathname.startsWith('/scenario/');
 
@@ -28,34 +38,43 @@ export default function App() {
     <div className={s.shell}>
       <a className={s.skipLink} href="#main-content" onClick={skipToMain}>Skip to main content</a>
       <RouteFocus />
+      <RoutePageview />
 
       <header className={s.head}>
-        <Link className={s.brand} to="/">AI Risk Practice</Link>
-        <nav className={s.headNav} aria-label="Site">
-          <Link to="/cards">Run a session</Link>
-          <Link to="/about">About</Link>
-          <span className={s.tag}>Free · No login</span>
-        </nav>
+        <div className={s.headInner}>
+          <Link className={s.brand} to="/"><Mark />AI Risk Practice</Link>
+          <nav className={s.headNav} aria-label="Site">
+            {playing
+              ? <Link className={s.barBtn} to="/">All situations</Link>
+              : <>
+                  <Link className={s.navLink} to="/cards">Run a session</Link>
+                  <Link className={s.navLink} to="/about">About</Link>
+                </>}
+            <TextSize className={s.sizeBtn} />
+          </nav>
+        </div>
       </header>
 
       <Outlet />
 
       {playing ? (
         <footer className={s.footSlim}>
-          <Link to="/">All situations</Link>
-          <span className={s.footNote}>Not legal or security advice</span>
+          <span>Free, no sign-up, nothing scored.</span>
+          <span>Not legal or security advice.</span>
         </footer>
       ) : (
         <footer className={s.foot}>
-          <p className={s.footLine}>
-            Short situations where AI could go wrong. You decide, then see what follows.
-            Based on real incidents and known risks.
-          </p>
-          <nav className={s.footNav}>
-            <Link to="/privacy">What we don&rsquo;t collect</Link>
-            <a href="https://github.com/b-gowland/ai-risk-training" target="_blank" rel="noreferrer">Source code</a>
-            <span className={s.footNote}>Not legal or security advice</span>
-          </nav>
+          <div className={s.footInner}>
+            <p className={s.footLine}>
+              Short situations where AI could go wrong. You decide, then see what follows.
+              Based on real incidents and known risks.
+            </p>
+            <nav className={s.footNav} aria-label="More">
+              <Link to="/privacy">What we don&rsquo;t collect</Link>
+              <a href="https://github.com/b-gowland/ai-risk-training" target="_blank" rel="noreferrer">Source code</a>
+              <span>Not legal or security advice.</span>
+            </nav>
+          </div>
         </footer>
       )}
     </div>

@@ -1,4 +1,4 @@
-// d2-privacy.js — The Accidental Disclosure
+// d2-privacy.js — Did you paste the client contract into AI?
 // At Work. Migrated to the four-beat schema (FREE_PRODUCT §4) July 2026.
 // Perspective: the person who pasted the contract into a public tool — a staff
 // decision, not the partner's or the security team's.
@@ -13,12 +13,12 @@ export const scenario = {
   id: `d2-privacy`,
   door: `work`,
   risk_ref: `D2`,
-  title: `The Accidental Disclosure`,
-  shelfLine: `You pasted a client contract into a public AI tool. Now the client is asking questions.`,
+  title: `Did you paste the client contract into AI?`,
+  shelfLine: `A client's contract wording has turned up online, and the partner asks whether you ran it through a free AI tool.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `What happens if I paste a client's contract into a public AI tool?`,
-  hook: `A client's contract wording turned up on a public page. You ran that contract through a free AI tool.`,
+  hook: `Before she calls the client back, the partner has one question: did you use AI on their contract?`,
   scene: `desk-intranet`,
   determinacy: `clean`,
 
@@ -249,7 +249,7 @@ export const scenario = {
     },
 
     outcome_good: {
-      heading: `Handled well, one edge left soft`,
+      heading: `Handled well with one loose end`,
       tone: `good`,
       score: 78,
       reaction: `Getting most of this right under pressure is good work. The weak spot is the difference between good and great.`,
@@ -270,7 +270,7 @@ export const scenario = {
         `The client got a softened version of what happened. The fix was a reminder to be careful, which is what was in place before.`,
         `The free tool is still faster, and one deadline from the next paste.`,
       ],
-      judgement: `Softening the story and the fix both feel safer at the time. People paste into free AI tools because it's quicker and there's no approved option. Until there is one, care is the only safeguard, and care is what failed.`,
+      judgement: `Softening the story and the fix both feel safer at the time. People paste into free AI tools because it's quicker and there's no approved option. Until there is one, the only safeguard is each person stopping before they paste.`,
     },
 
     outcome_bad: {
@@ -321,5 +321,5 @@ export const scenario = {
       context: `The difference between the best and worst endings was whether it felt safe to tell the whole truth immediately. Make that the cheaper option.` },
   ],
 
-  tell: `You can't take anything back from a free AI tool, so confidential text doesn't go in, however good the draft.`,
+  tell: `Before you paste client text into an AI tool, check it is approved for confidential work, and if you're not sure, don't paste.`,
 };

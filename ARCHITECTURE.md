@@ -86,6 +86,15 @@ that file; add to both together.
 
 SCORM builds set `VITE_LMS_BUILD=1`, which turns every call into a no-op.
 
+## The study page
+
+`study/` is a separate page for paid remote testers (Prolific). It reuses the
+engine and the Setup, Decision and Debrief screens, but has its own entry
+(`vite.study.config.js` → `dist-study/`), its own Cloudflare Pages project
+(`airp-study`, deployed by hand), a Pages Function that saves responses to D1,
+and no analytics. The public app's build doesn't include it. See
+[`study/README.md`](study/README.md).
+
 ## Build and deploy
 
 `npm run build` runs `vite build`, then `scripts/build-static-pages.mjs`. That

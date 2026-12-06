@@ -170,7 +170,7 @@ describe('Debrief', () => {
   it('hands off to the close in one step', () => {
     const onClose = vi.fn();
     render(<Debrief outcome={outcome} onClose={onClose} />);
-    fireEvent.click(screen.getByText('Go on'));
+    fireEvent.click(screen.getByText('See the takeaway'));
     expect(onClose).toHaveBeenCalled();
   });
 });
@@ -313,7 +313,7 @@ describe('stale deep links', () => {
     );
     expect(screen.getByRole('heading', { name: 'This scenario has been retired' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'See what you can play' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Where to go next' }).getAttribute('href')).toBe('/about');
+    expect(screen.getByRole('link', { name: 'See where to go next' }).getAttribute('href')).toBe('/about');
   });
 
   it('an id that names an Object prototype member is just not found', async () => {

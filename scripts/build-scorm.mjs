@@ -2,7 +2,7 @@
 // Build a single-scenario SCORM 2004 (3rd Ed.) package from the app.
 //
 // Usage:   node scripts/build-scorm.mjs <scenario-id> ["Package Title"]
-// Example: node scripts/build-scorm.mjs f2-shadow-ai "AI Risk Practice: The Shortcut"
+// Example: node scripts/build-scorm.mjs f2-shadow-ai "AI Risk Practice: Pasting client work into a free AI tool"
 //
 // Output:  dist-scorm/ai-risk-practice-<scenario-id>-scorm2004.zip
 //

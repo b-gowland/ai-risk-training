@@ -57,7 +57,7 @@ describe('navigating from one scenario to another', () => {
     fireEvent.click(byName('Answer it'));
     fireEvent.click(byName('Skip this')); // the pause-and-flag step comes first
     fireEvent.click(byName(`Say you'll call her straight back, and hang up`)); keepGoing();
-    fireEvent.click(byName('Wait it out')); keepGoing();
+    fireEvent.click(byName('Mum, on the number saved in your contacts')); keepGoing();
     fireEvent.click(byName('All of it, plainly')); keepGoing();
     fireEvent.click(byName('Tell the family group chat what happened, in plain terms')); keepGoing();
     const toClose = screen.queryAllByRole('button').find((b) => !/Keep going/.test(b.textContent));
