@@ -46,9 +46,15 @@ jobs:
         run: node scripts/route-audit.mjs
       - name: Scenario audit — every registered scenario
         run: node scripts/scenario-audit.mjs
+      - name: Writing standard (warnings only)
+        run: npm run writing
       - name: SCORM adapter check
         run: npm run test:scorm
       - run: npm run build
+      # The study page is deployed by hand to its own Pages project
+      # (study/README.md); CI only checks that it still builds.
+      - name: Study page builds
+        run: npm run build:study
 
   # Deploys only on push to main (or manual dispatch), never from a PR, so
   # unreviewed branches cannot reach production. It rebuilds rather than

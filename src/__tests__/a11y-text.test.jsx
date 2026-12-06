@@ -18,11 +18,13 @@ describe('screen-reader text', () => {
   it('the decision counter is visual only; the step is announced once', () => {
     const node = byId('d3-ip').nodes.start;
     const { container } = render(<Decision node={node} path={[]} index={1} minDepth={3} onCommit={noop} onAdvance={noop} />);
-    expect(screen.getByText('Decision 1')).toBeTruthy();
-    for (const el of container.querySelectorAll('[aria-hidden="true"]')) {
-      expect(['01', 'decision', '']).toContain(el.textContent.trim());
-    }
-    expect(container.querySelector('[aria-hidden="true"]')?.textContent).toBe('01');
+    // Announced once, as the page's h1.
+    expect(screen.getByRole('heading', { level: 1, name: 'Decision 1' })).toBeTruthy();
+    // The visible count and the progress rail are hidden from screen readers,
+    // so "Decision 1" is not read twice (design sprint port, 6 Dec 2026).
+    const hidden = [...container.querySelectorAll('[aria-hidden="true"]')].filter((el) => !el.closest('[aria-hidden="true"] [aria-hidden="true"]'));
+    for (const el of hidden) expect(['Decision 1', '']).toContain(el.textContent.trim());
+    expect(hidden.some((el) => el.textContent.trim() === 'Decision 1')).toBe(true);
   });
 
   it('an artefact status badge is read with a label, not run into the name', () => {

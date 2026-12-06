@@ -5,111 +5,130 @@
   top: var(--sp-3);
   left: var(--sp-3);
   z-index: 1000;
-  padding: var(--sp-3) var(--sp-4);
-  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--sp-4);
+  background: var(--sheet);
   color: var(--ink);
+  border: 2px solid var(--focus);
+  border-radius: var(--r);
   font-weight: 700;
   text-decoration: none;
-  transform: translateY(calc(-100% - var(--sp-4)));
-  transition: transform 120ms ease-out;
+  transform: translateY(calc(-100% - var(--sp-5)));
 }
+.skipLink:focus { transform: translateY(0); }
 
-.skipLink:focus {
-  color: var(--ink);
-  transform: translateY(0);
-}
-
+/* The service bar: ink in light mode, a raised dark sheet in dark mode. The
+   focus ring on it is the marker yellow, which holds 3:1 on both. */
 .head {
+  background: #14161a;
+  color: #ffffff;
+  border-bottom: 3px solid var(--marker);
+  --focus: var(--marker);
+}
+@media (prefers-color-scheme: dark) {
+  .head { background: var(--sheet-2); color: var(--ink); }
+}
+.headInner {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 2px var(--sp-4);
+  min-height: 52px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: var(--sp-4);
-  padding: 0.9rem var(--sp-4);
-  background: var(--ink);
-  color: #fff;
+  gap: var(--sp-3);
 }
-
 .brand {
-  font-family: var(--heavy);
-  font-size: var(--t-sm);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-}
-.brand:hover { color: var(--door-home); }
-
-.headNav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--sp-4);
+  gap: 10px;
+  min-height: var(--target);
+  color: inherit;
   font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.headNav a { color: #fff; text-decoration: none; opacity: 0.85; }
-.headNav a:hover, .headNav a:focus-visible { opacity: 1; color: var(--door-home); }
-
-/* On a phone the two links matter more than the tag. */
-@media (max-width: 40rem) {
-  .headNav .tag { display: none; }
-}
-
-.tag {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
+.mark { flex-shrink: 0; }
+.headNav { display: flex; align-items: center; gap: var(--sp-2); }
+.navLink, .barBtn, .sizeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  padding: 0 var(--sp-3);
+  color: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.75;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--r);
+}
+.navLink:hover { text-decoration: underline; }
+.barBtn, .sizeBtn {
+  background: transparent;
+  border: 2px solid currentColor;
+}
+.barBtn:hover, .sizeBtn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* On a narrow phone the bar wraps: the name on the first row, the buttons
+   on the second, so nothing runs off the edge at 360 px or at a larger text
+   size. */
+@media (max-width: 34rem) {
+  .headInner { flex-wrap: wrap; padding: 2px var(--sp-3) var(--sp-2); gap: 0 var(--sp-2); }
+  .headNav { width: 100%; flex-wrap: wrap; }
+  .brand { font-size: 1rem; gap: 8px; }
 }
 
 .foot {
   margin-top: auto;
+  background: var(--sheet-2);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.footInner {
+  max-width: var(--wide);
+  margin: 0 auto;
   padding: var(--sp-6) var(--sp-4) var(--sp-7);
-  background: var(--ink);
-  color: #fff;
 }
-
-.footLine {
-  font-family: var(--display);
-  font-size: var(--t-sm);
-  line-height: 1.6;
-  max-width: 52ch;
-  opacity: 0.85;
-  margin: 0 0 var(--sp-5);
-}
-
+.footLine { max-width: 52ch; margin: 0 0 var(--sp-4); font-size: 0.9375rem; }
 .footNav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-5);
-  padding-top: var(--sp-4);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: var(--t-2xs);
+  align-items: center;
+  gap: var(--sp-2) var(--sp-5);
+  font-size: 0.9375rem;
 }
-.footNav a { color: #fff; opacity: 0.7; text-decoration: underline; text-underline-offset: 3px; }
-.footNav a:hover { opacity: 1; }
-.footNote { opacity: 0.6; }
+.footNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--ink);
+}
 
 .footSlim {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--sp-4);
+  gap: var(--sp-2) var(--sp-4);
+  max-width: var(--wide);
+  width: 100%;
+  margin-inline: auto;
   padding: var(--sp-4);
-  background: var(--ink);
-  color: #fff;
-  font-size: var(--t-2xs);
+  color: var(--muted);
+  font-size: 0.875rem;
 }
-.footSlim a { color: #fff; opacity: 0.85; text-underline-offset: 3px; }
-.footSlim a:hover { opacity: 1; }
 
-@media (min-width: 52rem) {
-  .head { padding: 1rem var(--sp-6); }
-  .foot { padding: var(--sp-6) var(--sp-6) var(--sp-7); }
-  .footSlim { padding: var(--sp-4) var(--sp-6); }
+/* The LMS frame (960x600) keeps the bar to about 48 px (layout token
+   header-max-lms). */
+@media (min-width: 700px) and (max-height: 700px) {
+  .headInner { min-height: 48px; padding-block: 0; }
+}
+
+@media print {
+  .head, .foot, .footSlim, .skipLink { display: none !important; }
 }

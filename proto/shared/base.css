@@ -1,0 +1,29 @@
+/* Shared reset for the sprint prototypes. Each prototype sets its own tokens. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[tabindex="-1"]:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+.proto-note { font: 12px/1.4 system-ui, sans-serif; padding: 6px 12px; background: #fff8c5; color: #3a3000; text-align: center; }
+@media print {
+  button, .proto-note, header, nav, [role="banner"] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
+/* Shared re-read panel (Flow.again) */
+.again summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; padding: 0 16px; border: 1px solid currentColor; border-radius: 6px; list-style: none; margin-top: 12px; }
+.again summary::-webkit-details-marker { display: none; }
+.again-lines { margin: 10px 0 0; padding: 0 0 0 1.1em; font-size: 16px; line-height: 1.45; }
+.again-lines li { margin: 0 0 6px; }
+
+/* Shared content blocks (6 Dec): the outcome's judgement line and the practical steps on the takeaway. */
+.judgement { font-weight: 700; }
+.steps-head { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: .4rem; }

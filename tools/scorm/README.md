@@ -9,7 +9,7 @@ any user of this repo, no commercial wrapper required.
 
 ```bash
 npm run test:scorm                       # adapter unit test (mock LMS API)
-npm run build:scorm -- f2-shadow-ai "AI Risk Practice: The Shortcut"
+npm run build:scorm -- f2-shadow-ai "AI Risk Practice: Pasting client work into a free AI tool"
 # → dist-scorm/ai-risk-practice-f2-shadow-ai-scorm2004.zip
 ```
 

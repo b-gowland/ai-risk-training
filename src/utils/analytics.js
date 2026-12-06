@@ -32,6 +32,11 @@ const safe = (fn) => {
   try { fn(); } catch { /* never throw — analytics must not break the app */ }
 };
 
+// One pageview per screen of the app (see public/plausible-init.js). The
+// address recorded is the page's own, with the hash route: the same "page you
+// visited" the Privacy page lists, nothing more.
+export const trackPageview = () => safe(() => trackEvent('pageview'));
+
 export const trackScenarioStarted = (scenarioId, scenarioTitle) =>
   safe(() => trackEvent('Scenario Started', {
     props: { scenario_id: scenarioId, scenario_title: scenarioTitle },

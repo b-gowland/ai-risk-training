@@ -152,23 +152,27 @@ function SystemOutput({ a }) {
    A call rendered as text, so no beat in the product requires hearing
    (§5.2). Disfluencies and timing are where voice-clone tells live, so
    they are authored into the line, not described around it. */
-function Transcript({ a }) {
+function Transcript({ a, marked }) {
+  // `marked` (a Set) holds the line numbers, 'source' or 'note' that the
+  // player's ticked warning signs point at. Highlighting is visual; the
+  // ticked list itself is what a screen reader hears (aria-pressed).
+  const on = (k) => (marked?.has(k) ? s.marked : undefined);
   return (
     <div className={`${s.frame} ${s.transcript}`}>
-      <div className={s.transcriptHead}>
+      <div className={`${s.transcriptHead} ${on('source') || ''}`}>
         <span>{a.source}</span>
         {a.duration && <><span className="srOnly">, </span><span className={s.transcriptDur}>{a.duration}</span></>}
       </div>
       <ol className={s.lines}>
         {a.lines.map((l, i) => (
-          <li key={i}>
+          <li key={i} className={[l.speaker === 'You' ? s.you : '', on(i) || ''].join(' ').trim() || undefined}>
             {l.time && <><span className={s.time}>{l.time}</span><span className="srOnly">, </span></>}
             <span className={s.speaker}>{l.speaker}</span><span className="srOnly">: </span>
             <span className={s.said}>{l.text}</span>
           </li>
         ))}
       </ol>
-      {a.note && <p className={s.transcriptNote}>{a.note}</p>}
+      {a.note && <p className={`${s.transcriptNote} ${on('note') || ''}`}>{a.note}</p>}
     </div>
   );
 }
@@ -182,7 +186,7 @@ const RENDERERS = {
   transcript:       Transcript,
 };
 
-export default function Artefact({ artefact }) {
+export default function Artefact({ artefact, marked }) {
   if (!artefact) return null;
 
   const Renderer = RENDERERS[artefact.type];
@@ -199,7 +203,7 @@ export default function Artefact({ artefact }) {
   return (
     <figure className={s.wrap}>
       {artefact.caption && <figcaption className={s.caption}>{artefact.caption}</figcaption>}
-      <Renderer a={artefact} />
+      <Renderer a={artefact} marked={marked} />
     </figure>
   );
 }

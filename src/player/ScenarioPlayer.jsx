@@ -108,7 +108,7 @@ function ScenarioMachine({ id }) {
         </p>
         <p className={s.missingLinks}>
           <Link to="/">See what you can play</Link>
-          <Link to="/about">Where to go next</Link>
+          <Link to="/about">See where to go next</Link>
         </p>
       </main>
     );

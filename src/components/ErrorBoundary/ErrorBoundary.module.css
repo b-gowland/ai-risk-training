@@ -19,7 +19,7 @@
 }
 
 .heading {
-  font-family: var(--font-display);
+  font-family: var(--display);
   font-size: 24px;
   font-weight: 700;
   color: var(--c-ink);
@@ -47,7 +47,7 @@
   border-radius: 6px;
   padding: 12px 28px;
   font-size: 15px;
-  font-family: var(--font-sans);
+  font-family: var(--display);
   font-weight: 500;
   cursor: pointer;
   transition: opacity .2s;
@@ -65,7 +65,7 @@
   margin-top: 32px;
   text-align: left;
   font-size: 11px;
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: 6px;

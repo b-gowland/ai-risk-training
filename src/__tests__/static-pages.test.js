@@ -220,22 +220,23 @@ describe('static pages (dist/, post-build)', () => {
     for (const s of scenarios) expect(llms).toContain(`- ${s.question} ${s.tell}`);
   });
 
-  it('scenario pages look like the app: same web fonts, and the scenario scene', () => {
-    // They fell back to system fonts and had no image, so a shared link
-    // looked like a different site from the app (18 Oct).
+  it('scenario pages look like the app: same web fonts, and no decorative picture', () => {
+    // They fell back to system fonts, so a shared link looked like a different
+    // site from the app (18 Oct). The starter watercolours came out in the
+    // design sprint (6 Dec): pictures in the app are the scenario's own objects.
     const link = /<link href="\/fonts\/fonts\.css" rel="stylesheet">/;
     expect(read('index.html')).toMatch(link);
     for (const s of scenarios) {
       const html = read(`scenarios/${s.id}/index.html`);
       expect(html, s.id).toMatch(link);
-      if (s.scene) expect(html, s.id).toContain(`src="/scenes/${s.scene}.webp"`);
+      expect(html, s.id).not.toContain('/scenes/');
     }
   });
 
   it('serves its own fonts, and no page asks Google for them', () => {
     // Google Fonts sent each visitor's IP address to Google (audit, 26 Nov).
     const css = read('fonts/fonts.css');
-    for (const f of ['Newsreader', 'Archivo', 'Archivo Black', 'IBM Plex Mono']) {
+    for (const f of ['Schibsted Grotesk', 'Atkinson Hyperlegible Next', 'IBM Plex Mono']) {
       expect(css).toContain(`font-family: '${f}'`);
     }
     for (const [, file] of css.matchAll(/url\(([^)]+)\)/g)) {

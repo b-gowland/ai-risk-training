@@ -1,4 +1,4 @@
-// home-voice-clone.js — Is That Really Mum?
+// home-voice-clone.js — Mum calls asking for money
 // At Home. Four-beat schema (FREE_PRODUCT §4).
 //
 // Per §5.4 this is NOT a scenario about listening harder. Human detection of
@@ -20,7 +20,7 @@ export const scenario = {
   id: `home-voice-clone`,
   door: `home`,
   risk_ref: `C4`,
-  title: `Is That Really Mum?`,
+  title: `Mum calls asking for money`,
   shelfLine: `Your mum calls in tears, needs money in twenty minutes, and says not to tell your dad.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
@@ -72,19 +72,21 @@ export const scenario = {
         ],
         note: `The number that called is the one saved in your phone as Mum.`,
       },
-      // Flags (27 Nov 2026): look before you act. The reveal splits the
+      // Flags (27 Nov 2026): look before you act. `at` marks where each one is in
+      // the call (line numbers from 0, or `source` / `note`), so ticking it
+      // highlights that line; every item has one (same feedback, 6 Dec 2026). The reveal splits the
       // warning signs, which are about what is asked, from the details that
       // settle nothing, which are about how real it feels. Caller ID can be
       // faked and a cloned voice can't be told apart by ear.
       flags: {
         prompt: `Before you answer, tap anything in that call that makes you pause.`,
         items: [
-          { id: `voice`, label: `It sounds exactly like her`, matters: false },
-          { id: `deadline`, label: `A deadline: twenty minutes`, matters: true },
-          { id: `number`, label: `Her number is on the screen`, matters: false },
-          { id: `secret`, label: `"Don't tell your father"`, matters: true },
-          { id: `detail`, label: `The detail about the car park`, matters: false },
-          { id: `account`, label: `Money to an account she'll text you`, matters: true },
+          { id: `voice`, label: `It sounds exactly like her`, matters: false, at: [0, 2, 4] },
+          { id: `deadline`, label: `A deadline: twenty minutes`, matters: true, at: [7] },
+          { id: `number`, label: `Her number is on the screen`, matters: false, at: [`source`, `note`] },
+          { id: `secret`, label: `"Don't tell your father"`, matters: true, at: [5] },
+          { id: `detail`, label: `The detail about the car park`, matters: false, at: [4] },
+          { id: `account`, label: `Money to an account she'll text you`, matters: true, at: [7] },
         ],
         signsHead: `The warning signs`,
         neutralHead: `What settles nothing either way`,
@@ -128,19 +130,24 @@ export const scenario = {
     },
 
     n2_callback: {
+      // Practise the check itself (design sprint, 6 Dec 2026, N4): the player
+      // chooses the number, rather than reading that it was done. Planning the
+      // exact action makes people more likely to do it when it happens.
       prose: [
-        `You find her in your contacts and press call. You use the number you have had for nine years, not the one that just rang you.`,
+        `You're off the call. Your hands are shaking. The call is at the top of your recent calls, and Mum is in your contacts where she always is.`,
       ],
       decision: {
-        prompt: `It rings four times.`,
+        prompt: `Who do you ring, and on which number?`,
         choices: [
-          { id: `a`, label: `Wait it out`, quality: `good`,
-            consequence: `On the fifth ring she picks up. She is at home with the radio on, nowhere near a car park.` },
-          { id: `b`, label: `Hang up and call your dad instead`, quality: `good`,
+          { id: `a`, label: `Mum, on the number saved in your contacts`, quality: `good`,
+            consequence: `You open your contacts and press Mum, the number you've had for nine years. It rings five times. Then she picks up, at home with the radio on, nowhere near a car park.` },
+          { id: `c`, label: `Press redial on the call that just came in`, quality: `partial`,
+            consequence: `It rings five times and your mum picks up, at home with the radio on. Redial only reached her because the call showed her real number. If they had rung from a "borrowed phone", redial would have put you straight back through to them.` },
+          { id: `b`, label: `Your dad, on his own mobile`, quality: `good`,
             consequence: `He answers on the second ring. Mum is in the room with him.` },
         ],
       },
-      branches: { a: `n3_who`, b: `n3_who` },
+      branches: { a: `n3_who`, b: `n3_who`, c: `n3_who` },
     },
 
     n2_dad: {
@@ -314,7 +321,7 @@ export const scenario = {
 
   outcomes: {
     outcome_protected: {
-      heading: `You caught it, then you told people`,
+      heading: `You caught it and warned the family`,
       tone: `good`,
       score: 100,
       reaction: `Hanging up on someone who sounds like your mum in distress is hard. The call was built so you wouldn't.`,

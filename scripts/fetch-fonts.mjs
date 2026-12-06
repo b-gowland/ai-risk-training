@@ -5,7 +5,7 @@
 // Run it only to change the fonts: `node scripts/fetch-fonts.mjs`. It writes
 // public/fonts/fonts.css (the @font-face rules, same faces, weights and
 // unicode ranges Google serves) and one .woff2 per file, plus each family's
-// licence (all four are SIL Open Font License 1.1). Commit what it writes.
+// licence (all three are SIL Open Font License 1.1). Commit what it writes.
 // The app (index.html) and the static pages (build-static-pages.mjs) both
 // link /fonts/fonts.css. Its font URLs are relative, so the SCORM packages
 // (built with a relative base) find them too.
@@ -16,11 +16,14 @@ import { fileURLToPath } from 'node:url';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'fonts');
 
-// The same request index.html used to make, so nothing changes visually.
-const CSS_URL = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&display=swap';
+// The brand fonts since the 6 Dec 2026 design sprint: Schibsted Grotesk for
+// headings, Atkinson Hyperlegible Next for text (made for low-vision readers),
+// IBM Plex Mono for addresses inside artefacts. They replaced Archivo, Archivo
+// Black and Newsreader.
+const CSS_URL = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap';
 // A current browser's user agent, so Google returns woff2 with unicode ranges.
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const LICENCES = { 'Archivo': 'archivo', 'Archivo Black': 'archivoblack', 'Newsreader': 'newsreader', 'IBM Plex Mono': 'ibmplexmono' };
+const LICENCES = { 'Schibsted Grotesk': 'schibstedgrotesk', 'Atkinson Hyperlegible Next': 'atkinsonhyperlegiblenext', 'IBM Plex Mono': 'ibmplexmono' };
 
 const get = async (url, as = 'text') => {
   const res = await fetch(url, { headers: { 'User-Agent': UA } });

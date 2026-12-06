@@ -18,7 +18,7 @@ Validate with `npm run audit` (all registered) or
 export const scenario = {
   id:          `f2-shadow-ai`,      // matches the filename
   door:        `work`,              // 'home' | 'work' — situational, not identity
-  title:       `The Shortcut`,
+  title:       `Pasting client work into a free AI tool`,
   shelfLine:   `A colleague tells you to paste the client brief into a free AI tool.`,
   question:    `Can I paste work documents into a free AI tool?`, // what someone would search; `tell` answers it
   scene:       `desk-casual`,       // optional; must exist as public/scenes/<key>.webp
@@ -127,8 +127,19 @@ affordable there, and fewer makes the debrief generic. At least one each of
 containing apostrophes cause parse errors, and this corpus is full of
 apostrophes.
 
-**Scenes** must exist on disk. One image per scenario at Setup, never per
-node. A scenario with no scene passes with a warning.
+**Flags** (the "signs you noticed" checklist on a node) may give each item
+an `at`: where that sign is in the node's artefact. It is a line index in a
+transcript, or `source` (the caller line) or `note` (the note under it).
+Ticking the item highlights that place before the reveal, so the checklist
+and the artefact teach the same thing (design sprint, 6 Dec 2026). Give `at`
+to every item on a node or to none: if only the right signs highlighted, the
+highlight would give the answer away. Each value must point at something
+that exists.
+
+**Scenes** (`scene`, `doorScene`) are no longer shown. The starter
+watercolours came out in the design sprint (6 Dec 2026), because pictures in
+the app are the scenario's own objects. The fields and files stay until the
+content pass removes them, and the audit still checks the files exist.
 
 ---
 

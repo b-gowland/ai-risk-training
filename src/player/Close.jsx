@@ -23,7 +23,7 @@
 // made in the browser. Nothing is stored; the share method is the only thing
 // counted, as the Privacy page already says.
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
 import { reminderFile, scenarioUrl } from './reminder.js';
@@ -37,6 +37,21 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   const twinChosen = twin?.options.find((o) => o.id === twinAnswer);
   const link = scenarioUrl(scenario.id);
   const familyText = `${scenario.tell}\n\nTry it (about seven minutes, free): ${link}`;
+
+  // Answering or skipping unmounts the button that was pressed. Move focus to
+  // what appeared in its place (the answer, else the next question, else the
+  // tell), so keyboard and screen-reader users keep their place (WCAG 2.4.3).
+  const recallRef = useRef(null);
+  const twinRef = useRef(null);
+  const twinHeadRef = useRef(null);
+  const tellRef = useRef(null);
+  const focusAfter = (...refs) => requestAnimationFrame(() => refs.find((r) => r.current)?.current.focus());
+  const seen = useRef({ recallAnswer, twinAnswer });
+  useEffect(() => {
+    if (recallAnswer && recallAnswer !== seen.current.recallAnswer) focusAfter(recallRef, twinHeadRef, tellRef);
+    if (twinAnswer && twinAnswer !== seen.current.twinAnswer) focusAfter(twinRef, tellRef);
+    seen.current = { recallAnswer, twinAnswer };
+  }, [recallAnswer, twinAnswer]);
 
   const answerTwin = (id) => {
     setTwinAnswer(id);
@@ -78,13 +93,9 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   };
 
   return (
-    <article className={s.screen} tabIndex={-1} aria-labelledby="close-title">
-      <div className={s.margin}>
-        <p className={s.beat}>What made this look legitimate</p>
-      </div>
-
+    <article className={`${s.screen} ${s.sheet} ${s.medium}`} tabIndex={-1} aria-labelledby="close-title">
       <div className={s.body}>
-        <h1 id="close-title" className="srOnly">What made this look legitimate</h1>
+        <h1 id="close-title" className={s.beatTitle}>What made this look legitimate</h1>
         {(() => {
           const frame = scenario.debrief.frame;
           const explicit = scenario.debrief.keyLine;
@@ -132,16 +143,16 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             </>
           )}
           {answered && chosen && (
-            <>
+            <div ref={recallRef} tabIndex={-1}>
               <p className={s.chosen}>{chosen.label}</p>
               <div className={s.prose}><p>{chosen.note}</p></div>
-            </>
+            </div>
           )}
         </section>
 
         {twin && answered && (
           <section className={s.closeSection}>
-            <h2 className={s.sectionHead}>{twin.prompt}</h2>
+            <h2 className={s.sectionHead} ref={twinHeadRef} tabIndex={-1}>{twin.prompt}</h2>
             {!twinAnswer && (
               <>
                 <ul className={s.options}>
@@ -159,22 +170,29 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               </>
             )}
             {twinChosen && (
-              <>
+              <div ref={twinRef} tabIndex={-1}>
                 <p className={s.chosen}>{twinChosen.label}</p>
                 <div className={s.prose}><p>{twinChosen.note}</p></div>
-              </>
+              </div>
             )}
           </section>
         )}
 
-        <section className={s.tellBlock}>
-          <blockquote className={s.tell}>{scenario.tell}</blockquote>
+        {/* The check to keep, as a card you can print on A6 (design sprint,
+            6 Dec 2026). Printing it prints this card alone (named page). */}
+        <section className={s.tellBlock} aria-labelledby="tell-head">
+          <h2 id="tell-head" className={s.sectionHead}>The check to keep</h2>
+          <div className={s.card}>
+            <div className={s.cardHead}>
+              <span>AI Risk Practice</span>
+              <span>{scenario.title}</span>
+            </div>
+            <blockquote className={s.tell} ref={tellRef} tabIndex={-1}>{scenario.tell}</blockquote>
+            <p className={s.cardFoot}>{link}</p>
+          </div>
           <div className={s.shareRow}>
-            <button type="button" className={s.secondary} onClick={shareTell}>
-              {copied ? 'Copied' : 'Share this'}
-            </button>
             <a
-              className={s.secondaryAsLink}
+              className={s.primaryLink}
               href={`https://wa.me/?text=${encodeURIComponent(familyText)}`}
               target="_blank"
               rel="noreferrer"
@@ -182,6 +200,12 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             >
               Send to family on WhatsApp
             </a>
+            <button type="button" className={s.secondary} onClick={shareTell}>
+              {copied ? 'Copied' : 'Share this'}
+            </button>
+            <button type="button" className={s.secondary} onClick={() => window.print()}>
+              Print it as a card
+            </button>
             <button type="button" className={s.secondary} onClick={downloadReminder}>
               Remind me in two weeks
             </button>
@@ -219,7 +243,6 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
                     <span className={s.nextDoor}>{sc.door === 'home' ? 'At home' : 'At work'}</span>
                     <span className="srOnly">: </span>
                     <span className={s.nextLine}>{sc.shelfLine}</span>
-                    <span className={s.nextGo} aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
@@ -231,7 +254,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
         <div className={s.closeFoot}>
           <button type="button" className={s.secondary} onClick={onReplay}>Play it differently</button>
           <Link className={s.secondaryLink} to="/about">
-            Where to go next
+            See where to go next
           </Link>
         </div>
       </div>

@@ -384,6 +384,16 @@ for (const sc of targets) {
     if (!items.some((x) => x.matters) || !items.some((x) => !x.matters))
       fail('flags', `${id}: needs both warning signs and details that settle nothing`);
     for (const x of items) if (!x.id || !x.label || typeof x.matters !== 'boolean') fail('flags', `${id}: each item needs id, label and matters`);
+    // Same feedback before the reveal (design sprint, 6 Dec 2026): ticking a sign
+    // highlights where it is in the call. If one item points at the call, every
+    // item must, or ticking each box would show which ones are the real signs.
+    const pointed = items.filter((x) => Array.isArray(x.at) && x.at.length);
+    if (pointed.length && pointed.length !== items.length)
+      fail('flags', `${id}: ${pointed.length} of ${items.length} items point at the call ('at'); all or none`);
+    const lines = n.artefact?.lines?.length ?? 0;
+    for (const x of pointed) for (const a of x.at)
+      if (!(a === 'source' || a === 'note' || (Number.isInteger(a) && a >= 0 && a < lines)))
+        fail('flags', `${id}: item '${x.id}' points at '${a}', which isn't a line, 'source' or 'note'`);
   }
 
   /* ── The close ───────────────────────────────────────────────── */

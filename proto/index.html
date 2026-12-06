@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design prototypes</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(shared/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(shared/fonts/atkinson-hyperlegible-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#14161a,#f2f2f0);--line:light-dark(#c9ccd1,#4a4f57);--muted:light-dark(#4a4f57,#c3c6cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font:800 clamp(1.9rem,5vw,2.6rem)/1.08 "Schibsted Grotesk",system-ui,sans-serif;margin:0 0 .75rem;text-wrap:balance}
+ul{list-style:none;padding:0;margin:2rem 0;display:grid;gap:1rem}
+a.card{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;min-height:44px}
+a.card:hover{border-color:var(--ink)}
+a.card strong{display:block;font:700 1.25rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;margin-bottom:.3rem}
+p.small{color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Four ways the scenarios could look</h1>
+<p>Each version runs the home page and one full scenario, <em>Mum calls asking for money</em>, with the same words and the same choices. Only the design changes. None of them is the live site.</p>
+<ul>
+<li><a class="card" href="a/index.html"><strong>A: on the phone</strong>The call plays out on a phone screen, with live captions and the choices as a menu.</a></li>
+<li><a class="card" href="b/index.html"><strong>B: a picture book</strong>The story is told a page at a time, with painted pictures and speech bubbles.</a></li>
+<li><a class="card" href="c/index.html"><strong>C: the case file</strong>It opens on the recording, then shows the transcript, and marks the warning signs after you decide.</a></li>
+<li><a class="card" href="d/index.html"><strong>D: the workbook</strong>A plain public-service page, with the call beside each question and the check to keep as a card you can print.</a></li>
+</ul>
+<p class="small">Try each one on a phone and on a computer. The order you try them in doesn't matter.</p>
+</main>
+</body>
+</html>
