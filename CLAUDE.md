@@ -24,6 +24,9 @@ scenario branches or endings, also read `npm run joins`.
   English. Avoid machine-writing patterns: "isn't X. It's Y" contrasts,
   aphorism closers, filler intensifiers, signposting. `npm run readability`
   and the audit flag them.
+- **Writing standard:** all text follows [`docs/WRITING-STANDARD.md`](docs/WRITING-STANDARD.md)
+  (titles, hooks, endings, buttons, emails, posts, set-level sameness).
+  `npm run writing` warns; read it after any wording change.
 - **Endings and joins:** a screen or ending reached from several choices may
   only claim what every one of those routes did. Use `{ when }` / `{ unless }`
   paragraphs (`resolveParas`), never text written for one route.
