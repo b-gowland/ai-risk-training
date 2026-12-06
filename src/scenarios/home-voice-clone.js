@@ -1,4 +1,4 @@
-// home-voice-clone.js — Is That Really Mum?
+// home-voice-clone.js — Mum calls asking for money
 // At Home. Four-beat schema (FREE_PRODUCT §4).
 //
 // Per §5.4 this is NOT a scenario about listening harder. Human detection of
@@ -20,7 +20,7 @@ export const scenario = {
   id: `home-voice-clone`,
   door: `home`,
   risk_ref: `C4`,
-  title: `Is That Really Mum?`,
+  title: `Mum calls asking for money`,
   shelfLine: `Your mum calls in tears, needs money in twenty minutes, and says not to tell your dad.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
@@ -314,7 +314,7 @@ export const scenario = {
 
   outcomes: {
     outcome_protected: {
-      heading: `You caught it, then you told people`,
+      heading: `You caught it and warned the family`,
       tone: `good`,
       score: 100,
       reaction: `Hanging up on someone who sounds like your mum in distress is hard. The call was built so you wouldn't.`,

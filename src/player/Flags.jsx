@@ -50,7 +50,7 @@ export function FlagPicker({ flags, onDone }) {
           aria-describedby="flags-hint"
           onClick={() => (picked.length === 0 ? setNudged(true) : onDone(picked))}
         >
-          Now decide
+          See the choices
         </button>
         <button type="button" className={s.skip} onClick={() => onDone([])}>
           Skip this

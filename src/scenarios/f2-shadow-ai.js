@@ -1,4 +1,4 @@
-// f2-shadow-ai.js — The Shortcut
+// f2-shadow-ai.js — Pasting client work into a free AI tool
 // At Work. Rebuilt July 2026 to the four-beat schema (FREE_PRODUCT §4).
 // Perspective: the person who pastes, not the person who investigates.
 
@@ -6,12 +6,12 @@ export const scenario = {
   id: `f2-shadow-ai`,
   door: `work`,
   risk_ref: `F2`,
-  title: `The Shortcut`,
+  title: `Pasting client work into a free AI tool`,
   shelfLine: `A colleague tells you to paste the client brief into a free AI tool.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `Can I paste work documents into a free AI tool?`,
-  hook: `It's four o'clock. Your colleague says just put the client brief through an AI tool.`,
+  hook: `It's four o'clock and your colleague says to just put the client brief through a free AI tool.`,
   doorScene: `door-work`,
   scene: `desk-casual`,
   determinacy: `clean`,

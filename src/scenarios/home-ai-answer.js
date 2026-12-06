@@ -1,4 +1,4 @@
-// home-ai-answer.js — The Answer That Wasn't
+// home-ai-answer.js — Asking AI if you're covered overseas
 // At Home. Four-beat schema (FREE_PRODUCT §4). Built from the everyday-p2
 // hallucination scenario, July 2026.
 // Perspective: someone planning a trip who asks an AI a consequential
@@ -22,12 +22,12 @@ export const scenario = {
   id: `home-ai-answer`,
   door: `home`,
   risk_ref: `A1`,
-  title: `The Answer That Wasn't`,
-  shelfLine: `An AI says your car insurance covers you overseas. You're about to book on that.`,
+  title: `Asking AI if you're covered overseas`,
+  shelfLine: `You're booking a trip to New Zealand on an AI's word that your car insurance covers you there.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `Can I trust what an AI chatbot tells me about my insurance cover?`,
-  hook: `The AI said your car insurance covers you driving in New Zealand, and named a law. You're about to book.`,
+  hook: `The AI said your car insurance covers you in New Zealand, and even named the law that says so.`,
   scene: `phone-search`,
   determinacy: `clean`,
 
@@ -197,7 +197,7 @@ export const scenario = {
 
   outcomes: {
     outcome_safe_shared: {
-      heading: `Caught it, and passed on the useful half`,
+      heading: `You caught it and passed on what helps`,
       tone: `good`,
       score: 100,
       reaction: `You made a phone call that felt like a silly question. Those eleven minutes on hold made the difference.`,
@@ -233,7 +233,7 @@ export const scenario = {
     },
 
     outcome_shared: {
-      heading: `Paid for it, then made it worth something`,
+      heading: `You paid, then made it count for others`,
       tone: `warn`,
       score: 55,
       reaction: `Turning your own expensive week into twenty seconds of useful advice is the best use of it.`,

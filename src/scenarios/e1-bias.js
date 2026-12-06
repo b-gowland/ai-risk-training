@@ -1,4 +1,4 @@
-// e1-bias.js — The Pattern in the Shortlists
+// e1-bias.js — AI shortlists keep showing one type of person
 // At Work. Migrated to the four-beat schema (FREE_PRODUCT §4) July 2026.
 // Perspective: a hiring coordinator who notices a pattern — a staff decision
 // about whether and how to raise a concern, not an executive's remediation.
@@ -13,12 +13,12 @@ export const scenario = {
   id: `e1-bias`,
   door: `work`,
   risk_ref: `E1`,
-  title: `The Pattern in the Shortlists`,
-  shelfLine: `The AI recruitment tool keeps producing the same narrow profile. Do you say something?`,
+  title: `AI shortlists keep showing one type of person`,
+  shelfLine: `The AI recruitment tool keeps shortlisting the same narrow type of person, across ten very different jobs.`,
   // The question someone would type, answered by `tell`. Shown on the
   // static page and as FAQPage structured data.
   question: `How do you spot bias in an AI recruitment tool?`,
-  hook: `Ten AI shortlists, the same narrow profile every time. Your colleague noticed first. Now you see it too.`,
+  hook: `Your colleague noticed first: ten AI shortlists for very different jobs, all the same narrow profile.`,
   scene: `chart-declining`,
   determinacy: `clean`,
 
@@ -207,7 +207,7 @@ export const scenario = {
 
   outcomes: {
     outcome_great: {
-      heading: `Raised early, checked, and the gap closed`,
+      heading: `Raised early and checked, so the gap closed`,
       tone: `good`,
       score: 100,
       reaction: `Saying "something looks off" before you can prove it takes nerve, and it was the most useful thing anyone did here.`,
@@ -294,5 +294,5 @@ export const scenario = {
       context: `Confirming bias needs protected data handled properly. The bad ending came partly from someone trying to get it informally. Give investigations an approved way to get it.` },
   ],
 
-  tell: `AI bias is invisible one decision at a time. It only shows when you look at many together, so someone has to look on purpose.`,
+  tell: `If an AI tool helps choose people, compare its results across many decisions, and raise any pattern you see with whoever owns the tool.`,
 };
