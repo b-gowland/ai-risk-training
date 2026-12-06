@@ -20,3 +20,9 @@ rebuilt. They are not the live site and are not linked from it.
   and Schibsted Grotesk licences are those of the upstream projects).
 - To view: serve the repo root with any static server and open `/proto/a/`,
   `/proto/b/` or `/proto/c/`. `?screen=decide` opens a given screen.
+
+## Screenshots
+
+`screens/` holds contact sheets of each prototype: the phone flow at 360 px,
+the 960×600 frame an LMS uses, and dark mode. They are for reviewers who
+can't run the pages.
