@@ -31,7 +31,23 @@
   const seed = Math.random();
   window.Flow.shuffle = (list) => list.map((x, i) => [((Math.sin((i + 1) * 9301 * seed) + 1) * 1e4) % 1, x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
   window.Flow.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  window.Flow.share = async (text, btn) => {
+  // Words that are not part of a design's idea are the same in all three, so
+  // the test compares designs, not wording (review loop 2, 6 Dec).
+  window.Flow.UI = {
+    homeTitle: 'Practise the moments AI is used to fool you',
+    homeLede: 'Short situations at home and at work. You decide what to do, then see what happens. Free, no sign-up, and nothing is scored.',
+    signsHeading: 'What should have made you pause',
+    frameHeading: 'How it was built to fool you',
+    toTell: 'See the check to keep',
+    tellHeading: 'The check to keep',
+    again: 'Read the call again',
+  };
+  window.Flow.url = 'https://app.airiskpractice.org/scenarios/home-voice-clone/';
+  window.Flow.source = (m) => (m.source ? `Source: ${Flow.esc(m.source.who)}, ${Flow.esc(m.source.title)}, ${Flow.esc(m.source.date)}.` : '');
+  // A plain re-read of the call, for designs that hide it while you decide.
+  window.Flow.again = (m, open) => `<details class="again"${open ? ' open' : ''}><summary>${Flow.UI.again}</summary><ol class="again-lines">${m.call.lines.map((l) => `<li><b>${l.speaker === 'You' ? 'You' : 'Caller'}:</b> ${Flow.esc(l.text)}</li>`).join('')}</ol></details>`;
+  window.Flow.share = async (body, btn) => {
+    const text = `${body}\n\nTry it yourself: ${Flow.url}`;
     try {
       if (navigator.share) await navigator.share({ text });
       else { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }

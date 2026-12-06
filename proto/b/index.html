@@ -38,6 +38,9 @@ h2 { font: 400 26px/1.2 var(--story); margin: 0 0 10px; }
 .art { margin: 0 -20px 20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sheet); }
 .art img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 700px) { .art { margin: 0 0 24px; border-radius: 6px; } }
+/* Landscape frames such as a 960x600 LMS: keep the picture short so the action stays in view. */
+@media (min-width: 700px) and (max-height: 760px) { .art { aspect-ratio: auto; height: 200px; } }
+.door .start { font-style: normal; justify-self: start; margin-top: 2px; padding: 10px 16px; border-radius: 6px; background: var(--act); color: var(--act-ink); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 .lede { font-size: 19px; color: var(--ink-2); margin: 0 0 24px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 6px; border: 0; background: var(--act); color: var(--act-ink); font-weight: 700; font-size: 18px; }
 .btn.quiet { background: transparent; color: var(--act); box-shadow: inset 0 0 0 2px var(--act); }
@@ -69,10 +72,13 @@ h2 { font: 400 26px/1.2 var(--story); margin: 0 0 10px; }
 .outcome-label { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; margin-bottom: 8px; }
 .outcome-label i { width: 14px; height: 14px; display: inline-block; }
 .good i { background: #17663a; border-radius: 50%; }
+@media (prefers-color-scheme: dark) { .good i { background: #4cc47a; } }
 .partial i { background: linear-gradient(90deg, #8a5300 50%, transparent 50%); border: 2px solid #8a5300; border-radius: 50%; }
 .poor i { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid #b0261d; }
 .tell { font: italic 400 26px/1.4 var(--story); margin: 8px 0 24px; padding: 0; }
 .reader { color: var(--ink-2); font-size: 17px; }
+/* Short landscape frames (960x600 LMS): last, so it wins. */
+@media (min-width: 700px) and (max-height: 700px) { .opts.flags { grid-template-columns: 1fr 1fr; } .opts button { padding: 10px 14px; min-height: 48px; } .ask { margin-top: 8px; } }
 </style>
 </head>
 <body>
@@ -91,11 +97,11 @@ function render(st, go, C) {
   if (st.screen === 'home') {
     const item = (s) => `<button data-id="${s.id}"><b>${e(s.title)}</b><span>${e(s.shelf)}</span></button>`;
     h = `<div class="page"><div class="top"><span>AI Risk Practice</span><a href="#about">About</a></div>
-      <h1 data-focus>Short stories where AI is used to fool you, and you decide what happens</h1>
-      <p class="lede">Each one takes a few minutes. Free, no sign-up, and nothing is scored.</p>
+      <h1 data-focus>${Flow.UI.homeTitle}</h1>
+      <p class="lede">${Flow.UI.homeLede}</p>
       <div class="doors">
-        <button class="door" data-id="home-voice-clone"><img src="../shared/img/door-home.webp" alt="" width="800" height="600"><b>${e(m.title)}</b><span>${e(C.list[0].shelf)}</span></button>
-        <button class="door" data-id="${C.list.find((s) => s.door === 'work').id}"><img src="../shared/img/door-work.webp" alt="" width="800" height="600"><b>${e(C.list.find((s) => s.door === 'work').title)}</b><span>${e(C.list.find((s) => s.door === 'work').shelf)}</span></button>
+        <button class="door" data-id="home-voice-clone"><img src="../shared/img/door-home.webp" alt="" width="800" height="600"><b>${e(m.title)}</b><span>${e(C.list[0].shelf)}</span><em class="start">Start this story</em></button>
+        <button class="door" data-id="${C.list.find((s) => s.door === 'work').id}"><img src="../shared/img/door-work.webp" alt="" width="800" height="600"><b>${e(C.list.find((s) => s.door === 'work').title)}</b><span>${e(C.list.find((s) => s.door === 'work').shelf)}</span><em class="start">Start this story</em></button>
       </div>
       <section class="toc"><h2>At home</h2>${C.list.filter((s) => s.door === 'home').map(item).join('')}<h2>At work</h2>${C.list.filter((s) => s.door === 'work').map(item).join('')}</section></div>`;
   } else if (st.screen === 'cold') {
@@ -107,15 +113,15 @@ function render(st, go, C) {
       <p class="aside">${e(m.call.note)}</p><div class="row"><button class="btn" data-next>Keep reading</button></div></div>`;
   } else if (st.screen === 'flags') {
     h = `<div class="page">${top}<h1 class="ask" data-focus>${e(m.flags.prompt)}</h1><p class="reader" id="hint">Choose any that apply, then decide.</p>
-      <ul class="opts">${m.flags.items.map((f) => `<li><button aria-pressed="${st.flags.includes(f.id)}" data-flag="${f.id}">${e(f.label)}</button></li>`).join('')}</ul>
-      <div class="row"><button class="btn" data-next aria-describedby="hint">Decide what to do</button><button class="link" data-next>Skip this</button></div></div>`;
+      <ul class="opts flags">${m.flags.items.map((f) => `<li><button aria-pressed="${st.flags.includes(f.id)}" data-flag="${f.id}">${e(f.label)}</button></li>`).join('')}</ul>
+      <div class="row"><button class="btn" data-next aria-describedby="hint">Decide what to do</button><button class="link" data-next>Skip this</button></div>${Flow.again(m, false)}</div>`;
   } else if (st.screen === 'decide') {
-    h = `<div class="page">${top}${art('The phone screen shows Mum calling.')}<h1 class="ask" data-focus>${e(m.decision.prompt)}</h1>
-      <ul class="opts">${Flow.shuffle(m.decision.choices).map((c) => `<li><button data-choice="${c.id}">${e(c.label)}</button></li>`).join('')}</ul></div>`;
+    h = `<div class="page">${top}<h1 class="ask" data-focus>${e(m.decision.prompt)}</h1>
+      <ul class="opts">${Flow.shuffle(m.decision.choices).map((c) => `<li><button data-choice="${c.id}">${e(c.label)}</button></li>`).join('')}</ul>${Flow.again(m, false)}</div>`;
   } else if (st.screen === 'consequence') {
     const signs = m.flags.items.filter((f) => f.matters);
     h = `<div class="page">${top}<p class="reader">You chose: ${e(st.choice.label)}</p><h1 class="sr">What happened next</h1><div class="story"><p data-focus>${e(st.choice.consequence)}</p></div>
-      <h2>What should have made you pause</h2><p>${signs.map((f) => `<span class="mark">${e(f.label)}</span>`).join(', ')}.</p><p class="reader">${e(m.flags.note)}</p>
+      <h2>${Flow.UI.signsHeading}</h2><p>${signs.map((f) => `<span class="mark">${e(f.label)}</span>`).join(', ')}.</p><p class="reader">${e(m.flags.note)}</p>
       <div class="row"><button class="btn" data-next>Turn the page</button></div></div>`;
   } else if (st.screen === 'callback') {
     h = `<div class="page">${top}<div class="story">${m.callback.prose.map((p) => `<p>${e(p)}</p>`).join('')}</div><h1 class="ask" data-focus>${e(m.callback.decision.prompt)}</h1>
@@ -124,9 +130,9 @@ function render(st, go, C) {
     const o = m.outcomes[st.outcome]; const label = { good: 'Strong call', partial: 'Partly there', poor: 'Costly call' }[st.outcome];
     h = `<div class="page">${top}${st.cb ? `<div class="story"><p>${e(st.cb.consequence)}</p></div>` : ''}<p class="outcome-label ${st.outcome}"><i aria-hidden="true"></i>${label}</p>
       <h1 data-focus>${e(o.heading)}</h1><div class="story"><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}</div>
-      <h2>How the call was built</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<div class="row"><button class="btn" data-next>The one thing to remember</button></div></div>`;
+      <h2>${Flow.UI.frameHeading}</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<p class="reader">${Flow.source(m)}</p><div class="row"><button class="btn" data-next>${Flow.UI.toTell}</button></div></div>`;
   } else {
-    h = `<div class="page">${top}<h1 data-focus>The one thing to remember</h1><blockquote class="tell">${e(m.tell)}</blockquote>
+    h = `<div class="page">${top}<h1 data-focus>${Flow.UI.tellHeading}</h1><blockquote class="tell">${e(m.tell)}</blockquote>
       <div class="row"><button class="btn" data-share>Send it to your family</button><button class="btn quiet" onclick="print()">Print it as a card</button><button class="btn quiet" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
