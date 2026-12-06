@@ -28,11 +28,24 @@ const add = (where, genre, list) => list.forEach((f) => findings.push({ where, g
 
 // ── Extract text from JSX or HTML ─────────────────────────────────────────
 
-const clean = (s) => s.replace(/^[^<]*?\}\s*>\s*/, '').replace(/&rsquo;|&#8217;/g, '’').replace(/&lsquo;/g, '‘').replace(/&amp;/g, '&')
-  .replace(/&nbsp;|&#160;/g, ' ').replace(/&[a-z]+;/g, '').replace(/\s+/g, ' ').trim();
+// &amp; is decoded last, so "&amp;rsquo;" stays as written rather than being
+// decoded twice (CodeQL, 6 Dec 2026).
+const clean = (s) => s.replace(/^[^<]*?\}\s*>\s*/, '').replace(/&rsquo;|&#8217;/g, '’').replace(/&lsquo;/g, '‘')
+  .replace(/&nbsp;|&#160;/g, ' ').replace(/&(?!amp;)[a-z]+;/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+// Scripts, styles and comments carry no wording to check. Matched in any case
+// and removed until nothing changes, so a nested or split tag can't survive
+// one pass (CodeQL, 6 Dec 2026). This only reads our own files for the
+// wording audit; nothing here is shown to visitors.
+const NOT_WORDING = /<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|\{\/\*[\s\S]*?\*\/\}|<!--[\s\S]*?-->/gi;
+function withoutNonWording(src) {
+  let out = src;
+  for (let prev = null; prev !== out;) { prev = out; out = out.replace(NOT_WORDING, ''); }
+  return out;
+}
 
 export function extractMarkup(src) {
-  const body = src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|\{\/\*[\s\S]*?\*\/\}|<!--[\s\S]*?-->/g, '');
+  const body = withoutNonWording(src);
   const pick = (re, i = 1) => [...body.matchAll(re)].map((m) => clean(m[i].replace(/<[^>]+>/g, ' '))).filter((t) => /[a-z]/i.test(t));
   return {
     headings: pick(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g).filter((h) => !/[{}]/.test(h)),
