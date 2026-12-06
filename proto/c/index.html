@@ -162,11 +162,11 @@ function render(st, go, C) {
   } else if (st.screen === 'outcome') {
     const o = m.outcomes[st.outcome]; const label = { good: 'Strong call', partial: 'Partly there', poor: 'Costly call' }[st.outcome];
     h = `<div class="wrap">${st.cb ? `<p class="lede" style="margin-top:24px">${e(st.cb.consequence)}</p>` : ''}<p class="status ${st.outcome}"><i aria-hidden="true"></i>${label}</p>
-      <h1 data-focus style="margin-top:10px">${e(o.heading)}</h1><h2>What happened</h2><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}
+      <h1 data-focus style="margin-top:10px">${e(o.heading)}</h1><h2>What happened</h2><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}${Flow.judgement(o)}
       <h2>${Flow.UI.frameHeading}</h2>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<p class="small">${Flow.source(m)}</p>
       <div class="row"><button class="btn" data-next>${Flow.UI.toTell}</button></div></div>`;
   } else {
-    h = `<div class="wrap"><h1 data-focus>${Flow.UI.tellHeading}</h1><blockquote class="tell">${e(m.tell)}</blockquote>
+    h = `<div class="wrap"><h1 data-focus>${Flow.UI.tellHeading}</h1><blockquote class="tell">${e(m.tell)}</blockquote>${Flow.steps(m)}
       <div class="row"><button class="btn" data-share>Send it to your family</button><button class="btn quiet" onclick="print()">Print it as a card</button><button class="btn quiet" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
