@@ -30,7 +30,6 @@ import { createServer } from 'vite';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
-import sharp from 'sharp';
 import { CSP_META } from './lib/csp.mjs';
 
 const ROOT = process.cwd();
@@ -76,70 +75,62 @@ const esc = (s) =>
   String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ── Shared chrome ────────────────────────────────────────────────────
-// Minimal, inline, on-brand (§6: case-file register — hairlines, one
-// amber accent, Archivo for chrome, Newsreader for narrative prose). No
-// build-hash CSS dependency, so this can't break on an unrelated asset
-// rename.
+// Minimal, inline, on-brand: the app's "civic workbook" look and the shared
+// brand tokens (design sprint, 6 Dec 2026). Ink and paper, Schibsted
+// Grotesk for headings, Atkinson Hyperlegible Next for text, no all-capitals
+// labels. Values follow src/tokens.css (generated from the brand tokens);
+// they are written out here so these pages carry no build-hash CSS
+// dependency that an unrelated asset rename could break.
 const STYLE = `
-:root{--ground:#fbf8f2;--ink:#1c1a16;--ink-soft:#4f4a41;--ink-faint:#837c70;
---rule:#ded8ca;--rule-firm:#bdb6a8;--door-home:#d4855f;--door-work:#93a8a0;
---amber:#b0512b;--amber-deep:#8a3d1f;
---display:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
---heavy:'Archivo Black','Archivo',sans-serif;
---serif:'Newsreader','Iowan Old Style',Georgia,serif;}
+:root{--ground:#fff;--sheet:#fff;--sheet-2:#f5f5f3;--ink:#14161a;--ink-2:#3c4048;--muted:#5d626b;
+--rule:#dddfe2;--control:#80858d;--marker:#ffe14d;--focus:#2457d6;
+--display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+--body:'Atkinson Hyperlegible Next',-apple-system,'Segoe UI',Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--ground:#121417;--sheet:#1a1d21;--sheet-2:#202328;
+--ink:#ecebe7;--ink-2:#c9c8c3;--muted:#9c9fa6;--rule:#2c3036;--control:#767b84;--marker:#f2d43c;--focus:#7aa2ff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--display);
--webkit-font-smoothing:antialiased}
-a{color:var(--amber-deep)}
-header.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;
-padding:.9rem 1rem;background:var(--ink);color:#fff}
-header.bar a{color:#fff;text-decoration:none;font-family:var(--heavy);font-size:.875rem;
-letter-spacing:.01em;text-transform:uppercase}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:1.0625rem;
+line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 1rem;
+padding:2px 1rem;min-height:52px;background:#14161a;color:#fff;border-bottom:3px solid var(--marker)}
+header.bar a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;
+font-family:var(--display);font-weight:700}
 header.bar nav{display:flex;align-items:center;gap:1rem}
-header.bar nav a{font-family:inherit;font-size:.6875rem;font-weight:600;letter-spacing:.12em;opacity:.85}
-header.bar span{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
-@media (max-width:40rem){header.bar span{display:none}}
-main{max-width:44rem;margin:0 auto;padding:2rem 1rem 3rem}
+header.bar nav a{font-family:var(--body);font-weight:600;font-size:.9375rem}
+header.bar :focus-visible{outline-color:#ffe14d}
+main{max-width:44rem;margin:1.5rem auto;padding:1.5rem;background:var(--sheet);
+border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:3px}
 main.wide{max-width:60rem}
-h1{font-family:var(--heavy);font-weight:400;font-size:clamp(2rem,7vw,3rem);line-height:.95;
-letter-spacing:-.03em;text-transform:uppercase;margin:0 0 1rem}
-h2{font-family:var(--heavy);font-weight:400;font-size:1.4rem;letter-spacing:-.02em;
-text-transform:uppercase;border-bottom:3px solid var(--ink);padding-bottom:.5rem;
-margin:2rem 0 1rem}
-p{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;margin:0 0 1rem;max-width:38rem}
-.tell{font-family:var(--serif);font-size:1.2rem;line-height:1.4;font-weight:500;
-padding-left:.9rem;border-left:4px solid var(--amber);margin:1.5rem 0}
-h2.q{font-family:var(--display);font-weight:800;text-transform:none;font-size:1.25rem;
-letter-spacing:-.025em;line-height:1.15;border-bottom:none;padding:0;margin:2rem 0 .5rem}
+@media (max-width:30rem){main{margin:.75rem;padding:1rem}}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.15;
+letter-spacing:-.01em;margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.25;
+border-bottom:2px solid var(--ink);padding-bottom:.4rem;margin:2rem 0 1rem}
+p{font-size:1.0625rem;line-height:1.6;margin:0 0 1rem;max-width:40rem}
+.tell{font-family:var(--display);font-size:1.25rem;line-height:1.4;font-weight:700;
+padding-left:1rem;border-left:4px solid var(--ink);margin:1.5rem 0}
+h2.q{font-size:1.25rem;border-bottom:none;padding:0;margin:2rem 0 .5rem}
 h2.q+.tell{margin-top:.5rem}
-.meta{font-size:.8rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;
-margin:0 0 .5rem}
+.meta{font-size:.9375rem;font-weight:700;color:var(--ink-2);margin:0 0 .25rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-.btn{display:inline-block;font-family:var(--display);font-weight:600;font-size:.9rem;
-padding:.65rem 1.1rem;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:1rem;
+padding:0 1.25rem;text-decoration:none;border:2px solid var(--control);border-radius:3px;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .rows{list-style:none;margin:0;padding:0}
-.rows li{border-bottom:1px solid var(--rule);padding:.9rem 0}
-.rows a.play{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:500;font-size:1.0625rem}
-.rows a.play:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
-.rows .go{flex-shrink:0;font-size:.8rem;font-weight:600;color:var(--amber-deep);white-space:nowrap}
-.rows a.about{display:inline-block;margin-top:.35rem;font-size:.75rem;color:var(--ink-faint)}
-.doorlabel{display:inline-block;font-family:var(--heavy);font-size:.75rem;letter-spacing:.1em;
-text-transform:uppercase;padding:.2rem .6rem;margin-bottom:.75rem;color:#fff}
-.doorlabel.home{background:var(--door-home)}
-.doorlabel.work{background:var(--door-work)}
-/* Scenario pages: the app's Setup screen (Player.module.css), so a shared
-   link and the app read as the same site. */
-p.door{font-family:var(--display);font-size:.6875rem;font-weight:800;letter-spacing:.14em;
-text-transform:uppercase;color:var(--amber);margin:0 0 .75rem}
-h1.title{font-family:var(--display);font-weight:800;text-transform:none;
-font-size:clamp(2.125rem,5vw,3rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1rem}
-img.scene{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;
-border-top:5px solid var(--ink);margin:0 0 1.5rem;filter:saturate(.92)}
-.coldOpen p{font-size:1.25rem;line-height:1.42;margin:0 0 .75rem}
-footer{margin-top:3rem;padding:1.5rem 1rem;background:var(--ink);color:#fff;font-size:.8rem}
-footer a{color:#fff}
+.rows li{border-bottom:1px solid var(--rule);padding:.6rem 0}
+.rows a.play{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;min-height:44px;
+padding-top:.3rem;text-decoration:none;color:var(--ink);font-weight:700}
+.rows a.play:hover span:first-child{text-decoration:underline}
+.rows .go{flex-shrink:0;font-size:.9375rem;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.rows a.about{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;color:var(--ink-2)}
+.doorlabel{display:inline-block;font-weight:700;font-size:.9375rem;margin-bottom:.5rem;color:var(--ink-2)}
+p.door{font-weight:600;font-size:.9375rem;color:var(--ink-2);margin:0 0 .5rem}
+h1.title{margin:0 0 1rem}
+.coldOpen p{font-size:1.25rem;line-height:1.5;margin:0 0 .75rem}
+footer{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:var(--muted);font-size:.9375rem}
+footer a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 `.trim();
 
 // Structured data is generated from the scenario registry. If a field it
@@ -205,10 +196,10 @@ ${PLAUSIBLE}
 ${FONTS}
 <style>${STYLE}</style>`;
 
-const CHROME_HEAD = `<header class="bar"><a href="/">AI Risk Practice</a><nav aria-label="Site"><a href="/cards/">Run a session</a><a href="/#/about">About</a><span>Free · No login</span></nav></header>`;
-const CHROME_FOOT = `<footer><p style="max-width:none;font-family:var(--display);margin:0">
-AI Risk Practice · Not legal or security advice ·
-<a href="https://github.com/b-gowland/ai-risk-training">Source</a></p></footer>`;
+const CHROME_HEAD = `<header class="bar"><a href="/">AI Risk Practice</a><nav aria-label="Site"><a href="/cards/">Run a session</a><a href="/#/about">About</a></nav></header>`;
+const CHROME_FOOT = `<footer><p style="max-width:none;margin:0">
+AI Risk Practice. Not legal or security advice.
+<a href="https://github.com/b-gowland/ai-risk-training">Source code</a></p></footer>`;
 
 const page = ({ head, body }) => `<!doctype html>
 <html lang="en">
@@ -273,20 +264,19 @@ mkdirSync(join(DIST, 'scenarios'), { recursive: true });
 writeFileSync(join(DIST, 'scenarios', 'index.html'), scenariosIndexHtml);
 
 // ── Per-scenario share images ────────────────────────────────────────
-// Link previews on Reddit, LinkedIn, Slack and email are mostly the image,
-// and every page used to share one og.png. Cropped from the scenario's own
-// scene to 1200×630 JPG (WebP previews are unreliable on LinkedIn). A
-// missing scene fails the build rather than shipping a broken preview.
+// Link previews on Reddit, LinkedIn, Slack and email are mostly the image.
+// Each scenario has its own 1200×630 JPG (WebP previews are unreliable on
+// LinkedIn): a card with the door, the title and the hook, in the brand
+// fonts, rendered by `npm run share-cards` into public/og/ and committed, as
+// og.png is. They replaced crops of the starter watercolours (design sprint,
+// 6 Dec 2026). A missing card fails the build rather than shipping a broken
+// preview.
 
-mkdirSync(join(DIST, 'og'), { recursive: true });
 for (const s of scenarios) {
-  const src = join(DIST, 'scenes', `${s.scene}.webp`);
-  if (!s.scene || !existsSync(src)) {
-    console.error(`${s.id}: scene image '${s.scene}' not found in dist/scenes. Aborting rather than shipping a broken share preview.`);
+  if (!existsSync(join(DIST, 'og', `${s.id}.jpg`))) {
+    console.error(`${s.id}: public/og/${s.id}.jpg is missing. Run \`npm run build && npm run share-cards\`, then build again. Aborting rather than shipping a broken share preview.`);
     process.exit(1);
   }
-  await sharp(src).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true })
-    .toFile(join(DIST, 'og', `${s.id}.jpg`));
 }
 
 // ── /scenarios/<id>/ ─────────────────────────────────────────────────
@@ -299,7 +289,6 @@ for (const s of scenarios) {
   const body = `<main>
 <p class="door">${DOOR[s.door]}</p>
 <h1 class="title">${esc(s.title)}</h1>
-${s.scene ? `<img class="scene" src="/scenes/${s.scene}.webp" alt="" width="1600" height="700">` : ''}
 <div class="coldOpen">${s.coldOpen.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 <div class="actions">
 <a class="btn primary" href="/#/scenario/${s.id}">${esc(s.begin || 'Start')}</a>

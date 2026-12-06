@@ -93,13 +93,9 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   };
 
   return (
-    <article className={s.screen} tabIndex={-1} aria-labelledby="close-title">
-      <div className={s.margin}>
-        <p className={s.beat}>What made this look legitimate</p>
-      </div>
-
+    <article className={`${s.screen} ${s.sheet} ${s.medium}`} tabIndex={-1} aria-labelledby="close-title">
       <div className={s.body}>
-        <h1 id="close-title" className="srOnly">What made this look legitimate</h1>
+        <h1 id="close-title" className={s.beatTitle}>What made this look legitimate</h1>
         {(() => {
           const frame = scenario.debrief.frame;
           const explicit = scenario.debrief.keyLine;
@@ -182,14 +178,21 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
           </section>
         )}
 
-        <section className={s.tellBlock}>
-          <blockquote className={s.tell} ref={tellRef} tabIndex={-1}>{scenario.tell}</blockquote>
+        {/* The check to keep, as a card you can print on A6 (design sprint,
+            6 Dec 2026). Printing it prints this card alone (named page). */}
+        <section className={s.tellBlock} aria-labelledby="tell-head">
+          <h2 id="tell-head" className={s.sectionHead}>The check to keep</h2>
+          <div className={s.card}>
+            <div className={s.cardHead}>
+              <span>AI Risk Practice</span>
+              <span>{scenario.title}</span>
+            </div>
+            <blockquote className={s.tell} ref={tellRef} tabIndex={-1}>{scenario.tell}</blockquote>
+            <p className={s.cardFoot}>{link}</p>
+          </div>
           <div className={s.shareRow}>
-            <button type="button" className={s.secondary} onClick={shareTell}>
-              {copied ? 'Copied' : 'Share this'}
-            </button>
             <a
-              className={s.secondaryAsLink}
+              className={s.primaryLink}
               href={`https://wa.me/?text=${encodeURIComponent(familyText)}`}
               target="_blank"
               rel="noreferrer"
@@ -197,6 +200,12 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             >
               Send to family on WhatsApp
             </a>
+            <button type="button" className={s.secondary} onClick={shareTell}>
+              {copied ? 'Copied' : 'Share this'}
+            </button>
+            <button type="button" className={s.secondary} onClick={() => window.print()}>
+              Print it as a card
+            </button>
             <button type="button" className={s.secondary} onClick={downloadReminder}>
               Remind me in two weeks
             </button>
@@ -234,7 +243,6 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
                     <span className={s.nextDoor}>{sc.door === 'home' ? 'At home' : 'At work'}</span>
                     <span className="srOnly">: </span>
                     <span className={s.nextLine}>{sc.shelfLine}</span>
-                    <span className={s.nextGo} aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}

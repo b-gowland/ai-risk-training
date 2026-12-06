@@ -12,28 +12,35 @@
 import { useState } from 'react';
 import s from './Player.module.css';
 
-export function FlagPicker({ flags, onDone }) {
-  const [picked, setPicked] = useState([]);
+// The picker is controlled by Decision, which also highlights each ticked
+// sign's place in the call (design sprint, 6 Dec 2026). Every item points at
+// the call, so ticking any of them highlights something: the highlight never
+// tells the player which ones are the real signs (scenario audit checks this).
+export function FlagPicker({ flags, picked, onToggle, onDone }) {
   const [nudged, setNudged] = useState(false);
-  const toggle = (id) =>
-    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   return (
     <section className={s.flags} aria-labelledby="flags-prompt">
-      <h2 id="flags-prompt" className={s.prompt}>{flags.prompt}</h2>
+      <h2 id="flags-prompt" className={s.prompt} tabIndex={-1}>{flags.prompt}</h2>
       <ul className={s.flagList}>
-        {flags.items.map((f) => (
-          <li key={f.id}>
-            <button
-              type="button"
-              className={picked.includes(f.id) ? s.flagOn : s.flag}
-              aria-pressed={picked.includes(f.id)}
-              onClick={() => toggle(f.id)}
-            >
-              {f.label}
-            </button>
-          </li>
-        ))}
+        {flags.items.map((f) => {
+          const on = picked.includes(f.id);
+          return (
+            <li key={f.id}>
+              <button
+                type="button"
+                className={on ? s.flagOn : s.flag}
+                aria-pressed={on}
+                onClick={() => onToggle(f.id)}
+              >
+                <span className={s.box} aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
+                <span>{f.label}</span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
       {/* The instruction is text, not a disabled button's label: a disabled
           button is skipped by Tab, so keyboard and screen-reader users never
@@ -42,7 +49,7 @@ export function FlagPicker({ flags, onDone }) {
       <p id="flags-hint" className={nudged ? s.flagHintOn : s.flagHint} aria-live="polite">
         {nudged ? "Choose at least one first, or skip this." : "Choose at least one, or skip this."}
       </p>
-      <div className={s.flagActions}>
+      <div className={s.actions}>
         <button
           type="button"
           className={s.primary}
@@ -52,7 +59,7 @@ export function FlagPicker({ flags, onDone }) {
         >
           See the choices
         </button>
-        <button type="button" className={s.skip} onClick={() => onDone([])}>
+        <button type="button" className={s.secondary} onClick={() => onDone([])}>
           Skip this
         </button>
       </div>
@@ -66,14 +73,20 @@ export function FlagReveal({ flags, picked }) {
   const mark = (f) => (picked.includes(f.id) ? ' (you tapped this)' : '');
   return (
     <section className={s.flagReveal} aria-label="What mattered in that call">
-      <h3 className={s.flagHead}>{flags.signsHead}</h3>
-      <ul>
-        {signs.map((f) => <li key={f.id}>{f.label}<span className={s.flagMine}>{mark(f)}</span></li>)}
-      </ul>
-      <h3 className={s.flagHead}>{flags.neutralHead}</h3>
-      <ul>
-        {neutral.map((f) => <li key={f.id}>{f.label}<span className={s.flagMine}>{mark(f)}</span></li>)}
-      </ul>
+      <div className={s.revealGrid}>
+        <div className={s.revealSigns}>
+          <h3 className={s.flagHead}>{flags.signsHead}</h3>
+          <ul>
+            {signs.map((f) => <li key={f.id}><strong>{f.label}</strong><span className={s.flagMine}>{mark(f)}</span></li>)}
+          </ul>
+        </div>
+        <div className={s.revealNeutral}>
+          <h3 className={s.flagHead}>{flags.neutralHead}</h3>
+          <ul>
+            {neutral.map((f) => <li key={f.id}>{f.label}<span className={s.flagMine}>{mark(f)}</span></li>)}
+          </ul>
+        </div>
+      </div>
       {flags.note && <p className={s.flagNote}>{flags.note}</p>}
     </section>
   );

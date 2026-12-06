@@ -1,603 +1,407 @@
-/* Player — case-file register. Mobile first; the margin column appears at
-   the width where it stops stealing from the measure. */
+/* ─────────────────────────────────────────────────────────────────────────
+   The player, in the "civic workbook" layout (design sprint, 6 Dec 2026,
+   prototype D) on the shared brand tokens (src/tokens.css).
+
+   - Sheets of paper with one strong top rule; no ornament.
+   - Evidence beside the question on wide screens, stacked on phones.
+   - Controls look like what they do: tick boxes toggle, plain buttons act.
+   - Tone (good, mixed, costly) is carried by colour AND line style, so it
+     reads without colour, and no word grades the player.
+   - The 960x600 LMS frame is a first-class viewport: the compact block at
+     the end keeps every control of a question screen in view.
+   ───────────────────────────────────────────────────────────────────────── */
 
 .stage {
-  position: relative;
-  z-index: 2;
-  max-width: calc(var(--margin-col) + var(--measure) + var(--sp-7));
+  max-width: var(--wide);
+  width: 100%;
   margin: 0 auto;
-  padding: var(--sp-5) var(--sp-4) var(--sp-8);
+  padding: var(--sp-5) var(--sp-4) var(--sp-7);
 }
 
-/* The grid. Metadata hangs in the left column and never indents the prose —
-   that hanging relationship is what makes it read as a file rather than as a
-   stack of centred blocks. */
-.screen {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-3);
+.screen { animation: fadeIn var(--t-base) var(--ease); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--r);
+  padding: var(--sp-5);
 }
+.narrow { max-width: 44rem; margin-inline: auto; }
+.medium { max-width: 52rem; margin-inline: auto; }
 
-.margin { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); }
+.body { max-width: var(--measure); }
+.kicker { margin: 0 0 var(--sp-2); color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; }
+.beat { margin: 0 0 var(--sp-3); color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; }
+.beatTitle { font-size: var(--step-2); margin-bottom: var(--sp-4); }
+.title { font-size: var(--step-3); margin-bottom: var(--sp-4); }
+.muted { color: var(--muted); font-size: 0.9375rem; }
 
-/* Past Setup nothing else names the scenario, so the margin carries it. */
-.caseTitle {
-  flex-basis: 100%;
-  margin: 0;
-  font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-.body { min-width: 0; }
-
-/* ── Shared ──────────────────────────────────────────────────── */
-
-.title {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: var(--t-2xl);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  margin-bottom: var(--sp-4);
-}
-
-.beat {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.door { composes: beat; color: var(--amber); }
-
-.sectionHead {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: var(--t-lg);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin-bottom: var(--sp-3);
-}
-
-/* Narrative. The one serif surface: what is being told to you. */
-.prose {
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  line-height: 1.58;
-  color: var(--ink);
-}
-.prose p { margin-bottom: var(--sp-3); }
-
-.primary {
-  display: inline-block;
-  width: 100%;
-  padding: 0.85rem 1.5rem;
-  border: none;
-  background: var(--ink);
-  color: #fff;
-  font-family: var(--heavy);
-  font-size: var(--t-2xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 140ms ease;
-}
-.primary:hover { background: var(--amber); }
-
-.secondary {
-  padding: 0.6rem 1rem;
-  border: 2px solid var(--ink);
-  background: transparent;
-  font-family: var(--heavy);
-  font-size: var(--t-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
-}
-.secondary:hover { background: var(--ink); color: #fff; }
-
-.shareRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  align-items: center;
-}
-
-/* A link that does a button's job (it opens WhatsApp), styled to match. */
-.secondaryAsLink {
-  display: inline-block;
-  min-height: 44px;
-  padding: 0.6rem 1rem;
-  border: 2px solid var(--ink);
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--heavy);
-  font-size: var(--t-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background 140ms ease;
-}
-.secondaryAsLink:hover { background: var(--ink); color: #fff; }
-
-.secondaryLink {
-  font-family: var(--display);
-  font-size: var(--t-sm);
-  color: var(--ink-soft);
-}
-
-.skip {
-  margin-top: var(--sp-3);
-  padding: 0;
-  border: none;
-  background: none;
-  font-family: var(--display);
-  font-size: var(--t-sm);
-  color: var(--ink-faint);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.skip:hover { color: var(--ink); }
-
-/* ── Setup ───────────────────────────────────────────────────── */
-
-/* Hard-edged and full-bleed to the measure. A rounded card with a shadow is
-   the thing that makes a page look assembled from a kit. */
-.scene {
-  width: 100%;
-  border-top: 5px solid var(--ink);
-  height: auto;
-  aspect-ratio: 16 / 7;
-  object-fit: cover;
-  margin-bottom: var(--sp-5);
-  background: var(--ground-sunk);
-  filter: saturate(0.92);
-}
-
-.coldOpen {
-  font-family: var(--serif);
-  font-size: var(--t-lg);
-  line-height: 1.42;
-  margin-bottom: var(--sp-5);
-  text-wrap: pretty;
-}
+.coldOpen { font-size: var(--step-1); line-height: 1.5; margin-bottom: var(--sp-5); max-width: 38em; }
 .coldOpen p { margin-bottom: var(--sp-3); }
 
-/* Metadata as a ruled table, not as three floating columns. */
 .standing {
   margin: 0 0 var(--sp-5);
-  border-top: 1px solid var(--ink);
-  display: grid;
+  border-top: 1px solid var(--rule);
 }
 .standing > div {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-1);
-  align-content: start;
+  gap: var(--sp-1) var(--sp-4);
   padding: var(--sp-3) 0;
   border-bottom: 1px solid var(--rule);
 }
-.standing dt {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+@media (min-width: 40rem) {
+  .standing > div { grid-template-columns: 9rem minmax(0, 1fr); }
 }
-.standing dd {
-  margin: 0;
-  font-size: var(--t-sm);
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
+.standing dt { font-weight: 700; }
+.standing dd { margin: 0; color: var(--ink-2); }
 
-.setupMeta {
-  margin: var(--sp-3) 0 0;
-  font-family: var(--mono);
-  font-size: var(--t-2xs);
-  color: var(--ink-faint);
-  letter-spacing: 0.02em;
-}
+/* ── Buttons ─────────────────────────────────────────────────── */
 
-/* The start button sat below the first screen almost everywhere: 790–1120px
-   down on a 390px phone (measured 5 Oct), 855–1240px in a 960×600 window,
-   and 140–340px on a 1280×900 desktop (17 Oct). A sticky bar keeps it in
-   reach while the page reads in order, and settles into place once the
-   reader scrolls to it. The bar spans the column, so the story text never
-   shows beside the button. */
-.beginBar {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  background: var(--ground);
-  padding: var(--sp-3) 0 calc(var(--sp-3) + env(safe-area-inset-bottom, 0px));
-}
-.beginBar::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(-1 * var(--sp-5));
-  height: var(--sp-5);
-  background: linear-gradient(to bottom, transparent, var(--ground));
-  pointer-events: none;
-}
-.beginBar > button { margin: 0; }
-
-/* ── Decision ────────────────────────────────────────────────── */
-
-/* Position. Evidenced as progress visualisation, rendered as a file index
-   rather than as a game bar. The denominator is a range because branching
-   means the exact length is not knowable in advance — stating one would be
-   a lie the tree could not keep. */
-.counter {
-  font-family: var(--heavy);
-  font-size: var(--t-2xl);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.counterOf {
-  font-family: var(--mono);
-  font-size: var(--t-2xs);
-  color: var(--ink-faint);
-  letter-spacing: 0.04em;
-}
-
-.rail {
+.actions {
   display: flex;
-  gap: 3px;
-  margin-top: var(--sp-2);
-}
-.tick { width: 14px; height: 3px; background: var(--rule-firm); }
-.tickDone { background: var(--ink); }
-.tickNow { background: var(--amber); }
-
-/* The decision point must be unmistakable — poorly signposted decision
-   points are one of the documented ways branching loses people. */
-.prompt {
-  font-family: var(--display);
-  font-size: var(--t-xl);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin: var(--sp-5) 0 var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: 3px solid var(--ink);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  margin-top: var(--sp-5);
 }
 
-.options { list-style: none; margin: 0; padding: 0; display: grid; }
+.primary, .primaryLink, .secondary, .secondaryLink, .secondaryAsLink, .skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--r);
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.primary, .primaryLink {
+  background: var(--action);
+  color: var(--action-ink);
+  border: 2px solid var(--action);
+}
+.primary:hover, .primaryLink:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--action-ink); }
+.secondary, .secondaryLink, .secondaryAsLink, .skip {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 2px solid var(--control);
+}
+.secondary:hover, .secondaryLink:hover, .secondaryAsLink:hover, .skip:hover { border-color: var(--ink); background: var(--sheet-2); }
+.skip { margin-top: var(--sp-3); }
 
-.option, .optionChosen {
-  display: block;
-  width: 100%;
-  padding: 0.9rem 0;
-  border: none;
+@media (max-width: 30rem) {
+  .actions > .primary, .actions > .secondary { width: 100%; }
+}
+
+/* ── Step bar (where you are) ────────────────────────────────── */
+
+.stepBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--rule);
-  background: none;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: var(--t-base);
-  line-height: 1.35;
+}
+.caseTitle { margin: 0; font-family: var(--display); font-weight: 700; flex: 1 1 auto; }
+.stepCount { margin: 0; color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.rail { display: flex; gap: 4px; }
+.tick { width: 22px; height: 6px; border-radius: 3px; background: var(--rule); }
+.tickDone { background: var(--ink-2); }
+.tickNow { background: var(--ink); outline: 2px solid var(--marker); outline-offset: 1px; }
+
+/* ── The workbench: evidence beside the question ─────────────── */
+
+.single { max-width: 46rem; }
+.workbench { display: grid; gap: var(--sp-5); }
+@media (min-width: 820px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-5);
+    align-items: start;
+  }
+  .workbench .panel { position: sticky; top: var(--sp-3); }
+}
+
+.evidence { min-width: 0; }
+.prose { font-size: var(--step-0); line-height: 1.6; margin-bottom: var(--sp-4); }
+.prose p { margin-bottom: var(--sp-3); }
+.proseSoft { color: var(--ink-2); line-height: 1.6; }
+.proseSoft p { margin-bottom: var(--sp-3); }
+
+.panel {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--r);
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+}
+.single .panel { margin-top: var(--sp-4); }
+
+.prompt {
+  font-size: var(--step-2);
+  line-height: 1.25;
+  margin-bottom: var(--sp-4);
+}
+
+/* Decision choices act at once, so they look like buttons, not radios. */
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.option, .optionChosen {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet);
+  color: var(--ink);
+  border: 2px solid var(--control);
+  border-left: 6px solid var(--ink);
+  border-radius: var(--r);
   text-align: left;
-  cursor: pointer;
-  transition: color 120ms ease, padding-left 120ms ease;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
-/* A quiet arrow marks each row as something to tap, matching the index rows
-   on the homepage. Phones have no hover, so the mark has to be there from
-   the start. */
-.option { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
-.option::after { content: '\2192'; flex: none; color: var(--amber); opacity: 0.55; }
-.option:hover { color: var(--amber); padding-left: var(--sp-2); }
-.option:hover::after { opacity: 1; }
-.optionChosen { color: var(--amber); font-weight: 700; }
+.option:hover { background: var(--sheet-2); border-color: var(--ink); }
+.optionChosen { background: var(--sheet-2); border-color: var(--ink); border-left-color: var(--marker); }
 
-.consequence { margin-top: var(--sp-4); }
+/* ── Consequence (returned in place) ─────────────────────────── */
 
+.consequence { display: grid; gap: var(--sp-3); }
 .chosen {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet-2);
+  border-radius: var(--r);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin-bottom: var(--sp-3);
 }
-
+.chosenLabel { color: var(--ink-2); font-weight: 400; }
 .consequenceBody {
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  line-height: 1.58;
+  font-size: var(--step-1);
+  line-height: 1.45;
   padding-left: var(--sp-4);
-  border-left: 2px solid var(--rule-firm);
-  margin-bottom: var(--sp-5);
+  border-left: 4px solid var(--ink);
 }
-.consequenceBody:focus { outline: none; }
-.consequenceBody[data-tone='good']    { border-left-color: var(--tone-good); }
-.consequenceBody[data-tone='partial'] { border-left-color: var(--tone-warn); }
-.consequenceBody[data-tone='poor']    { border-left-color: var(--tone-bad); }
+.consequenceBody[data-tone='good'] { border-left: 4px solid var(--strong); }
+.consequenceBody[data-tone='partial'] { border-left: 4px dashed var(--partial); }
+.consequenceBody[data-tone='poor'] { border-left: 4px double var(--risky); border-left-width: 6px; }
 
-/* ── Debrief ─────────────────────────────────────────────────── */
+/* ── Warning signs: tick boxes (they toggle) ─────────────────── */
 
-/* Italic in the serif: Archivo has no italic file, so an italic in the
-   sans was a browser-faked slant that clashed with the serif paragraphs. */
-.reaction {
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--ink-soft);
+.flags { display: block; }
+.flagList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.flag, .flagOn {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--sp-2) var(--sp-3);
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: center;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 2px solid var(--control);
+  border-radius: var(--r);
+  text-align: left;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.flag:hover { background: var(--sheet-2); border-color: var(--ink); }
+.flagOn { border-color: var(--ink); background: var(--sheet-2); font-weight: 700; }
+.box {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--control);
+  border-radius: 3px;
+  background: var(--sheet);
+}
+.box svg { display: none; }
+.flagOn .box { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.flagOn .box svg { display: block; }
+.flagHint, .flagHintOn { margin: var(--sp-3) 0 0; font-size: 0.9375rem; color: var(--ink-2); }
+.flagHintOn { color: var(--ink); font-weight: 700; }
+.flags .actions { margin-top: var(--sp-3); }
+
+.flagReveal { margin-top: var(--sp-2); }
+.revealGrid { display: grid; gap: var(--sp-3); }
+@media (min-width: 600px) { .revealGrid { grid-template-columns: 1fr 1fr; } }
+.workbench .revealGrid { grid-template-columns: 1fr; }
+.revealSigns, .revealNeutral {
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: var(--sp-3) var(--sp-4);
+}
+.revealSigns { border-top: 4px solid var(--ink); background: var(--sheet-2); }
+.revealNeutral { border-top: 4px dashed var(--control); }
+.flagHead { font-size: 1.0625rem; margin-bottom: var(--sp-2); }
+.flagReveal ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--sp-1); }
+.flagMine { color: var(--ink-2); font-size: 0.9375rem; }
+.flagNote {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet-2);
+  border-left: 4px solid var(--ink);
+  border-radius: var(--r);
 }
 
+/* ── Outcome ─────────────────────────────────────────────────── */
 
-.recapHead {
-  font-family: var(--display);
-  font-size: var(--t-2xs);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+.outcome {
+  padding: var(--sp-4) var(--sp-5);
+  border: 2px solid var(--rule);
+  border-radius: var(--r);
   margin-bottom: var(--sp-2);
 }
-.recapList {
-  margin: 0 0 var(--sp-5);
-  border-top: 1px solid var(--rule);
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-  display: grid;
-  font-size: var(--t-sm);
-  color: var(--ink-soft);
+.outcome[data-tone='good'] { background: var(--strong-bg); border: 2px solid var(--strong); }
+.outcome[data-tone='warn'] { background: var(--partial-bg); border: 2px dashed var(--partial); }
+.outcome[data-tone='bad'] { background: var(--risky-bg); border: 4px double var(--risky); }
+.outcome .title { font-size: var(--step-3); margin-bottom: var(--sp-3); }
+.reaction { font-size: var(--step-1); line-height: 1.45; }
+.judgement {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--rule-strong);
+  font-weight: 700;
 }
-.recapList li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: var(--sp-2);
-  padding: var(--sp-3) 0;
-  border-bottom: 1px solid var(--rule);
-}
-.recapList li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--mono);
-  font-size: var(--t-2xs);
-  color: var(--ink-faint);
-}
-
-.afterRecap { margin-top: var(--sp-5); }
-.analysis { margin-bottom: var(--sp-6); }
-.analysis .prose + .prose { margin-top: var(--sp-4); }
 
 /* ── Close ───────────────────────────────────────────────────── */
 
-.tell {
-  font-family: var(--serif);
-  font-size: var(--t-xl);
-  line-height: 1.3;
-  margin: 0 0 var(--sp-4);
-  padding-left: var(--sp-4);
-  border-left: 3px solid var(--amber);
-  text-wrap: pretty;
+.keyLine { font-family: var(--display); font-size: var(--step-1); font-weight: 700; line-height: 1.35; }
+.sources { margin: var(--sp-4) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.875rem; }
+.sources a { color: var(--ink-2); }
+.closeSection { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+.sectionHead { font-size: var(--step-1); margin-bottom: var(--sp-4); }
+
+.tellBlock { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+.card {
+  page: tellcard;
+  max-width: 30rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  break-inside: avoid;
 }
-
-.closeSection { margin: var(--sp-7) 0 var(--sp-6); }
-
-.actNote {
-  font-size: var(--t-sm);
-  color: var(--ink-faint);
-  margin-bottom: var(--sp-3);
-}
-
-.closeFoot {
+.cardHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-4);
-  padding-top: var(--sp-5);
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: #14161a;
+  color: #ffffff;
+  border-bottom: 3px solid var(--marker);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.cardHead span:last-child { font-weight: 400; }
+.tell {
+  margin: var(--sp-4);
+  padding-left: var(--sp-4);
+  border-left: 4px solid var(--ink);
+  font-family: var(--display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cardFoot {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--sheet-2);
   border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
+.shareRow { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
 
-/* ── Missing scenario ────────────────────────────────────────── */
-
-.missing {
-  position: relative;
-  z-index: 2;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: var(--sp-8) var(--sp-4);
-}
-.missing p { color: var(--ink-soft); margin-bottom: var(--sp-5); }
-.missingLinks { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
-
-/* ── The margin column ───────────────────────────────────────── */
-
-@media (min-width: 56rem) {
-  .screen {
-    grid-template-columns: var(--margin-col) minmax(0, var(--measure));
-    gap: var(--sp-7);
-    align-items: start;
-  }
-  .margin {
-    display: block;
-    position: sticky;
-    top: var(--sp-6);
-    text-align: right;
-    padding-top: 0.35rem;
-  }
-  .rail { justify-content: flex-end; margin-top: var(--sp-3); }
-  .caseTitle { margin-bottom: var(--sp-3); line-height: 1.5; }
-  .title { font-size: var(--t-3xl); }
-  .coldOpen { font-size: var(--t-xl); }
-  .primary { width: auto; min-width: 13rem; }
-  .stage { padding: var(--sp-7) var(--sp-4) var(--sp-8); }
-}
-
-/* ── Ending hierarchy (debrief + close) ──────────────────────────
-   The learning lives in these screens, so the content stays — but a wall
-   of even serif prose does not get absorbed. Lead with one line at display
-   weight; let the supporting explanation sit quieter beneath it. */
-
-.keyLine {
-  font-family: var(--serif);
-  font-size: clamp(1.375rem, 5vw, 1.75rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 0 0 var(--sp-4);
-  text-wrap: pretty;
-}
-
-.proseSoft {
-  font-family: var(--serif);
-  font-size: var(--t-base);
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-.proseSoft p { margin: 0 0 var(--sp-4); }
-.proseSoft p:last-child { margin-bottom: 0; }
-
-
-/* ── Next-scenario picker (close screen) ─────────────────────────
-   The completer is the most engaged user; the next scenario is one tap. */
-
-.nextBlock {
-  margin: var(--sp-7) 0 var(--sp-6);
-  padding-top: var(--sp-5);
-  border-top: 3px solid var(--ink);
-}
-
-.nextList { list-style: none; margin: var(--sp-3) 0 var(--sp-4); padding: 0; }
-
+.nextBlock { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+.nextList { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; gap: var(--sp-3); }
 .nextRow {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: var(--sp-3);
-  padding: var(--sp-4);
-  margin-bottom: var(--sp-2);
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet);
+  border: 1px solid var(--control);
+  border-left: 5px solid var(--ink);
+  border-radius: var(--r);
+  color: var(--ink);
   text-decoration: none;
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  transition: background 120ms ease, color 120ms ease;
 }
-.nextHome:hover { background: var(--door-home); }
-.nextWork:hover { background: var(--door-work); }
+.nextRow:hover { background: var(--sheet-2); }
+.nextRow:hover .nextLine { text-decoration: underline; }
 
-.nextDoor {
-  font-family: var(--heavy);
-  font-size: var(--t-2xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.nextDoor { color: var(--ink-2); font-size: 0.9375rem; font-weight: 600; }
+.nextLine { font-weight: 600; }
+.allLink { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); }
+.closeFoot { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+
+/* ── Not found / retired ─────────────────────────────────────── */
+
+.missing {
+  max-width: 44rem;
+  margin: var(--sp-6) auto;
+  padding: var(--sp-5);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  border-radius: var(--r);
+}
+.missingLinks { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.missingLinks a { display: inline-flex; align-items: center; min-height: var(--target); }
+
+@media (max-width: 30rem) {
+  .stage { padding: var(--sp-3) var(--sp-3) var(--sp-6); }
+  .sheet, .panel { padding: var(--sp-4); }
 }
 
-.nextLine {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: var(--t-base);
-  line-height: 1.3;
+/* ── The LMS frame and other short landscape screens ─────────────
+   Last in the file so it wins over the rules above. Every control of a
+   question screen stays in view at 960x600. */
+@media (min-width: 700px) and (max-height: 700px) {
+  .stage { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  .stepBar { margin-bottom: var(--sp-3); padding-bottom: var(--sp-2); }
+  .panel { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  .prompt { font-size: var(--step-1); margin-bottom: var(--sp-3); }
+  .options { gap: var(--sp-2); }
+  .option { min-height: 46px; padding: var(--sp-2) var(--sp-3); font-size: 1rem; }
+  .flagList { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .flag, .flagOn { min-height: 44px; padding: 6px var(--sp-2); gap: var(--sp-2); font-size: 0.9375rem; }
+  .flagHint, .flagHintOn { margin-top: var(--sp-2); }
+  .flags .actions { margin-top: var(--sp-2); }
+  .primary, .secondary { min-height: 44px; padding: var(--sp-1) var(--sp-4); }
+  .sheet { padding: var(--sp-4); }
+  .title { font-size: var(--step-2); }
 }
 
-.nextGo { font-size: var(--t-lg); color: var(--amber); }
-.nextRow:hover .nextGo { color: var(--ink); }
-
-.allLink {
-  display: inline-block;
-  font-family: var(--display);
-  font-size: var(--t-sm);
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.allLink:hover { color: var(--amber-deep); }
-
-/* Primary sources for dated or legal claims in the debrief. Small, after
-   the frame: there for anyone who wants to check, not part of the read. */
-.sources {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--sp-5);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--ink-soft, inherit);
-}
-.sources a { color: inherit; }
-
-/* Flags: "what makes you pause" (Flags.jsx). Chips sized for thumbs. */
-.flags { margin-top: var(--sp-4); }
-.flagList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: var(--sp-3) 0;
-  padding: 0;
-  list-style: none;
-}
-.flag, .flagOn {
-  min-height: 44px;
-  padding: 0.55rem 0.9rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: var(--t-sm);
-  text-align: left;
-  cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
-}
-.flagOn { background: var(--ink); color: #fff; }
-.flagOn::before { content: '✓ '; }
-.flagActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  align-items: center;
-}
-.flagActions .skip { margin-top: 0; }
-.flagActions .primary { width: auto; }
-.primary:disabled, .primary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
-.primary:disabled:hover, .primary[aria-disabled="true"]:hover { background: var(--ink); }
-.flagHint { margin: var(--sp-3) 0 var(--sp-2); font-size: var(--t-sm); color: var(--ink-soft); }
-.flagHintOn { margin: var(--sp-3) 0 var(--sp-2); font-size: var(--t-sm); color: var(--ink); font-weight: 600; }
-.flagReveal {
-  margin-top: var(--sp-4);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--rule);
-}
-.flagReveal ul {
-  margin: var(--sp-2) 0 var(--sp-4);
-  padding-left: 1.1rem;
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  line-height: 1.5;
-}
-.flagReveal li { margin-bottom: var(--sp-1); }
-.flagReveal + .primary, .flagReveal ~ .primary { margin-top: var(--sp-4); }
-.flagHead {
-  margin: var(--sp-3) 0 0;
-  font-family: var(--heavy);
-  font-size: var(--t-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.flagMine { color: var(--ink-faint); font-style: italic; }
-.flagNote {
-  font-family: var(--serif);
-  font-size: var(--t-read);
-  line-height: 1.58;
-  color: var(--ink-soft);
-  margin-bottom: var(--sp-4);
-}
-@media (prefers-reduced-motion: reduce) {
-  .flag, .flagOn { transition: none; }
+/* ── Print: the check-to-keep card on its own A6 page ───────────
+   A named page, so this size applies to the card only and never to the
+   discussion cards' own print layout. */
+@page tellcard { size: 105mm 148mm; margin: 8mm; }
+@media print {
+  .stage { padding: 0; max-width: none; }
+  .screen { animation: none; }
+  .sheet { border: 0; padding: 0; }
+  .body > :not(.tellBlock),
+  .tellBlock > :not(.card) { display: none !important; }
+  .tellBlock { margin: 0; padding: 0; border: 0; }
+  .card { max-width: none; border: 1.5pt solid #14161a; }
+  .cardHead {
+    background: #14161a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .tell { font-size: 13pt; color: #000; }
+  .cardFoot { font-size: 8.5pt; }
 }
