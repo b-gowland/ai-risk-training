@@ -130,19 +130,24 @@ export const scenario = {
     },
 
     n2_callback: {
+      // Practise the check itself (design sprint, 6 Dec 2026, N4): the player
+      // chooses the number, rather than reading that it was done. Planning the
+      // exact action makes people more likely to do it when it happens.
       prose: [
-        `You find her in your contacts and press call. You use the number you have had for nine years, not the one that just rang you.`,
+        `You're off the call. Your hands are shaking. The call is at the top of your recent calls, and Mum is in your contacts where she always is.`,
       ],
       decision: {
-        prompt: `It rings four times.`,
+        prompt: `Who do you ring, and on which number?`,
         choices: [
-          { id: `a`, label: `Wait it out`, quality: `good`,
-            consequence: `On the fifth ring she picks up. She is at home with the radio on, nowhere near a car park.` },
-          { id: `b`, label: `Hang up and call your dad instead`, quality: `good`,
+          { id: `a`, label: `Mum, on the number saved in your contacts`, quality: `good`,
+            consequence: `You open your contacts and press Mum, the number you've had for nine years. It rings five times. Then she picks up, at home with the radio on, nowhere near a car park.` },
+          { id: `c`, label: `Press redial on the call that just came in`, quality: `partial`,
+            consequence: `It rings five times and your mum picks up, at home with the radio on. Redial only reached her because the call showed her real number. If they had rung from a "borrowed phone", redial would have put you straight back through to them.` },
+          { id: `b`, label: `Your dad, on his own mobile`, quality: `good`,
             consequence: `He answers on the second ring. Mum is in the room with him.` },
         ],
       },
-      branches: { a: `n3_who`, b: `n3_who` },
+      branches: { a: `n3_who`, b: `n3_who`, c: `n3_who` },
     },
 
     n2_dad: {
