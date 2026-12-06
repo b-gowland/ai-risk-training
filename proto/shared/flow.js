@@ -41,13 +41,17 @@
     toTell: 'See the check to keep',
     tellHeading: 'The check to keep',
     again: 'Read the call again',
+    steps: 'Practical steps',
   };
   window.Flow.url = 'https://app.airiskpractice.org/scenarios/home-voice-clone/';
-  window.Flow.source = (m) => (m.source ? `Source: ${Flow.esc(m.source.who)}, ${Flow.esc(m.source.title)}, ${Flow.esc(m.source.date)}.` : '');
+  window.Flow.source = (m) => (m.source ? `Source: ${window.Flow.esc(m.source.who)}, ${window.Flow.esc(m.source.title)}, ${window.Flow.esc(m.source.date)}.` : '');
   // A plain re-read of the call, for designs that hide it while you decide.
-  window.Flow.again = (m, open) => `<details class="again"${open ? ' open' : ''}><summary>${Flow.UI.again}</summary><ol class="again-lines">${m.call.lines.map((l) => `<li><b>${l.speaker === 'You' ? 'You' : 'Caller'}:</b> ${Flow.esc(l.text)}</li>`).join('')}</ol></details>`;
+  window.Flow.again = (m, open) => `<details class="again"${open ? ' open' : ''}><summary>${window.Flow.UI.again}</summary><ol class="again-lines">${m.call.lines.map((l) => `<li><b>${l.speaker === 'You' ? 'You' : 'Caller'}:</b> ${window.Flow.esc(l.text)}</li>`).join('')}</ol></details>`;
+  // Added 6 Dec so A, B and C show the same content as D (the outcome's judgement line and the three practical steps).
+  window.Flow.judgement = (o) => (o.judgement ? `<p class="judgement">${window.Flow.esc(o.judgement)}</p>` : '');
+  window.Flow.steps = (m) => (m.act && m.act.length ? `<h2 class="steps-head">${window.Flow.UI.steps}</h2><ol class="steps">${m.act.map((a) => `<li>${window.Flow.esc(a.label)}</li>`).join('')}</ol>` : '');
   window.Flow.share = async (body, btn) => {
-    const text = `${body}\n\nTry it yourself: ${Flow.url}`;
+    const text = `${body}\n\nTry it yourself: ${window.Flow.url}`;
     try {
       if (navigator.share) await navigator.share({ text });
       else { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }

@@ -157,11 +157,11 @@ function render(st, go, C) {
   } else if (st.screen === 'outcome') {
     const o = m.outcomes[st.outcome]; const label = { good: 'Strong call', partial: 'Partly there', poor: 'Costly call' }[st.outcome];
     h = `<div class="screen">${bar}${st.cb ? `<p class="bubble">${e(st.cb.consequence)}</p>` : ''}
-      <div class="card"><p class="status ${st.outcome}"><i aria-hidden="true"></i>${label}</p><h1 data-focus>${e(o.heading)}</h1><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}</div>
+      <div class="card"><p class="status ${st.outcome}"><i aria-hidden="true"></i>${label}</p><h1 data-focus>${e(o.heading)}</h1><p>${e(o.reaction)}</p>${o.description.map((p) => `<p>${e(p)}</p>`).join('')}${Flow.judgement(o)}</div>
       <div class="card"><p><b>${Flow.UI.frameHeading}</b></p>${m.frame.map((p) => `<p>${e(p)}</p>`).join('')}<p class="src">${Flow.source(m)}</p></div>
       <div class="stack"><button class="btn btn-answer btn-wide" data-next>${Flow.UI.toTell}</button></div></div>`;
   } else {
-    h = `<div class="screen">${bar}<h1 data-focus>${Flow.UI.tellHeading}</h1><p class="tell">${e(m.tell)}</p>
+    h = `<div class="screen">${bar}<h1 data-focus>${Flow.UI.tellHeading}</h1><p class="tell">${e(m.tell)}</p>${Flow.steps(m)}
       <div class="stack"><button class="btn btn-answer btn-wide" data-share>Send it to your family</button><button class="btn btn-plain btn-wide" onclick="print()">Print it as a card</button><button class="btn btn-plain btn-wide" data-home>Try another situation</button></div></div>`;
   }
   app.innerHTML = h;
