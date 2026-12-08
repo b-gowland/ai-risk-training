@@ -295,7 +295,7 @@
   color: var(--marker-ink);
   border-left: 4px solid var(--marker-ink);
 }
-.lines li.marked .time { color: var(--marker-ink); }
+.lines li.marked .time, .transcriptHead.marked .transcriptDur { color: var(--marker-ink); }
 @media (prefers-reduced-motion: no-preference) {
   .lines li, .transcriptHead, .transcriptNote { transition: background-color var(--t-base) var(--ease); }
 }
