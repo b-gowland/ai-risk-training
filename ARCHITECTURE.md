@@ -138,6 +138,7 @@ All of these run in CI. Not in CI, run by hand:
 | Command | What it does |
 |---|---|
 | `npm run og` | Regenerates `public/og.png`, the homepage share image, as a screenshot of the built homepage (needs Playwright; see the script header) |
+| `npm run route-walk` | Plays every choice of every scenario in a browser (about 70 routes, four screen sizes and both colour schemes) and checks every screen: axe, focus after each key press, 44 px targets, focus-ring contrast, sideways scroll, decision buttons in view at 960×600, page errors, and that each route reaches its own ending. Run it before a release and after any change to the player or a scenario's screens (needs Playwright and axe-core; see the script header) |
 | `npm run review-pack` | Builds `review-pack/` for an outside reviewer: text, joins, reports, and with `-- --shots` screenshots. Send it with [`docs/REVIEW_PROMPT.md`](docs/REVIEW_PROMPT.md) |
 
 ## Route-aware text

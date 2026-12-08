@@ -69,3 +69,12 @@ describe('the takeaway card', () => {
     print.mockRestore();
   });
 });
+
+describe('marked transcript lines', () => {
+  it('turns every grey in a marked line to the marker ink, so it passes contrast in dark mode', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/components/Artefact/Artefact.module.css', 'utf8');
+    expect(css).toMatch(/\.lines li\.marked \.time[^{]*\{ color: var\(--marker-ink\)/);
+    expect(css).toMatch(/\.transcriptHead\.marked \.transcriptDur \{ color: var\(--marker-ink\)/);
+  });
+});
