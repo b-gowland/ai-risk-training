@@ -108,10 +108,11 @@ describe('static pages (dist/, post-build)', () => {
     expect(textOf(after.split('</a>')[0] + '</a>')).toContain(norm(s.begin));
   });
 
-  it.each(scenarios.map((s) => [s.id, s]))('%s: title leads with the situation; share image is its own 1200x630 JPG', async (_id, s) => {
+  it.each(scenarios.map((s) => [s.id, s]))('%s: title is the scenario title and fits a search result; share image is its own 1200x630 JPG', async (_id, s) => {
     const html = read(`scenarios/${s.id}/index.html`);
     const title = norm(new DOMParser().parseFromString(html, 'text/html').title);
-    expect(title.startsWith(norm(s.shelfLine).replace(/\.$/, ''))).toBe(true);
+    expect(title).toBe(norm(`${s.title} — AI Risk Practice`));
+    expect(title.length).toBeLessThanOrEqual(65);
     expect(html).toContain(`content="https://app.airiskpractice.org/og/${s.id}.jpg"`);
     const meta = await sharp(join(DIST, 'og', `${s.id}.jpg`)).metadata();
     expect([meta.width, meta.height, meta.format]).toEqual([1200, 630, 'jpeg']);
