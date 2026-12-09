@@ -306,13 +306,15 @@ ${canWhat}
 
   const html = page({
     head: HEAD({
-      // Situation first: it is what a worried person types. Situation
-      // phrasing, never a risk name, so the Setup rule still holds.
-      title: `${s.shelfLine.replace(/\.$/, '')} — ${s.title}`,
+      // The scenario's title, which is situation phrasing (what a worried
+      // person types), never a risk name, so the Setup rule still holds. The
+      // hook goes in the description: in the title it ran to 164 characters,
+      // and search results cut titles at about 60 (Gemini review, 7 Dec 2026).
+      title: `${s.title} — AI Risk Practice`,
       description: `${s.shelfLine} A free practice scenario, ${minutesWords(s)}, no login.`,
       canonical: `${SITE}/scenarios/${s.id}/`,
       image: `${SITE}/og/${s.id}.jpg`,
-      imageAlt: `Illustration from ${s.title}, a free AI Risk Practice scenario`,
+      imageAlt: `A card from AI Risk Practice reading "${s.title}" and "${(s.hook || s.shelfLine).replace(/\.$/, '')}"`,
       jsonLd: { '@context': 'https://schema.org', '@graph': [{
         '@type': 'LearningResource',
         name: s.title,
