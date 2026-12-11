@@ -72,6 +72,7 @@ export default function App() {
             <nav className={s.footNav} aria-label="More">
               <Link to="/privacy">What we don&rsquo;t collect</Link>
               <a href="https://github.com/b-gowland/ai-risk-training" target="_blank" rel="noreferrer">Source code</a>
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Free to reuse (CC BY 4.0)</a>
               <span>Not legal or security advice.</span>
             </nav>
           </div>
