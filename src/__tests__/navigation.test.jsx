@@ -92,3 +92,14 @@ describe('navigating between top-level pages', () => {
     expect(document.activeElement).toBe(screen.getByText('About route'));
   });
 });
+
+describe('the footer', () => {
+  it('links to the privacy page, the source and the content licence', () => {
+    render(<MemoryRouter initialEntries={['/']}><Routes><Route path="/" element={<App />} /></Routes></MemoryRouter>);
+    const nav = screen.getByRole('navigation', { name: 'More' });
+    const hrefs = [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/privacy');
+    expect(hrefs).toContain('https://github.com/b-gowland/ai-risk-training');
+    expect(hrefs).toContain('https://creativecommons.org/licenses/by/4.0/');
+  });
+});
