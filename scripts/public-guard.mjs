@@ -34,7 +34,17 @@ for (const f of files) {
 const range = process.env.GUARD_RANGE;
 if (range && !/^0+\.\./.test(range)) {
   const ALLOWED = /(@users\.noreply\.github\.com|^noreply@anthropic\.com|^noreply@github\.com)$/i;
-  const log = execSync(`git log --format=%h%x09%ae%x09%ce ${range}`, { encoding: 'utf8' });
+  // After a force-push the old start commit no longer exists. Then check
+  // only the commits that are not already on main.
+  const [from, to] = range.split('..');
+  let spec = range;
+  try {
+    execSync(`git cat-file -e ${from}^{commit}`, { stdio: 'ignore' });
+  } catch {
+    spec = `${to} --not origin/main`;
+    console.log(`public-guard: ${from} is gone (force-push), checking ${to} against origin/main instead.`);
+  }
+  const log = execSync(`git log --format=%h%x09%ae%x09%ce ${spec}`, { encoding: 'utf8' });
   for (const line of log.split('\n').filter(Boolean)) {
     const [h, ae, ce] = line.split('\t');
     if (!ALLOWED.test(ae) || !ALLOWED.test(ce)) {
