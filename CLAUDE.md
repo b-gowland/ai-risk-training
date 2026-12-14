@@ -44,6 +44,12 @@ scenario branches or endings, also read `npm run joins`.
 - **Hosting:** don't change hosting, DNS or Cloudflare settings. List the change
   for the owner to make. The sites are on Cloudflare Pages; `public/_headers`
   and `public/404.html` are part of that and must stay in the build.
+- **Commit metadata and history are public too.** Commit only as a GitHub
+  noreply address (check `git config user.email` before the first commit);
+  the guard fails a PR whose commits use any other email. Removing a file
+  does not remove it from history or from pull request pages: if private
+  material ever lands here, stop and tell the owner, because only a history
+  rewrite plus a GitHub Support request takes it out (14 Dec 2026).
 - **Keep work in a repo, but the right one.** Cloud containers can be rebuilt
   and lose anything not pushed (this happened in November 2026). Push code and
   public docs here. Plans, reviews and status go to the owner's private working
