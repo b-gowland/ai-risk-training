@@ -5,11 +5,13 @@
 // can), how it ends, and its shape. It also carries the cold open, read here
 // for the first time however the player arrived.
 //
-// Design sprint, 6 Dec 2026: one sheet, no picture. The starter watercolour
-// was decoration; the scenario's own objects carry the pictures now.
+// Design sprint, 6 Dec 2026: one sheet; the starter watercolour went.
+// Stage 1, 14 Dec 2026: the door's setting picture opens the sheet. It sets
+// the scene before the story starts and is never beside a decision.
 
 import { depthBand, spell } from './depth.js';
 import { minutesWords } from '../engine/timing.js';
+import { DoorArt } from '../components/DoorArt/DoorArt.jsx';
 import s from './Player.module.css';
 
 export default function Setup({ scenario, onBegin }) {
@@ -18,8 +20,13 @@ export default function Setup({ scenario, onBegin }) {
 
   return (
     <article className={`${s.screen} ${s.sheet} ${s.narrow}`} data-door={scenario.door} tabIndex={-1} aria-labelledby="setup-title">
-      <p className={s.kicker}>{scenario.door === 'home' ? 'At home' : 'At work'}, {minutesWords(scenario)}</p>
-      <h1 id="setup-title" className={s.title}>{scenario.title}</h1>
+      <div className={s.setupHead}>
+        <DoorArt door={scenario.door} className={s.setupArt} eager sizes="9rem" />
+        <div className={s.setupText}>
+          <p className={`${s.kicker} ${s.doorKicker}`}>{scenario.door === 'home' ? 'At home' : 'At work'}, {minutesWords(scenario)}</p>
+          <h1 id="setup-title" className={s.title}>{scenario.title}</h1>
+        </div>
+      </div>
 
       <div className={s.coldOpen}>
         {scenario.coldOpen.map((para, i) => <p key={i}>{para}</p>)}

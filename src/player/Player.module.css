@@ -29,6 +29,26 @@
   padding: var(--sp-5);
 }
 .narrow { max-width: 44rem; margin-inline: auto; }
+.sheet[data-door] { border-top-color: var(--door); }
+/* Start screen: the picture sits beside the title, so it costs almost no
+   height and the start button stays where it was. */
+.setupHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: start;
+}
+.setupHead .title { margin-bottom: var(--sp-4); }
+.setupHead .setupArt { grid-column: 2; grid-row: 1; }
+.setupText { grid-column: 1; grid-row: 1; }
+.setupArt { width: clamp(5rem, 20vw, 9rem); aspect-ratio: 3 / 2; }
+/* Phones: a small picture, so the title keeps its width and the start
+   button stays in the first screen at 390x844. */
+@media (max-width: 30rem) {
+  .setupHead { display: flow-root; }
+  .setupArt { float: right; width: 4.5rem; margin: 0 0 var(--sp-2) var(--sp-3); }
+}
+.kicker.doorKicker { color: var(--door, var(--ink-2)); font-weight: 700; }
 .medium { max-width: 52rem; margin-inline: auto; }
 
 .body { max-width: var(--measure); }
@@ -183,14 +203,103 @@
 }
 .chosenLabel { color: var(--ink-2); font-weight: 400; }
 .consequenceBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
   font-size: var(--step-1);
   line-height: 1.45;
-  padding-left: var(--sp-4);
-  border-left: 4px solid var(--ink);
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--rule-strong);
+  border-left: 6px solid var(--ink);
+  border-radius: var(--r);
 }
-.consequenceBody[data-tone='good'] { border-left: 4px solid var(--strong); }
-.consequenceBody[data-tone='partial'] { border-left: 4px dashed var(--partial); }
-.consequenceBody[data-tone='poor'] { border-left: 4px double var(--risky); border-left-width: 6px; }
+.consequenceBody > p { grid-column: 2; margin: 0; }
+/* Stage 1 QA (14 Dec 2026): the consequence, the warning signs and the
+   button rarely fit one screen (960x600, 1536x730 at 125%, phones). The
+   button stays pinned to the bottom of the screen while the player reads,
+   so neither the consequence nor the way on is ever out of sight. */
+.consequence .actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: calc(-1 * var(--sp-4));
+  margin-bottom: calc(-1 * var(--sp-5));
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+}
+/* O2, 14 Dec 2026: tint, edge and shape together, readable in dark mode. */
+.consequenceBody[data-tone='good'] { background: var(--strong-bg); border-color: var(--strong); border-left-style: solid; }
+.consequenceBody[data-tone='partial'] { background: var(--partial-bg); border-color: var(--partial); border-style: dashed; border-left-style: dashed; }
+.consequenceBody[data-tone='poor'] { background: var(--risky-bg); border-color: var(--risky); border-left: 8px double var(--risky); }
+.toneMark { display: inline-flex; padding-top: 2px; }
+.consequenceBody[data-tone='good'] .toneMark { color: var(--strong); }
+.consequenceBody[data-tone='partial'] .toneMark { color: var(--partial); }
+.consequenceBody[data-tone='poor'] .toneMark { color: var(--risky); }
+
+/* ── The ringing call card (Stage 1, 14 Dec 2026) ────────────────
+   Looks like a phone's incoming-call screen: dark glass, the saved name
+   large, one button. Stays dark in both themes, like the artefacts,
+   because it copies a real phone. The rings stand still under reduced
+   motion (the global rule stops the animation). */
+
+.callCard {
+  max-width: 22rem;
+  margin: 0 auto var(--sp-4);
+  padding: var(--sp-5) var(--sp-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  background: #14161a;
+  color: #f4f4f2;
+  border-radius: 24px;
+  border: 1px solid #3a3e45;
+}
+.callState { margin: 0; color: #c9ccd2; font-size: 0.9375rem; }
+.callRings {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: var(--sp-2) 0;
+  color: #f4f4f2;
+}
+.callRings svg { position: relative; z-index: 1; }
+.callRings span {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 2px solid #8fbbdb;
+  animation: ring 1.8s var(--ease) infinite;
+}
+.callRings span:nth-child(2) { animation-delay: 0.6s; }
+.callRings span:nth-child(3) { animation-delay: 1.2s; }
+@keyframes ring {
+  from { transform: scale(0.8); opacity: 0.9; }
+  to { transform: scale(2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .callRings span { animation: none; transform: scale(1.4); opacity: 0.6; }
+  .callRings span:nth-child(n + 2) { display: none; }
+}
+.callWho { font-size: var(--step-3); color: #ffffff; margin: 0; }
+.callLine { margin: 0; color: #c9ccd2; }
+.callRead {
+  margin-top: var(--sp-4);
+  min-height: 52px;
+  min-width: 12rem;
+  padding: 0 var(--sp-5);
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #1f7a45;
+  color: #ffffff;
+  font-weight: 700;
+}
+.callRead:hover { background: #17663a; }
+.callRead:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 3px; }
 
 /* ── Warning signs: tick boxes (they toggle) ─────────────────── */
 
@@ -327,21 +436,23 @@
 .nextBlock { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
 .nextList { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: grid; gap: var(--sp-3); }
 .nextRow {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
   min-height: 56px;
   padding: var(--sp-3) var(--sp-4);
   background: var(--sheet);
   border: 1px solid var(--control);
-  border-left: 5px solid var(--ink);
+  border-left: 5px solid var(--door, var(--ink));
   border-radius: var(--r);
   color: var(--ink);
   text-decoration: none;
 }
+.nextText { display: grid; gap: 2px; }
 .nextRow:hover { background: var(--sheet-2); }
 .nextRow:hover .nextLine { text-decoration: underline; }
 
-.nextDoor { color: var(--ink-2); font-size: 0.9375rem; font-weight: 600; }
+.nextDoor { color: var(--door, var(--ink-2)); font-size: 0.9375rem; font-weight: 700; }
 .nextLine { font-weight: 600; }
 .allLink { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); }
 .closeFoot { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }

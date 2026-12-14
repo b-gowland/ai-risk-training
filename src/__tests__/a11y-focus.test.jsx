@@ -10,6 +10,7 @@ import { resolve } from 'node:path';
 import Decision from '../player/Decision.jsx';
 import Close from '../player/Close.jsx';
 import { byId } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 const noop = () => {};
 const frame = () => act(() => new Promise((r) => requestAnimationFrame(() => r())));
@@ -19,6 +20,7 @@ describe('focus is kept when the pressed button goes away', () => {
 
   it('skipping the flags step moves focus to the question', async () => {
     render(<Decision node={home.nodes.start} path={[]} revealedChoice={null} onCommit={noop} onAdvance={noop} index={1} minDepth={4} />);
+    readCall();
     fireEvent.click(screen.getByRole('button', { name: 'Skip this' }));
     await frame();
     expect(document.activeElement.textContent).toBe(home.nodes.start.decision.prompt);

@@ -59,6 +59,9 @@ export const scenario = {
         type: `transcript`,
         caption: `The call, as it happened`,
         source: `Incoming — Mum (mobile)`,
+        // Stage 1 (14 Dec 2026): the phone rings first; "Read the call" shows
+        // the transcript. Text only: call audio is parked.
+        ring: { caller: `Mum`, line: `mobile` },
         duration: `1m 48s`,
         lines: [
           { time: `0:02`, speaker: `Caller`, text: `Oh thank god. Thank god you picked up.` },

@@ -69,6 +69,10 @@ export default function About() {
             with a date or a law, its source is shown at the end. It was built with AI and
             every part was reviewed by a person.
           </p>
+          <p className={s.p}>
+            The drawings of a kitchen bench and a work desk were made with an AI image tool. They
+            show no real people and set the scene only.
+          </p>
           <p className={s.note}>
             This is practice, not a certification.
           </p>

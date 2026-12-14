@@ -1,0 +1,19 @@
+/* Setting pictures (Stage 1, 14 Dec 2026). Cropped wide so a start button
+   stays in view in the 960x600 LMS frame; the scene sits in the centre. */
+.art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: 50% 55%;
+  border-radius: var(--r);
+  background: var(--sheet-2);
+}
+.tile {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--r);
+}
+/* Pictures don't print: the cards and takeaway carry the words. */
+@media print { .art, .tile { display: none; } }
