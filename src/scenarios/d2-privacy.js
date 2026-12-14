@@ -173,7 +173,7 @@ export const scenario = {
             consequence: `The conversation ends sooner. Two other clients' documents are still sitting in the same tool.` },
           { id: `c`, label: `That this was a one-off, to keep the problem small`, quality: `poor`,
             consequence: `The same records that showed today's three sessions cover the whole month. IT already has them.` },
-          { id: `a`, label: `Everything: which other client documents went through the tool, so the firm can check them too`, quality: `good`,
+          { id: `a`, label: `All of it: every client document that went through the tool`, quality: `good`,
             consequence: `You name two more clients before you've decided to. Her expression doesn't change, and the list gets longer.` },
         ],
       },
@@ -206,9 +206,9 @@ export const scenario = {
       decision: {
         prompt: `What do you recommend?`,
         choices: [
-          { id: `b`, label: `Remind the team to be more careful with AI tools`, quality: `partial`,
+          { id: `b`, label: `Remind the team to be more careful when they use AI tools at work`, quality: `partial`,
             consequence: `She nods and writes it down. The tool is still free, still faster, and still open in three people's browsers.` },
-          { id: `a`, label: `An approved company AI tool, and a firm rule: client-confidential text never goes into free AI tools`, quality: `good`,
+          { id: `a`, label: `An approved AI tool, and no client text in free tools`, quality: `good`,
             consequence: `She asks what a company licence costs and whether anyone has priced one. Nobody has.` },
         ],
       },
@@ -222,9 +222,9 @@ export const scenario = {
       decision: {
         prompt: `What do you recommend?`,
         choices: [
-          { id: `a`, label: `An approved company AI tool, and a firm rule: client-confidential text never goes into free AI tools`, quality: `good`,
+          { id: `a`, label: `An approved AI tool, and no client text in free tools`, quality: `good`,
             consequence: `She takes it and says she will price a licence. The email going to the client is still the softer version.` },
-          { id: `b`, label: `Remind the team to be more careful with AI tools`, quality: `partial`,
+          { id: `b`, label: `Remind the team to be more careful when they use AI tools at work`, quality: `partial`,
             consequence: `The meeting ends early. Nothing said would stop another Tuesday afternoon like yours.` },
         ],
       },

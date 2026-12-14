@@ -60,7 +60,7 @@ export const scenario = {
         choices: [
           { id: `b`, label: `Maybe the best candidates really do share a profile`, quality: `poor`,
             consequence: `Every name on those lists is a real, qualified person. What matters is who is missing, and you can't tell that from here.` },
-          { id: `a`, label: `Something is narrowing the field, and it can be checked. The applicants are more varied than the lists.`, quality: `good`,
+          { id: `a`, label: `Something is narrowing the field, and it can be checked`, quality: `good`,
             consequence: `You write it down in one line, without the word bias in it. It reads like something a person with the data could go and check.` },
           { id: `c`, label: `The model is biased. Ten lists like this is not a coincidence.`, quality: `partial`,
             consequence: `It probably isn't a coincidence. But you haven't proved it's bias, and the first person you tell will ask how you know.` },
@@ -111,7 +111,7 @@ export const scenario = {
       decision: {
         prompt: `What do you advise telling the affected managers?`,
         choices: [
-          { id: `a`, label: `The plain version: the tool is being checked for a possible problem, and here's how to shortlist by hand meanwhile`, quality: `good`,
+          { id: `a`, label: `That the tool is being checked, and how to shortlist by hand for now`, quality: `good`,
             consequence: `Two of the four ask to see their recent shortlists again. One of them finds a candidate she had passed over and rings her.` },
           { id: `b`, label: `Just say there's a technical issue and shortlists will be a bit slower`, quality: `partial`,
             consequence: `Nobody asks questions. Nobody rechecks a shortlist either.` },
@@ -162,9 +162,9 @@ export const scenario = {
       decision: {
         prompt: `What do you tell them?`,
         choices: [
-          { id: `b`, label: `That it's hard to say. These things are complicated`, quality: `partial`,
+          { id: `b`, label: `That it's hard to say, because these things are complicated and take time`, quality: `partial`,
             consequence: `The investigator waits, and then moves on to the next question. Nothing you saw over three months makes it into the report.` },
-          { id: `a`, label: `That the pattern showed up early across all the lists, and nobody's job was to look`, quality: `good`,
+          { id: `a`, label: `That it showed up early in every list, and nobody's job was to look`, quality: `good`,
             consequence: `You describe what the lists looked like together in week one, and whose job it should have been to look. It ends up in the final report.` },
         ],
       },
@@ -179,7 +179,7 @@ export const scenario = {
       decision: {
         prompt: `What do you make sure happens?`,
         choices: [
-          { id: `a`, label: `Hand analytics the full record (her notes, the ten jobs, the comparison with all applicants) and credit her for spotting it`, quality: `good`,
+          { id: `a`, label: `Give analytics the full record, and credit her for spotting it`, quality: `good`,
             consequence: `Her three weeks of notes go across with her name on the file. Analytics start three weeks ahead instead of from zero.` },
           { id: `b`, label: `Let analytics start fresh. Cleaner if the numbers come from them, not from us`, quality: `partial`,
             consequence: `Analytics start from scratch, which adds about a fortnight. Your colleague's notes stay in her drawer.` },
@@ -195,9 +195,9 @@ export const scenario = {
       decision: {
         prompt: `What do you recommend?`,
         choices: [
-          { id: `b`, label: `Ask everyone to keep an eye on the shortlists`, quality: `partial`,
+          { id: `b`, label: `Ask every manager to keep an eye on the shortlists from now on`, quality: `partial`,
             consequence: `Everyone agrees to keep an eye out. Nothing has changed from the last three months.` },
-          { id: `a`, label: `Regular checks of who the tool shortlists, broken down by group, from day one, with a named owner`, quality: `good`,
+          { id: `a`, label: `Regular checks of who it shortlists, by group, with an owner`, quality: `good`,
             consequence: `It goes into the plan with an owner's name next to it. The first monthly report comes out six weeks later and takes someone forty minutes.` },
         ],
       },

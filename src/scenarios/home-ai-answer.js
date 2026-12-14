@@ -50,7 +50,7 @@ export const scenario = {
   nodes: {
     start: {
       prose: [
-        `The answer didn't hesitate. It named an Act, gave a clean rule, and told you to check your PDS anyway. That makes it feel more careful.`,
+        `The answer didn't hesitate. It named an Act, gave a clean rule, and told you to check your policy document anyway. That makes it feel more careful.`,
         `Excess reduction is $29 a day. Eight days.`,
       ],
       artefact: {
@@ -259,7 +259,7 @@ export const scenario = {
 
   debrief: {
     frame: [
-      `The answer had every sign of a good one. It was instant, named an Act, gave a rule with a number, and told you to check your PDS anyway. That last line did the most harm, because it sounded careful.`,
+      `The answer had every sign of a good one. It was instant, named an Act, gave a rule with a number, and told you to check your policy document anyway. That last line did the most harm, because it sounded careful.`,
       `The tool wasn't broken. It writes smooth text, and nothing in it checks whether the details are real. Made-up details turn up most in laws, prices, policy terms and doses. The real answer is usually one phone call away.`,
     ],
   },

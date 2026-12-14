@@ -59,7 +59,7 @@ export const scenario = {
       decision: {
         prompt: `One citation is made up. What do you assume about the rest?`,
         choices: [
-          { id: `a`, label: `Treat every citation as unchecked: this document and everything else the tool drafted this week`, quality: `good`,
+          { id: `a`, label: `Treat every citation it drafted this week as unchecked`, quality: `good`,
             consequence: `You write down four document names on a sticky note. It is going to be a long day and you have not spoken to the client yet.` },
           { id: `b`, label: `Verify the other two in this document before you say anything`, quality: `partial`,
             consequence: `Two citations, about nine minutes. That tells you nothing about the four briefings that went out on Monday and Tuesday.` },
@@ -165,9 +165,9 @@ export const scenario = {
       decision: {
         prompt: `They're not wrong that nobody said it. What do you tell them?`,
         choices: [
-          { id: `a`, label: `That the tool is useful, but every citation gets checked against its source, and show them how`, quality: `good`,
+          { id: `a`, label: `Check every citation against its source, and show them how`, quality: `good`,
             consequence: `It takes four minutes to show and they are quiet afterwards, thinking about the two they sent on Monday.` },
-          { id: `b`, label: `That this one was a fluke, not to worry`, quality: `poor`,
+          { id: `b`, label: `That this one was a fluke, and they don't need to worry about it`, quality: `poor`,
             consequence: `They relax visibly. On Friday they send a briefing with three citations in it and check none of them, because you told them it was a fluke.` },
         ],
       },
@@ -182,11 +182,11 @@ export const scenario = {
       decision: {
         prompt: `Your manager asks what would stop this happening again. What do you suggest?`,
         choices: [
-          { id: `a`, label: `A required check: every AI-drafted citation is checked against its source before it goes out`, quality: `good`,
+          { id: `a`, label: `Check every AI citation against its source before it goes out`, quality: `good`,
             consequence: `He asks how long it adds per document. About six minutes, you think. He writes that down next to the two weeks of repair work this week has cost.` },
           { id: `b`, label: `Remind everyone to be careful with the tool`, quality: `poor`,
             consequence: `He agrees, and sends the reminder. A version of that reminder went out with the training in March.` },
-          { id: `c`, label: `Ask whether the tool should touch client-facing work at all`, quality: `partial`,
+          { id: `c`, label: `Ask whether the tool should be used on client-facing work at all`, quality: `partial`,
             consequence: `That goes up to the partners, where it will sit for some weeks. The next briefing is due on Friday.` },
         ],
       },

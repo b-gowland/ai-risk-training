@@ -15,10 +15,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Artefact from '../components/Artefact/Artefact.jsx';
 import { FlagPicker, FlagReveal } from './Flags.jsx';
+import { stepLabel } from './depth.js';
 import { resolveParas } from '../engine/narrativeEngine.js';
 import s from './Player.module.css';
 
-export default function Decision({ node, path, revealedChoice, onCommit, onAdvance, index, minDepth, scenarioTitle }) {
+export default function Decision({ node, path, revealedChoice, onCommit, onAdvance, index, minDepth, rest, scenarioTitle }) {
   const consequenceRef = useRef(null);
   const promptRef = useRef(null);
   // Flags are per node: what was picked is kept with the node it belongs to,
@@ -60,7 +61,8 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     actionsRef.current?.scrollIntoView?.({ block: 'nearest' });
   }, [revealedChoice]);
 
-  const ticks = Math.max(minDepth, index);
+  const ticks = Math.max(minDepth, index, rest ? index - 1 + rest.min : 0);
+  const label = rest ? stepLabel(index, rest) : `Decision ${index}`;
   const split = Boolean(node.artefact && node.decision);
 
   const question = node.decision && (
@@ -107,7 +109,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     <article className={s.screen} tabIndex={-1} aria-labelledby="decision-step">
       <div className={s.stepBar}>
         {scenarioTitle && <p className={s.caseTitle}>{scenarioTitle}</p>}
-        <p className={s.stepCount} aria-hidden="true">Decision {index}</p>
+        <p className={s.stepCount} aria-hidden="true">{label}</p>
         <div className={s.rail} aria-hidden="true">
           {Array.from({ length: ticks }, (_, i) => (
             <span
@@ -117,7 +119,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
           ))}
         </div>
         {/* The page's h1 (the question is an h2); visually it is the step count. */}
-        <h1 id="decision-step" className="srOnly">Decision {index}</h1>
+        <h1 id="decision-step" className="srOnly">{label}</h1>
       </div>
 
       <div className={split ? s.workbench : s.single}>

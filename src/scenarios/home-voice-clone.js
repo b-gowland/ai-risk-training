@@ -42,8 +42,8 @@ export const scenario = {
   // No standing. §4.2 — At Home the player brings their own, and explaining
   // what it is to be someone's child is what makes a screen read as coursework.
   standing: null,
-  authority: `You can move money from your phone, make a call, or do nothing for sixty seconds. You cannot see her.`,
-  ending: `You find out who was on the call, what would have settled it in half a minute, and who gets the next one.`,
+  authority: `You can move money from your phone, make a call, or wait a minute before you act. You cannot see her.`,
+  ending: `You find out who was on the call, what would have settled it in half a minute, and who the scammers might call next.`,
 
   begin: `Answer it`,
 

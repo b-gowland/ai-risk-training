@@ -44,7 +44,7 @@ describe('navigating from one scenario to another', () => {
     fireEvent.click(byName('Answer it'));
     fireEvent.click(byName('Skip this')); // the pause-and-flag step comes first
     expect(screen.queryByRole('button', { name: /Send the money/ })).toBeTruthy();
-    expect(document.activeElement).toBe(screen.getByRole('article', { name: 'Decision 1' }));
+    expect(document.activeElement).toBe(screen.getByRole('article', { name: 'Decision 1 of up to 5' }));
 
     fireEvent.click(screen.getByText('go'));
     expect(screen.queryByRole('button', { name: 'Open the file' })).toBeTruthy();
