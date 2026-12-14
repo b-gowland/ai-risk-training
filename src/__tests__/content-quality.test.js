@@ -54,6 +54,34 @@ describe('the best option cannot be found by pattern', () => {
   });
 });
 
+// Found in a play-through (14 Dec 2026): two scenarios put the best option
+// first, second, first, second all the way down. The corpus-wide spread above
+// still passed, but a player inside one scenario could learn the rhythm.
+describe('inside one scenario', () => {
+  it('the best option does not alternate between two positions for long', () => {
+    for (const s of scenarios) {
+      const seq = Object.values(s.nodes)
+        .map((n) => n.decision.choices.findIndex((o) => o.quality === 'good'))
+        .filter((i) => i >= 0);
+      let run = Math.min(seq.length, 2);
+      let longest = run;
+      for (let i = 2; i < seq.length; i++) {
+        run = seq[i] === seq[i - 2] && seq[i] !== seq[i - 1] ? run + 1 : 2;
+        longest = Math.max(longest, run);
+      }
+      expect(longest, `${s.id}: best option alternates for ${longest} decisions in a row (${seq.map((i) => i + 1).join('')})`)
+        .toBeLessThan(6);
+    }
+  });
+
+  it('every decision asks a question', () => {
+    const statements = scenarios.flatMap((s) => Object.entries(s.nodes)
+      .filter(([, n]) => !n.decision.prompt.trim().endsWith('?'))
+      .map(([id, n]) => `${s.id}/${id}: ${n.decision.prompt}`));
+    expect(statements, 'a prompt that is not a question leaves the player unsure what to answer').toEqual([]);
+  });
+});
+
 describe('times shown to players are worked out from the content', () => {
   it('adds reading time at 238 words a minute to 30 seconds a decision', () => {
     const fixture = {

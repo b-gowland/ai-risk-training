@@ -180,7 +180,7 @@ export const scenario = {
         `Right now the honest answer is none. The tool went out with a note in training that it "can sometimes make things up", and no required step.`,
       ],
       decision: {
-        prompt: `Your manager asks what would stop this happening again.`,
+        prompt: `Your manager asks what would stop this happening again. What do you suggest?`,
         choices: [
           { id: `a`, label: `A required check: every AI-drafted citation is checked against its source before it goes out`, quality: `good`,
             consequence: `He asks how long it adds per document. About six minutes, you think. He writes that down next to the two weeks of repair work this week has cost.` },

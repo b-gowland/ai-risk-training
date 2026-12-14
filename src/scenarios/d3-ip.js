@@ -27,7 +27,7 @@ export const scenario = {
   mit_subdomain: `mit-6.3`,
 
   coldOpen: [
-    `The message from Legal is open on your screen. Three months ago you used the AI coding assistant to write a piece of code that reformats data. You checked it, it worked first time, and you added it to the product.`,
+    `A message from Legal has just arrived. Three months ago you used the AI coding assistant to write a piece of code that reformats data. You checked it, it worked first time, and you added it to the product.`,
     `Legal's automated scan says it's almost identical to open-source code published under the GPL licence. Using GPL code in a product you sell can oblige you to publish your own code too.`,
     `Before you reply, you have to decide how seriously to take it.`,
   ],
@@ -75,18 +75,18 @@ export const scenario = {
 
     n_response: {
       prose: [
-        `Legal has asked every developer who used AI to write code to come forward. The message is clear: this is a real risk, and they want to know how big it is, fast.`,
+        `Legal's message ends with a request. Anyone whose code was flagged should reply and say whether AI helped write it, so Legal can size the risk fast.`,
         `You know you used AI on that code.`,
       ],
       decision: {
         prompt: `What do you do?`,
         choices: [
-          { id: `b`, label: `Flag it, but note that you reviewed it thoroughly and it looked correct`, quality: `partial`,
+          { id: `b`, label: `Reply that you used AI, but spend most of it on how thoroughly you reviewed the code`, quality: `partial`,
             consequence: `You add a paragraph defending the review. Legal reads the first two lines, which are the ones with the date and the link.` },
-          { id: `c`, label: `Wait for the scanning tool. It might not flag your code`, quality: `poor`,
+          { id: `c`, label: `Hold off replying. The scan already gave Legal the facts`, quality: `poor`,
             consequence: `Nothing happens for six days, and you stop thinking about it.` },
-          { id: `a`, label: `Flag it now with the pull-request link and date`, quality: `good`,
-            consequence: `Four lines and a link, sent before lunch. You are the second person to reply and there are eleven developers on the list.` },
+          { id: `a`, label: `Reply now: you used AI, with the pull-request link and date`, quality: `good`,
+            consequence: `Four lines and a link, sent before lunch. Eleven developers had code flagged, and you are the second to reply.` },
         ],
       },
       branches: { a: `n2_flagged`, b: `n2_flagged`, c: `n_recover` },
@@ -94,15 +94,15 @@ export const scenario = {
 
     n_recover: {
       prose: [
-        `You decided to wait. A week later the scan flags your code anyway, and Legal follows up. The records show you used AI and didn't reply to their request.`,
+        `You held off. A week later Legal follows up. The records show you used AI and didn't reply to their request.`,
       ],
       decision: {
-        prompt: `Legal asks why you didn't flag it. What do you do?`,
+        prompt: `Legal asks why you didn't reply. What do you do?`,
         choices: [
           { id: `a`, label: `Own it: confirm you used AI, and share the code link and what you remember`, quality: `good`,
-            consequence: `You send everything you have, a week later than eleven other people did. They take it and use it.` },
-          { id: `b`, label: `Say you assumed the scan would catch anything, and point to how carefully you reviewed it`, quality: `partial`,
-            consequence: `"We know it caught it. We asked people to tell us." Then they move on and ask for the pull request.` },
+            consequence: `You send everything you have, a week after most of the others replied. They take it and use it.` },
+          { id: `b`, label: `Say you assumed the scan told them everything, and point to how carefully you reviewed it`, quality: `partial`,
+            consequence: `"The scan told us what matched. We asked you to tell us how it got there." Then they move on and ask for the pull request.` },
           { id: `c`, label: `Frame it as a non-issue. The scan found it, so the process worked`, quality: `poor`,
             consequence: `There is a short silence on the call. Somebody types something.` },
         ],
@@ -112,10 +112,10 @@ export const scenario = {
 
     n2_flagged: {
       prose: [
-        `You've flagged it, and Legal confirms it matches the GPL code. Then a question you weren't expecting: do you remember the prompt you used?`,
+        `Legal confirms the match with the GPL code. Then a question you weren't expecting: do you remember the prompt you used?`,
       ],
       decision: {
-        prompt: `Why does the prompt matter, and what do you tell them?`,
+        prompt: `What do you tell them about the prompt?`,
         choices: [
           { id: `b`, label: `You can't recall exactly. It was three months ago, and you don't keep any prompt records`, quality: `partial`,
             consequence: `Nobody was ever asked to keep them. Legal notes that nothing in the code shows which parts came from AI.` },
@@ -130,7 +130,7 @@ export const scenario = {
 
     n_scope: {
       prose: [
-        `Your code is being fixed. The bigger question is how far this goes. If the AI copied licensed code once, in code that was never scanned, how much else is in there?`,
+        `Your code is being fixed. The bigger question is how far this goes. If the AI copied licensed code once, how much else is in there? Legal's first scan only looked at code changed this quarter.`,
       ],
       decision: {
         prompt: `Legal asks how wide the check should be. What do you recommend?`,
@@ -169,7 +169,7 @@ export const scenario = {
 
     n_control: {
       prose: [
-        `The clean-up is planned. The last question is how to stop this happening again. Code review was designed before AI assistants, and nothing in it checks where code came from.`,
+        `The clean-up is planned. The last question is how to stop this happening again. Legal's scan was a one-off check, and nothing in everyday code review looks at where code came from.`,
         `Your lead asks what should change.`,
       ],
       decision: {
@@ -199,6 +199,7 @@ export const scenario = {
         { when: `n_remediate.c`, text: `The full scan found two more GPL matches, both fixed. The LGPL one sat ignored until Legal found it.` },
         `An automatic scan now blocks new ones, and a short briefing explained why.`,
         { when: `n2_flagged.a`, text: `Your prompt helped Legal find two others who asked the same thing.` },
+        { when: `n_response.c`, text: `Your reply reached Legal a week after most of the others, so their first count of the risk was short.` },
       ],
       judgement: `AI-written code needs two safeguards: an automatic check that catches what people can't see, and enough understanding that nobody works around it. Each time someone says what they know sooner, Legal's job gets smaller.`,
     },
@@ -219,12 +220,12 @@ export const scenario = {
       heading: `The scan found it. You didn't flag it.`,
       tone: `warn`,
       score: 35,
-      reaction: `Waiting for the scan feels free when the result is the same. It costs trust, and that shows up later.`,
+      reaction: `Letting the scan speak for you feels free when the fix is the same. It costs trust, and that shows up later.`,
       description: [
         `The automated scan flagged your code. Not speaking up when asked slowed things down, and Legal had to chase you.`,
         `The fix was the same. The silence is on record, and it affects how far the team trusts you next time.`,
       ],
-      judgement: `Speaking up when you know is faster than waiting for a tool. Scans miss things, and people's memory is part of the evidence. A developer who knows and waits is holding back part of the picture.`,
+      judgement: `Speaking up when you know is faster than leaving it to a tool. A scan shows what matched, not how it got there, and your memory is part of the evidence. A developer who knows and stays quiet is holding back part of the picture.`,
     },
 
     outcome_bad: {

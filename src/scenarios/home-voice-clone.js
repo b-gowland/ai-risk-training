@@ -167,7 +167,7 @@ export const scenario = {
         ],
       },
       decision: {
-        prompt: `The voice in your ear is still asking about the transfer.`,
+        prompt: `The voice in your ear is still asking about the transfer. What do you say?`,
         choices: [
           { id: `b`, label: `Tell the caller you know`, quality: `partial`,
             consequence: `The line goes dead before you finish the sentence.` },
@@ -195,7 +195,7 @@ export const scenario = {
         ],
       },
       decision: {
-        prompt: `Twelve hundred more.`,
+        prompt: `Twelve hundred more. What do you do?`,
         choices: [
           { id: `b`, label: `Stop, and ring the number in your contacts`, quality: `good`,
             consequence: `She picks up on the fifth ring. She is at home with the radio on, nowhere near a car park.` },
@@ -253,7 +253,7 @@ export const scenario = {
         `You ring your mum on Sunday to ask how the trip home was. She asks what trip.`,
       ],
       decision: {
-        prompt: `Two thousand dollars, sent from your phone yesterday afternoon, eight minutes apart.`,
+        prompt: `Two thousand dollars, sent from your phone yesterday afternoon, eight minutes apart. What do you do now?`,
         choices: [
           { id: `b`, label: `Wait until Monday when you can think straight`, quality: `poor`,
             consequence: `Monday is sixteen hours away. By then the money has usually been moved on.` },
@@ -291,7 +291,7 @@ export const scenario = {
         `Your aunt rings on Tuesday. She has had a call from your mum's number.`,
       ],
       decision: {
-        prompt: `She is asking you what to do while it is happening.`,
+        prompt: `She is asking you what to do while it is happening. What do you tell her?`,
         choices: [
           { id: `b`, label: `Tell her to ask a question only Mum would know`, quality: `poor`,
             consequence: `The voice answers correctly. Your aunt rings you back afterwards, still unsure. She has been on the call for nine minutes.` },
@@ -307,7 +307,7 @@ export const scenario = {
         `The bank says the money is unlikely to come back. What you can still change is what happens next time.`,
       ],
       decision: {
-        prompt: `Your mum wants to know what she is supposed to do about a voice she cannot take back.`,
+        prompt: `Your mum wants to know what to do about a voice she cannot take back. What do you tell her?`,
         choices: [
           { id: `a`, label: `Agree a code word that a real emergency call would include`, quality: `good`,
             consequence: `You agree on a family code word, and a rule: any call about money gets hung up and rung back. It takes a minute, and neither of you has to spot a fake.` },
