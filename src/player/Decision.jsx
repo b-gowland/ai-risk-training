@@ -49,8 +49,15 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     return set;
   }, [node.flags, mine.picked, revealedChoice]);
 
+  // After a choice, "Keep going" can sit below the fold on a laptop (found in
+  // a play-through at 1536x730, 14 Dec 2026), so the player sees the
+  // consequence and no way on. Focus the consequence without jumping, then
+  // bring the button into view with the least scrolling that shows it.
+  const actionsRef = useRef(null);
   useEffect(() => {
-    if (revealedChoice && consequenceRef.current) consequenceRef.current.focus();
+    if (!revealedChoice || !consequenceRef.current) return;
+    consequenceRef.current.focus({ preventScroll: true });
+    actionsRef.current?.scrollIntoView?.({ block: 'nearest' });
   }, [revealedChoice]);
 
   const ticks = Math.max(minDepth, index);
@@ -88,7 +95,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
             <p>{revealedChoice.consequence}</p>
           </div>
           {node.flags && <FlagReveal flags={node.flags} picked={flagged || []} />}
-          <div className={s.actions}>
+          <div className={s.actions} ref={actionsRef}>
             <button type="button" className={s.primary} onClick={onAdvance}>Keep going</button>
           </div>
         </div>

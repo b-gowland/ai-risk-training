@@ -100,10 +100,10 @@ export const scenario = {
       decision: {
         prompt: `How do you take it?`,
         choices: [
-          { id: `a`, label: `Pay it, and set one rule: check the specifics that cost money`, quality: `good`,
-            consequence: `You write the rule down. It feels a bit silly, but you keep it.` },
           { id: `b`, label: `Decide AI can't be trusted for anything and stop using it`, quality: `poor`,
             consequence: `You delete the app on the flight home. Three weeks later you are back to using it for the things it was always good at, with no rule about where it goes wrong.` },
+          { id: `a`, label: `Pay it, and set one rule: check the specifics that cost money`, quality: `good`,
+            consequence: `You write the rule down. It feels a bit silly, but you keep it.` },
         ],
       },
       branches: { a: `n_forward`, b: `outcome_overcorrected` },
@@ -117,10 +117,10 @@ export const scenario = {
       decision: {
         prompt: `Two more confident, specific answers. What do you do with them?`,
         choices: [
-          { id: `b`, label: `These two are smaller, and it was sure of both. Let them go.`, quality: `poor`,
-            consequence: `You find out about the vehicle swap at the terminal, with a sailing in forty minutes.` },
           { id: `a`, label: `Ring the rental company and check both`, quality: `good`,
             consequence: `The licence is fine. The ferry is not: their agreement says the car stays on this island and you swap vehicles at the terminal. The assistant had been certain about both.` },
+          { id: `b`, label: `These two are smaller, and it was sure of both. Let them go.`, quality: `poor`,
+            consequence: `You find out about the vehicle swap at the terminal, with a sailing in forty minutes.` },
         ],
       },
       branches: { a: `n_forward`, b: `outcome_silent` },
@@ -134,10 +134,10 @@ export const scenario = {
       decision: {
         prompt: `What do you say?`,
         choices: [
-          { id: `a`, label: `Tell them it makes up details, so check what costs money`, quality: `good`,
-            consequence: `It takes about twenty seconds. They ask you to say the Act name again, and laugh, and then go quiet.` },
           { id: `b`, label: `Keep it to yourself. It's embarrassing, and they probably know already.`, quality: `partial`,
             consequence: `Nobody likes being the cautionary tale, so you keep it to yourself.` },
+          { id: `a`, label: `Tell them it makes up details, so check what costs money`, quality: `good`,
+            consequence: `It takes about twenty seconds. They ask you to say the Act name again, and laugh, and then go quiet.` },
         ],
       },
       branches: { a: `outcome_shared`, b: `outcome_silent` },
@@ -185,10 +185,10 @@ export const scenario = {
       decision: {
         prompt: `What do you send back?`,
         choices: [
-          { id: `b`, label: `It's usually right about that sort of thing, so it's probably fine`, quality: `poor`,
-            consequence: `Your friend doesn't ask anyone else. You were the person she asked.` },
           { id: `a`, label: `Explain where it goes wrong, and say to ring the pharmacist`, quality: `good`,
             consequence: `The pharmacist takes four minutes and says there is an interaction worth spacing the doses around. It wasn't dangerous, but it wasn't fine either.` },
+          { id: `b`, label: `It's usually right about that sort of thing, so it's probably fine`, quality: `poor`,
+            consequence: `Your friend doesn't ask anyone else. You were the person she asked.` },
         ],
       },
       branches: { a: `outcome_safe_shared`, b: `outcome_safe_silent` },

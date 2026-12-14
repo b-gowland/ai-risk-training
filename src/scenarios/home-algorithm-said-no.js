@@ -89,10 +89,10 @@ export const scenario = {
       decision: {
         prompt: `What do you tell them?`,
         choices: [
-          { id: `a`, label: `Tell them what happened to you, and that almost nobody thinks to ask why`, quality: `good`,
-            consequence: `They put their coffee down. "Nobody has ever asked us. Not once." They look unsettled by that.` },
           { id: `b`, label: `Say AI screening's fine. Hiring teams are busy, and it saves a lot of time`, quality: `poor`,
             consequence: `They look relieved. "Good. Three hundred applications a role, we'd never cope otherwise." The conversation moves on to something else.` },
+          { id: `a`, label: `Tell them what happened to you, and that almost nobody thinks to ask why`, quality: `good`,
+            consequence: `They put their coffee down. "Nobody has ever asked us. Not once." They look unsettled by that.` },
         ],
       },
       branches: { a: `n_friend_asks`, b: `n_friend_asks` },
@@ -107,10 +107,10 @@ export const scenario = {
       decision: {
         prompt: `What do you tell them the fix looks like?`,
         choices: [
+          { id: `a`, label: `Put every screening rule in the ad, and have a person check close calls`, quality: `good`,
+            consequence: `They get their phone out and type it into a note. "Every requirement in the ad, human eyes on the near-misses." Then: "That's not much work."` },
           { id: `b`, label: `Just tell them to trust the tool less in general`, quality: `partial`,
             consequence: `They agree that it's worrying. On Monday they have three hundred applications and the same tool.` },
-          { id: `a`, label: `Put every screening requirement in the ad, and have a human glance at the borderline rejections`, quality: `good`,
-            consequence: `They get their phone out and type it into a note. "Every requirement in the ad, human eyes on the near-misses." Then: "That's not much work."` },
         ],
       },
       branches: { a: `n_pass_it_on`, b: `n_pass_it_on` },
@@ -154,9 +154,9 @@ export const scenario = {
       decision: {
         prompt: `What do you do with the offer?`,
         choices: [
-          { id: `b`, label: `Accept and leave it there. You got what you wanted`, quality: `partial`,
+          { id: `b`, label: `Accept and leave it there. You got what you wanted, after all`, quality: `partial`,
             consequence: `You take the slot and say thank you twice. The ad is still live and still says nothing about five years.` },
-          { id: `a`, label: `Accept, and suggest they review the screening requirements for future applicants`, quality: `good`,
+          { id: `a`, label: `Accept, and suggest they check their screening rules for others`, quality: `good`,
             consequence: `You say it in one sentence at the end of the call, half expecting it to land badly. There is a pause and then: "No, you're right. I'll look at the others."` },
         ],
       },
@@ -171,10 +171,10 @@ export const scenario = {
       decision: {
         prompt: `Do you apply again?`,
         choices: [
-          { id: `a`, label: `Apply, and ask upfront whether the screening requirements match the job ad`, quality: `good`,
-            consequence: `You put one line at the end of the cover note asking whether the ad lists everything the screening looks for. Somebody has to read that.` },
           { id: `b`, label: `Don't bother. If they use that tool, any application you send is pointless`, quality: `poor`,
             consequence: `You close the tab. The role stays open for another five weeks.` },
+          { id: `a`, label: `Apply, and ask upfront whether the screening requirements match the job ad`, quality: `good`,
+            consequence: `You put one line at the end of the cover note asking whether the ad lists everything the screening looks for. Somebody has to read that.` },
         ],
       },
       branches: { a: `n_pass_it_on`, b: `outcome_walked` },
@@ -188,9 +188,9 @@ export const scenario = {
       decision: {
         prompt: `What do you do with what you learned?`,
         choices: [
-          { id: `b`, label: `Keep it vague ("AI hiring is dodgy") and leave it there`, quality: `partial`,
+          { id: `b`, label: `Keep it vague, something like "AI hiring is dodgy", and leave it there`, quality: `partial`,
             consequence: `Everyone in the thread agrees with you. Nobody does anything differently on Monday.` },
-          { id: `a`, label: `Tell people the useful part: ask why, and point out any rule that wasn't in the ad`, quality: `good`,
+          { id: `a`, label: `Tell people to ask why, and to question any rule not in the ad`, quality: `good`,
             consequence: `You say it in about fifteen words. Two people ask you to repeat it so they can remember it.` },
         ],
       },
@@ -205,7 +205,7 @@ export const scenario = {
       decision: {
         prompt: `They ask what you'd want to see change. What do you say?`,
         choices: [
-          { id: `a`, label: `Every screening requirement should appear in the job ad, and a human should see borderline rejections`, quality: `good`,
+          { id: `a`, label: `Every screening rule belongs in the ad, and a person should see close calls`, quality: `good`,
             consequence: `Two sentences, and they write both down. They worry the second one, a person checking the near-misses, will take too long. Then they agree to it.` },
           { id: `b`, label: `Just that they should "be careful with the tool"`, quality: `partial`,
             consequence: `They nod and thank you for the feedback. Nothing about the tool changes.` },
@@ -222,10 +222,10 @@ export const scenario = {
       decision: {
         prompt: `A week later a friend job-hunting mentions a blank automated rejection of their own. What do you do?`,
         choices: [
-          { id: `b`, label: `Commiserate and leave it there. Automated rejections are just how it is now`, quality: `partial`,
-            consequence: `They feel better for ten minutes. You know the question that got you an interview, and you didn't share it.` },
           { id: `a`, label: `Tell them what you did: ask why, and question any rule not in the ad`, quality: `good`,
             consequence: `You send them the email you sent, almost word for word. They send something like it that evening.` },
+          { id: `b`, label: `Commiserate and leave it there. Automated rejections are just how it is now`, quality: `partial`,
+            consequence: `They feel better for ten minutes. You know the question that got you an interview, and you didn't share it.` },
         ],
       },
       branches: { a: `outcome_spoke_up`, b: `outcome_silent` },

@@ -199,7 +199,7 @@ export const scenario = {
         `It turns out there is an approved tool. It has been available since March, under a company agreement, but the email about it went to a mailing list you're not on.`,
       ],
       decision: {
-        prompt: `Your team lead can get you access. It takes a day to set up.`,
+        prompt: `Your team lead can get you access, but it takes a day to set up. What do you do?`,
         choices: [
           { id: `b`, label: `A day is a day too long. Use the free one tonight.`, quality: `poor`,
             consequence: `The free plan keeps what you give it. That will matter later.` },
@@ -231,7 +231,7 @@ export const scenario = {
         signature: `Legal Operations`,
       },
       decision: {
-        prompt: `You know exactly what this is about.`,
+        prompt: `You know exactly what this is about. What do you do?`,
         choices: [
           { id: `b`, label: `Tell your manager before lunch`, quality: `good`,
             consequence: `It takes four minutes, and it's harder than you expected. He asks what date and what tool, and writes both down.` },
@@ -303,7 +303,7 @@ export const scenario = {
         `Nobody knows what is allowed. Two people have been using the same tool since March.`,
       ],
       decision: {
-        prompt: `Your team lead asks what would help.`,
+        prompt: `Your team lead asks what would help. What do you say?`,
         choices: [
           { id: `b`, label: `Say people just need to be more careful`, quality: `poor`,
             consequence: `Everyone agrees, as they always have. On Friday someone pastes a pricing sheet into a free tool because the deadline moved.` },
@@ -324,7 +324,7 @@ export const scenario = {
         `Nothing has changed for next month.`,
       ],
       decision: {
-        prompt: `Your team lead asks what would stop this happening again.`,
+        prompt: `Your team lead asks what would stop this happening again. What do you say?`,
         choices: [
           { id: `a`, label: `Ask for a list of tools people are allowed to use`, quality: `good`,
             consequence: `There is one, and has been since March. The email about it went to a mailing list you're not on.` },
@@ -341,7 +341,7 @@ export const scenario = {
         `Nothing has changed for next month.`,
       ],
       decision: {
-        prompt: `Your team lead asks what would stop this happening again.`,
+        prompt: `Your team lead asks what would stop this happening again. What do you say?`,
         choices: [
           { id: `b`, label: `Say you'll be more careful`, quality: `poor`,
             consequence: `You will be. But two other people have been doing the same thing since March.` },
@@ -378,10 +378,10 @@ export const scenario = {
       decision: {
         prompt: `The link goes to the approved-tools list. What do you do with it?`,
         choices: [
-          { id: `b`, label: `Bookmark it and get on with your day`, quality: `partial`,
-            consequence: `You're covered. Your colleague still has a deadline every Wednesday.` },
           { id: `a`, label: `Send it to the two people you know are using something else`, quality: `good`,
             consequence: `One of them replies within the hour asking whether it does summarising. It does.` },
+          { id: `b`, label: `Bookmark it and get on with your day`, quality: `partial`,
+            consequence: `You're covered. Your colleague still has a deadline every Wednesday.` },
         ],
       },
       branches: { a: `outcome_route`, b: `outcome_quiet` },
@@ -428,7 +428,7 @@ export const scenario = {
         `By Wednesday the facts are clear: one file, one session, one date, and a tool nobody had checked.`,
       ],
       decision: {
-        prompt: `Legal ask whether anything else went the same way.`,
+        prompt: `Legal ask whether anything else went the same way. What do you tell them?`,
         choices: [
           { id: `a`, label: `Check properly before you answer`, quality: `good`,
             consequence: `You find two more, both small, both yours. Adding them feels bad for ten minutes and helps from then on.` },

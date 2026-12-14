@@ -111,10 +111,10 @@ export const scenario = {
       decision: {
         prompt: `What do you advise telling the affected managers?`,
         choices: [
-          { id: `b`, label: `Just say there's a technical issue and shortlists will be a bit slower`, quality: `partial`,
-            consequence: `Nobody asks questions. Nobody rechecks a shortlist either.` },
           { id: `a`, label: `The plain version: the tool is being checked for a possible problem, and here's how to shortlist by hand meanwhile`, quality: `good`,
             consequence: `Two of the four ask to see their recent shortlists again. One of them finds a candidate she had passed over and rings her.` },
+          { id: `b`, label: `Just say there's a technical issue and shortlists will be a bit slower`, quality: `partial`,
+            consequence: `Nobody asks questions. Nobody rechecks a shortlist either.` },
         ],
       },
       branches: { a: `n_evidence`, b: `n_evidence` },
