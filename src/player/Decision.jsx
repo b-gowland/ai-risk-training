@@ -86,8 +86,12 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     if (!a || !r) return;
     const needed = a.bottom - window.innerHeight + 16;
     const room = r.top - 16;
-    const by = Math.min(needed, room);
-    if (by > 0) window.scrollBy({ top: by, behavior: 'auto' });
+    // The consequence opens where the choices were, so if the page was
+    // already scrolled down its top can sit above the screen (live QA,
+    // 14 Dec: the voice-clone call at 960x600 hid "You chose:"). Then
+    // scroll up to it; otherwise scroll down as far as the rule above allows.
+    const by = room < 0 ? room : Math.min(needed, room);
+    if (by !== 0) window.scrollBy({ top: by, behavior: 'auto' });
   }, [revealedChoice]);
 
   const ticks = Math.max(minDepth, index, rest ? index - 1 + rest.min : 0);
