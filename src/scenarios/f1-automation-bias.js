@@ -111,7 +111,7 @@ export const scenario = {
         choices: [
           { id: `b`, label: `Note it in your own records as a reminder to be more careful`, quality: `partial`,
             consequence: `You note it in your own file and mean it. Nobody else's screen changes.` },
-          { id: `a`, label: `Raise it formally: the AI's answer shows before you've done your own read, which nudges you to accept it`, quality: `good`,
+          { id: `a`, label: `Raise it: the AI's answer shows before you've read the scan`, quality: `good`,
             consequence: `You write it up properly, which takes longer than the flag did. The department lead reads it that afternoon and asks you to come and explain the display order to him.` },
         ],
       },
@@ -181,7 +181,7 @@ export const scenario = {
       decision: {
         prompt: `How do you explain the trade-off so it gets approved?`,
         choices: [
-          { id: `a`, label: `Say it plainly: a few fewer scans a day against the risk of missed cancers, and let the hospital's safety committee decide`, quality: `good`,
+          { id: `a`, label: `Be plain about the cost, and let the safety committee decide`, quality: `good`,
             consequence: `He writes down your two sentences almost word for word and takes them upstairs. It's now their decision, which is where it belongs.` },
           { id: `b`, label: `Play down the cost to get it approved. Say the slowdown is tiny`, quality: `partial`,
             consequence: `It is approved in a week. Six weeks later, in a bad fortnight, the list backs up and the first thing people blame is your change.` },
@@ -200,7 +200,7 @@ export const scenario = {
         choices: [
           { id: `b`, label: `Play down the cost to get it approved. Say the slowdown is tiny`, quality: `partial`,
             consequence: `It is approved in a week. Six weeks later, in a bad fortnight, the list backs up and the first thing people blame is your change.` },
-          { id: `a`, label: `Say it plainly: a few fewer scans a day against the risk of missed cancers, and let the hospital's safety committee decide`, quality: `good`,
+          { id: `a`, label: `Be plain about the cost, and let the safety committee decide`, quality: `good`,
             consequence: `He writes down your two sentences almost word for word and takes them upstairs. It's now their decision, which is where it belongs.` },
         ],
       },
@@ -215,7 +215,7 @@ export const scenario = {
       decision: {
         prompt: `What do you tell them went wrong?`,
         choices: [
-          { id: `a`, label: `Seeing the AI's answer first pushed me into a twelve-second read. It's a design failure, not just my error`, quality: `good`,
+          { id: `a`, label: `Seeing the AI's answer first rushed my read: a design fault, too`, quality: `good`,
             consequence: `Saying it with your own name on the report is not comfortable. One of the board members asks the clinical systems lead to bring the screen layout to the next meeting.` },
           { id: `b`, label: `That I should have been more careful, and I'll pay more attention`, quality: `partial`,
             consequence: `The board accepts it and records it as your mistake. The screen is the same on Monday.` },

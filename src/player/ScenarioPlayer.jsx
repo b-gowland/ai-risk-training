@@ -56,6 +56,11 @@ function ScenarioMachine({ id }) {
 
   const band = useMemo(() => (scenario ? depthBand(scenario) : { min: 1, max: 1 }), [scenario]);
 
+  const rest = useMemo(
+    () => (scenario && state.nodeId ? depthBand(scenario, state.nodeId) : { min: 1, max: 1 }),
+    [scenario, state.nodeId]
+  );
+
   const decisionIndex = useMemo(
     () => state.path.filter((p) => p.nodeId !== state.nodeId).length + 1,
     [state.path, state.nodeId]
@@ -164,6 +169,7 @@ function ScenarioMachine({ id }) {
           path={state.path}
           index={decisionIndex}
           minDepth={band.min}
+          rest={rest}
           scenarioTitle={scenario.title}
           revealedChoice={revealedChoice}
           onCommit={commit}

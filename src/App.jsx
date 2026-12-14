@@ -47,7 +47,7 @@ export default function App() {
             {playing
               ? <Link className={s.barBtn} to="/">All situations</Link>
               : <>
-                  <Link className={s.navLink} to="/cards">Run a session</Link>
+                  <Link className={s.navLink} to="/cards">Printable cards</Link>
                   <Link className={s.navLink} to="/about">About</Link>
                 </>}
             <TextSize className={s.sizeBtn} />
