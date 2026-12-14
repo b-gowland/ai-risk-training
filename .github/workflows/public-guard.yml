@@ -15,4 +15,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - run: node scripts/public-guard.mjs
+        env:
+          # The commits this run adds: the PR's own commits, or the pushed ones.
+          GUARD_RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || (github.event.before && format('{0}..{1}', github.event.before, github.sha)) || '' }}
