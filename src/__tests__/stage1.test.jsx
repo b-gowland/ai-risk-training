@@ -130,4 +130,26 @@ describe('after a choice, the consequence stays in view (Stage 1 QA)', () => {
       scroll.mockRestore();
     }
   });
+
+  it('scrolls up when the consequence opens above the screen (live QA, 14 Dec)', () => {
+    const node = home.nodes.start;
+    const choice = node.decision.choices[0];
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function () {
+      const c = String(this.className || '');
+      if (/actions/.test(c)) return { top: 540, bottom: 588 };
+      if (/consequence/.test(c) && !/consequenceBody/.test(c)) return { top: -18, bottom: 726 };
+      return { top: 0, bottom: 0 };
+    });
+    const scroll = vi.spyOn(window, 'scrollBy').mockImplementation(() => {});
+    const h = window.innerHeight;
+    window.innerHeight = 600;
+    try {
+      render(<Decision node={node} path={[]} index={1} minDepth={4} revealedChoice={choice} onCommit={noop} onAdvance={noop} />);
+      expect(scroll).toHaveBeenCalledWith({ top: -34, behavior: 'auto' });
+    } finally {
+      window.innerHeight = h;
+      rect.mockRestore();
+      scroll.mockRestore();
+    }
+  });
 });
