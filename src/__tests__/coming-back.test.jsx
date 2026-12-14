@@ -6,6 +6,7 @@ import Close from '../player/Close.jsx';
 import { reminderFile, scenarioUrl, SITE } from '../player/reminder.js';
 import { scenario as home } from '../scenarios/home-voice-clone.js';
 import { scenarios } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 const render = (ui) => rtlRender(<MemoryRouter>{ui}</MemoryRouter>);
 const base = { scenario: home, actChoice: null, onRecall: () => {}, onAct: () => {}, onReplay: () => {} };
@@ -81,6 +82,7 @@ describe('flags: what makes you pause', () => {
   it('asks for flags before the choices, and can be skipped', async () => {
     const { default: Decision } = await import('../player/Decision.jsx');
     render(<Decision node={start} path={[]} revealedChoice={null} onCommit={() => {}} onAdvance={() => {}} index={1} minDepth={4} />);
+    readCall();
     expect(screen.getByText(start.flags.prompt)).toBeTruthy();
     expect(screen.queryByText(start.decision.choices[0].label)).toBeNull();
     // Reachable by keyboard even before a flag is chosen; the instruction is

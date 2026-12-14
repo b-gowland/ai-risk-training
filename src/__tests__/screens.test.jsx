@@ -89,7 +89,12 @@ describe('Setup', () => {
     const noScene = { ...home };
     delete noScene.scene;
     render(<Setup scenario={noScene} onBegin={() => {}} />);
-    expect(document.querySelector('img')).toBeNull();
+    // Stage 1 (14 Dec 2026): the only picture is the door's setting art,
+    // which sets the scene only, so it has empty alt text.
+    const imgs = [...document.querySelectorAll('img')];
+    expect(imgs.length).toBe(1);
+    expect(imgs[0].getAttribute('alt')).toBe('');
+    expect(imgs[0].getAttribute('src')).toMatch(/art\/home-600\.webp$/);
   });
 
   it('promises nothing is scored', () => {

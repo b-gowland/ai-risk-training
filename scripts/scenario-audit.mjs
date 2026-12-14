@@ -64,7 +64,7 @@ const ARTEFACT_KNOWN = {
   assistant_output: ['type', 'caption', 'tool', 'prompt', 'response', 'citations'],
   document:         ['type', 'caption', 'filename', 'meta', 'lines'],
   system_output:    ['type', 'caption', 'system', 'status', 'headline', 'fields', 'rationale', 'trail'],
-  transcript:       ['type', 'caption', 'source', 'duration', 'lines', 'note'],
+  transcript:       ['type', 'caption', 'source', 'duration', 'lines', 'note', 'ring'], // ring: the call card, Stage 1 (14 Dec 2026)
 };
 const QUALITIES = new Set(['good', 'partial', 'poor']);
 const TONES = new Set(['good', 'warn', 'bad']);

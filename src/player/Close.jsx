@@ -27,6 +27,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
 import { reminderFile, scenarioUrl } from './reminder.js';
+import { DoorTile } from '../components/DoorArt/DoorArt.jsx';
 import s from './Player.module.css';
 
 export default function Close({ scenario, recallAnswer, actChoice, onRecall, onRecallTwin, onAct, onReplay, onShared }) {
@@ -236,13 +237,13 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             <ul className={s.nextList}>
               {nextUp.map((sc) => (
                 <li key={sc.id}>
-                  <Link
-                    to={`/scenario/${sc.id}`}
-                    className={`${s.nextRow} ${sc.door === 'home' ? s.nextHome : s.nextWork}`}
-                  >
-                    <span className={s.nextDoor}>{sc.door === 'home' ? 'At home' : 'At work'}</span>
-                    <span className="srOnly">: </span>
-                    <span className={s.nextLine}>{sc.shelfLine}</span>
+                  <Link to={`/scenario/${sc.id}`} className={s.nextRow} data-door={sc.door}>
+                    <DoorTile door={sc.door} className={s.nextTile} />
+                    <span className={s.nextText}>
+                      <span className={s.nextDoor}>{sc.door === 'home' ? 'At home' : 'At work'}</span>
+                      <span className="srOnly">: </span>
+                      <span className={s.nextLine}>{sc.shelfLine}</span>
+                    </span>
                   </Link>
                 </li>
               ))}
