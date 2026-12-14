@@ -19,7 +19,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `What happens if I paste a client's contract into a public AI tool?`,
   hook: `Before she calls the client back, the partner has one question: did you use AI on their contract?`,
-  scene: `desk-intranet`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-10`, `eu-ai-act-article-26`, `jurisdiction-au`, `jurisdiction-eu`],

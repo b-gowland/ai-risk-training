@@ -25,7 +25,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `Should I trust an AI result over my own judgement?`,
   hook: `The AI has overruled you three times this week, rightly each time, and now it calls this scan normal.`,
-  scene: `xray-ai`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-14`, `eu-ai-act-annex-iii`, `jurisdiction-eu`, `jurisdiction-global`],

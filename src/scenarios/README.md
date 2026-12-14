@@ -21,7 +21,6 @@ export const scenario = {
   title:       `Pasting client work into a free AI tool`,
   shelfLine:   `A colleague tells you to paste the client brief into a free AI tool.`,
   question:    `Can I paste work documents into a free AI tool?`, // what someone would search; `tell` answers it
-  scene:       `desk-casual`,       // optional; must exist as public/scenes/<key>.webp
   determinacy: `open`,              // 'clean' | 'open' — see below
 
   risk_ref:        `F2`,            // optional, links the reference layer
@@ -136,10 +135,10 @@ to every item on a node or to none: if only the right signs highlighted, the
 highlight would give the answer away. Each value must point at something
 that exists.
 
-**Scenes** (`scene`, `doorScene`) are no longer shown. The starter
-watercolours came out in the design sprint (6 Dec 2026), because pictures in
-the app are the scenario's own objects. The fields and files stay until the
-content pass removes them, and the audit still checks the files exist.
+**Pictures** come from the door (`door: home | work`), not the scenario:
+`public/art/` holds one picture per door. The old per-scenario watercolours
+and the `scene` and `doorScene` fields were removed on 14 Dec 2026; the audit
+fails if either field comes back.
 
 ---
 

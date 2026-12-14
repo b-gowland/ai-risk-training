@@ -19,7 +19,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `How do you spot bias in an AI recruitment tool?`,
   hook: `Your colleague noticed first: ten AI shortlists for very different jobs, all the same narrow profile.`,
-  scene: `chart-declining`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-10`, `eu-ai-act-annex-iii`, `jurisdiction-eu`, `jurisdiction-au`],

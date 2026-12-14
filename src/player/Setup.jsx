@@ -54,7 +54,7 @@ export default function Setup({ scenario, onBegin }) {
         </div>
       </dl>
 
-      <div className={s.actions}>
+      <div className={`${s.actions} ${s.beginBar}`}>
         <button type="button" className={s.primary} onClick={onBegin}>
           {scenario.begin || 'Start'}
         </button>

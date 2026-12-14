@@ -177,11 +177,13 @@ and Plausible; no page has an inline script (Plausible's queue stub is
 would go in `public/_headers` now, and is left off so the scenarios can be
 embedded by others.
 
-## Scene images
+## Pictures
 
-`public/scenes/<key>.webp` are the images the app ships, one per key a live
-scenario uses. To add one, put the full-size PNG or JPG in `scenes-raw/<key>.png`
-(gitignored) and run `node scripts/optimize-scenes.mjs`.
+`public/art/` holds the two door pictures (home and work) at 600 and 900 px
+wide, plus a small tile for each, as WebP. They appear on the home page, the
+start screen and in lists, never beside a decision, a transcript or an
+outcome, and the About page credits them as AI-made. A test keeps each under
+100 kB and all of them under 260 kB.
 
 ## SCORM
 

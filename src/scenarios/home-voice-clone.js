@@ -26,8 +26,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `What should I do if a family member calls in tears asking for money?`,
   hook: `It's your mum's number. She's crying, and she needs money in twenty minutes.`,
-  doorScene: `door-home`,
-  scene: `phone-call`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-50`, `jurisdiction-au`],
