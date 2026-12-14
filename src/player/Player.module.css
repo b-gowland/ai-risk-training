@@ -29,6 +29,22 @@
   padding: var(--sp-5);
 }
 .narrow { max-width: 44rem; margin-inline: auto; }
+/* The start screen's begin button stays on screen while the player reads
+   (cleanup after the live QA, 14 Dec 2026: on 8 of 9 start screens it sat
+   below the fold at 960x600, and on phones on all but one). Same pattern as
+   "Keep going" after a choice. */
+.beginBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: calc(-1 * var(--sp-4));
+  margin-bottom: calc(-1 * var(--sp-4));
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 var(--r) var(--r);
+}
+@media print { .beginBar { position: static; } }
 .sheet[data-door] { border-top-color: var(--door); }
 /* Start screen: the picture sits beside the title, so it costs almost no
    height and the start button stays where it was. */

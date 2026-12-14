@@ -1,5 +1,6 @@
-// Home: one page. The task first, then the two featured situations (one per
-// door, fixed, §3), then every situation listed by door.
+// Home: one page. One quick call first (O5, 14 Dec 2026), then the task,
+// the two featured situations (one per door, fixed, §3), then every
+// situation listed by door.
 //
 // Layout from the 6 Dec 2026 design sprint (prototype D, "civic workbook").
 // Stage 1 (14 Dec 2026, owner: light pictures and colour): each featured
@@ -11,6 +12,8 @@ import { Link } from 'react-router-dom';
 import { scenarios, FEATURED_PAIR } from '../../scenarios/index.js';
 import { rangeDigits, minutesShort, minutesWords } from '../../engine/timing.js';
 import { DoorArt, DoorTile } from '../DoorArt/DoorArt.jsx';
+import Opener from '../Opener/Opener.jsx';
+import { OPENER } from '../Opener/opener.js';
 import s from './Homepage.module.css';
 
 export default function Homepage() {
@@ -22,6 +25,11 @@ export default function Homepage() {
     <main id="main-content" className={s.page} tabIndex={-1}>
       <section className={s.hero} aria-labelledby="home-title">
         <h1 id="home-title" className={s.headline}>What would you do?</h1>
+        {/* O5 (owner, 14 Dec 2026): one quick call before the shelf. */}
+        <Opener
+          fullTitle={scenarios.find((sc) => sc.id === OPENER.scenario)?.title}
+          count={scenarios.length}
+        />
         <p className={s.lede}>
           Free practice for when AI goes wrong: a call that sounds like family, an AI answer
           that&rsquo;s confidently wrong, a shortcut at work. You decide, then see what follows.
@@ -53,7 +61,7 @@ export default function Homepage() {
       </section>
 
       <section className={s.index} id="all" aria-labelledby="all-title">
-        <h2 id="all-title" className={s.indexTitle}>All {scenarios.length} situations</h2>
+        <h2 id="all-title" className={s.indexTitle} tabIndex={-1}>All {scenarios.length} situations</h2>
         <p className={s.indexSub}>Start with whichever one sounds most like your week.</p>
         <div className={s.directory}>
           <Group label="At home" items={home} />

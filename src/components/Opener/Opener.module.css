@@ -1,0 +1,103 @@
+/* O5 opener (14 Dec 2026). Kept short so the three answers sit in the first
+   screen at 960x600, 1536x730 at 125% and 390x844. Tokens only. */
+.opener {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.message {
+  max-width: 36rem;
+  background: #14161a;
+  color: #f4f4f2;
+  border-radius: 18px;
+  padding: var(--sp-3) var(--sp-4);
+}
+.messageHead { margin: 0 0 var(--sp-2); font-weight: 700; }
+.kind {
+  display: inline-block;
+  margin-right: var(--sp-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1f7a45;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.lines { margin: 0; padding: 0; border: 0; font-size: var(--step-1); line-height: 1.45; }
+.lines p { margin: 0; }
+
+.question { font-size: var(--step-2); margin: var(--sp-2) 0 0; }
+
+.choices { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); max-width: 36rem; }
+.choice {
+  width: 100%;
+  min-height: 52px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--sheet);
+  color: var(--ink);
+  border: 2px solid var(--control);
+  border-left: 6px solid var(--door-home);
+  border-radius: var(--r);
+  text-align: left;
+  font: inherit;
+  font-size: var(--step-1);
+  cursor: pointer;
+}
+.choice:hover { background: var(--sheet-2); border-color: var(--ink); border-left-color: var(--door-home); }
+
+.result { display: grid; gap: var(--sp-3); max-width: 40rem; }
+.result:focus { outline: none; }
+.result:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.chosen { margin: 0; padding: var(--sp-2) var(--sp-3); background: var(--sheet-2); border-radius: var(--r); font-weight: 600; }
+.chosenLabel { color: var(--ink-2); font-weight: 400; }
+
+.reaction {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--rule-strong);
+  border-left: 6px solid var(--ink);
+  border-radius: var(--r);
+}
+.reaction p { margin: 0; }
+.mark { display: inline-flex; padding-top: 2px; }
+.result[data-tone='good'] .reaction { background: var(--strong-bg); border-color: var(--strong); }
+.result[data-tone='partial'] .reaction { background: var(--partial-bg); border-color: var(--partial); border-style: dashed; }
+.result[data-tone='poor'] .reaction { background: var(--risky-bg); border-color: var(--risky); border-left: 8px double var(--risky); }
+.result[data-tone='good'] .mark { color: var(--strong); }
+.result[data-tone='partial'] .mark { color: var(--partial); }
+.result[data-tone='poor'] .mark { color: var(--risky); }
+
+.check { margin: 0; font-size: var(--step-1); line-height: 1.45; }
+
+.next { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.full {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--action); color: var(--action-ink);
+  border-radius: var(--r); font-weight: 700; text-decoration: none;
+}
+.full:hover { background: var(--action-hover); }
+.more {
+  min-height: 48px; padding: var(--sp-2) var(--sp-3);
+  background: none; border: 0; color: var(--ink);
+  font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
+}
+
+@media print { .opener { display: none; } }
+
+/* Fold (checked 390x844 and 1536x730 at 125%): all three answers in the
+   first screen. */
+.opener { gap: var(--sp-2); }
+.question { margin-top: var(--sp-1, 0.25rem); }
+@media (max-width: 40rem) {
+  .message { padding: var(--sp-2) var(--sp-3); }
+  .lines { font-size: var(--step-0); }
+  .question { font-size: var(--step-1); }
+  .choice { min-height: 48px; padding: var(--sp-2) var(--sp-3); font-size: var(--step-0); }
+}

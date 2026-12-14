@@ -28,7 +28,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `Can I trust what an AI chatbot tells me about my insurance cover?`,
   hook: `The AI said your car insurance covers you in New Zealand, and even named the law that says so.`,
-  scene: `phone-search`,
   determinacy: `clean`,
 
   regulatory_tags: [`jurisdiction-au`, `jurisdiction-global`],

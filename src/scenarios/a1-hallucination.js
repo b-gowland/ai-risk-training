@@ -18,7 +18,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `How do I know if an AI-written report made up its sources?`,
   hook: `A client is on the phone, asking about a regulation your AI-drafted briefing cited that doesn't exist.`,
-  scene: `document-error`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-13`, `nist-ai-rmf-measure-2`, `jurisdiction-global`],

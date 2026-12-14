@@ -20,7 +20,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `Is AI-generated code safe to use in a product I sell?`,
   hook: `Your code passed review and has run cleanly for three months, but now Legal asks where it came from.`,
-  scene: `desk-working`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-53`, `jurisdiction-global`, `jurisdiction-eu`],

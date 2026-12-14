@@ -30,7 +30,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `What can I do if an automated system rejected my job application?`,
   hook: `Your application met every requirement in the ad, and was rejected before any person could have read it.`,
-  scene: `rejection-email`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-annex-iii`, `jurisdiction-au`],

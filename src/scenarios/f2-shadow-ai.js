@@ -12,8 +12,6 @@ export const scenario = {
   // static page and as FAQPage structured data.
   question: `Can I paste work documents into a free AI tool?`,
   hook: `It's four o'clock and your colleague says to just put the client brief through a free AI tool.`,
-  doorScene: `door-work`,
-  scene: `desk-casual`,
   determinacy: `clean`,
 
   regulatory_tags: [`eu-ai-act-article-4`, `nist-ai-rmf-govern-2`, `jurisdiction-au`, `jurisdiction-eu`],

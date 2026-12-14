@@ -13,7 +13,7 @@
  * Exit:   0 clean, 1 on any P1.
  */
 
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { analyse, GRADE_TARGET, LONG_SENTENCE } from './lib/readability.mjs';
@@ -97,12 +97,6 @@ if (!targets.length) {
   process.exit(1);
 }
 
-const sceneFiles = new Set(
-  existsSync(join(ROOT, 'public/scenes'))
-    ? readdirSync(join(ROOT, 'public/scenes')).map((f) => f.replace(/\.webp$/, ''))
-    : []
-);
-
 for (const sc of targets) {
   console.log(`\n\u2550\u2550 ${sc.id} \u2550\u2550`);
 
@@ -128,20 +122,14 @@ for (const sc of targets) {
     warn('setup', `coldOpen is ${sc.coldOpen.length} lines; §3 says three or four`);
   }
 
-  /* ── Scene assets actually exist ─────────────────────────────── */
-  // The doorway image is the panel, so a missing one is a broken homepage,
-  // not a degraded Setup screen.
+  /* ── Featured on the home page ──────────────────────────────── */
+  // The door pictures are shared per door (public/art, Stage 1, 14 Dec
+  // 2026); the old per-scenario watercolours and their fields were removed.
   if (FEATURED.includes(sc.id)) {
-    if (!sc.doorScene) fail('door', `featured on the doorway but has no doorScene`);
-    else if (!sceneFiles.has(sc.doorScene)) fail('door', `doorScene '${sc.doorScene}' has no public/scenes/${sc.doorScene}.webp`);
     if (!sc.hook) fail('door', `featured on the doorway but has no hook`);
     else if (sc.hook.length > 105) warn('door', `hook is ${sc.hook.length} chars — long for display size`);
   }
-  if (sc.scene && !sceneFiles.has(sc.scene)) {
-    fail('scene', `scene '${sc.scene}' has no public/scenes/${sc.scene}.webp`);
-  } else if (!sc.scene) {
-    warn('scene', `no scene at Setup — orientation and tone are carried by text alone`);
-  }
+  if (sc.scene || sc.doorScene) fail('fields', `scene and doorScene were removed on 14 Dec 2026; the door pictures live in public/art`);
 
   /* ── Graph integrity ─────────────────────────────────────────── */
   const nodes = sc.nodes || {};
