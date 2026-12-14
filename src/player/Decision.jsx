@@ -4,6 +4,13 @@
 // place: the screen does not change to deliver a verdict, and no word in it
 // grades the choice. The player draws the conclusion.
 //
+// O2 (owner, 14 Dec 2026): the play-through found players couldn't tell a
+// good choice from a poor one, because the tone was a thin side border that
+// all but vanished in dark mode. The consequence now sits on a tinted panel
+// with a strong edge and a shape (a tick, a half circle, a warning triangle),
+// still with no grading word on screen. The shape has a short text
+// equivalent for screen readers (WCAG 1.1.1), worded as what happened.
+//
 // Layout (design sprint, 6 Dec 2026, prototype D): when there is evidence (an
 // artefact) and a question, they sit side by side on wide screens, so the
 // player can look at the call while they answer, and the question is in view
@@ -16,6 +23,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Artefact from '../components/Artefact/Artefact.jsx';
 import { FlagPicker, FlagReveal } from './Flags.jsx';
 import { stepLabel } from './depth.js';
+import CallCard from './CallCard.jsx';
 import { resolveParas } from '../engine/narrativeEngine.js';
 import s from './Player.module.css';
 
@@ -39,6 +47,15 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     setFlagState({ node, picked, done: picked });
     requestAnimationFrame(() => promptRef.current?.focus());
   };
+  // The ringing call card (Stage 1, 14 Dec 2026): a call artefact with `ring`
+  // shows the phone ringing first. The question waits until the call is read.
+  const [callRead, setCallRead] = useState(null);
+  const evidenceRef = useRef(null);
+  const ringing = Boolean(node.artefact?.ring) && callRead !== node && !revealedChoice;
+  const readCall = () => {
+    setCallRead(node);
+    requestAnimationFrame(() => evidenceRef.current?.focus());
+  };
   const needsFlags = Boolean(node.flags) && flagged === null && !revealedChoice;
 
   // Where the ticked signs are in the call. Shown while picking; after the
@@ -54,18 +71,30 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
   // a play-through at 1536x730, 14 Dec 2026), so the player sees the
   // consequence and no way on. Focus the consequence without jumping, then
   // bring the button into view with the least scrolling that shows it.
+  //
+  // Stage 1 QA (14 Dec 2026): scrolling the button into view could push the
+  // consequence itself off the top at 1536x730 (125%), so the player saw the
+  // warning signs but not what their choice did. Scroll only as far as keeps
+  // the top of the consequence in view; the consequence wins over the button.
   const actionsRef = useRef(null);
+  const resultRef = useRef(null);
   useEffect(() => {
     if (!revealedChoice || !consequenceRef.current) return;
     consequenceRef.current.focus({ preventScroll: true });
-    actionsRef.current?.scrollIntoView?.({ block: 'nearest' });
+    const a = actionsRef.current?.getBoundingClientRect();
+    const r = resultRef.current?.getBoundingClientRect();
+    if (!a || !r) return;
+    const needed = a.bottom - window.innerHeight + 16;
+    const room = r.top - 16;
+    const by = Math.min(needed, room);
+    if (by > 0) window.scrollBy({ top: by, behavior: 'auto' });
   }, [revealedChoice]);
 
   const ticks = Math.max(minDepth, index, rest ? index - 1 + rest.min : 0);
   const label = rest ? stepLabel(index, rest) : `Decision ${index}`;
-  const split = Boolean(node.artefact && node.decision);
+  const split = Boolean(node.artefact && node.decision && !ringing);
 
-  const question = node.decision && (
+  const question = node.decision && !ringing && (
     <section className={s.panel} aria-label="Your decision">
       {!needsFlags && <h2 className={s.prompt} ref={promptRef} tabIndex={-1}>{node.decision.prompt}</h2>}
 
@@ -86,7 +115,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
       )}
 
       {revealedChoice && (
-        <div className={s.consequence}>
+        <div className={s.consequence} ref={resultRef}>
           <p className={s.chosen}><span className={s.chosenLabel}>You chose:</span> {revealedChoice.label}</p>
           <div
             className={s.consequenceBody}
@@ -94,6 +123,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
             tabIndex={-1}
             data-tone={revealedChoice.quality}
           >
+            <ToneMark tone={revealedChoice.quality} />
             <p>{revealedChoice.consequence}</p>
           </div>
           {node.flags && <FlagReveal flags={node.flags} picked={flagged || []} />}
@@ -127,7 +157,12 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
           <div className={s.prose}>
             {resolveParas(node.prose, path).map((para, i) => <p key={i}>{para}</p>)}
           </div>
-          {node.artefact && <Artefact artefact={node.artefact} marked={marked} />}
+          {node.artefact && ringing && <CallCard ring={node.artefact.ring} onRead={readCall} />}
+          {node.artefact && !ringing && (
+            <div ref={evidenceRef} tabIndex={-1} aria-label={node.artefact.ring ? 'The call' : undefined}>
+              <Artefact artefact={node.artefact} marked={marked} />
+            </div>
+          )}
           {!split && question}
         </div>
         {split && question}
@@ -139,5 +174,42 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
         </div>
       )}
     </article>
+  );
+}
+
+// The shape that carries the tone, so it never relies on colour alone.
+const TONE_TEXT = {
+  good: 'This helped.',
+  partial: 'This went partly well.',
+  poor: 'This made things worse.',
+};
+
+export function ToneMark({ tone }) {
+  if (!TONE_TEXT[tone]) return null;
+  return (
+    <span className={s.toneMark} data-testid={`tone-${tone}`}>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+        {tone === 'good' && (
+          <>
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2.5" />
+            <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </>
+        )}
+        {tone === 'partial' && (
+          <>
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2.5" />
+            <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" />
+          </>
+        )}
+        {tone === 'poor' && (
+          <>
+            <path d="M12 2.5L22 20.5H2z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M12 9v5.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="12" cy="17.4" r="1.4" fill="currentColor" />
+          </>
+        )}
+      </svg>
+      <span className="srOnly">{TONE_TEXT[tone]}</span>
+    </span>
   );
 }

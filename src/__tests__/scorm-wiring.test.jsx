@@ -17,6 +17,7 @@ vi.mock('../utils/scorm.js', () => ({
 import { scormInit, scormComplete } from '../utils/scorm.js';
 import ScenarioPlayer from '../player/ScenarioPlayer.jsx';
 import { byId } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 const byName = (name) => screen.getByRole('button', { name });
 const keepGoing = () => {
@@ -35,6 +36,7 @@ describe('SCORM reporting from the player', () => {
     expect(scormComplete).not.toHaveBeenCalled();
 
     fireEvent.click(byName('Answer it'));
+    readCall();
     fireEvent.click(byName('Skip this')); // the pause-and-flag step comes first
     fireEvent.click(byName(`Say you'll call her straight back, and hang up`)); keepGoing();
     fireEvent.click(byName('Mum, on the number saved in your contacts')); keepGoing();

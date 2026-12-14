@@ -9,6 +9,7 @@ import Close from '../player/Close.jsx';
 import TextSize from '../components/TextSize.jsx';
 import { KEY } from '../components/textSize.js';
 import { scenarios, byId } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 const noop = () => {};
 afterEach(() => { cleanup(); localStorage.clear(); delete document.documentElement.dataset.size; });
@@ -22,6 +23,7 @@ describe('ticking a sign highlights it in the call', () => {
 
   it.each(withAt)('%s: every sign lights up exactly its own places, and nothing before', (_, node) => {
     const { container } = render(<Decision node={node} path={[]} index={1} minDepth={3} onCommit={noop} onAdvance={noop} />);
+    readCall();
     const lit = () => container.querySelectorAll('[class*="marked"]').length;
     expect(lit()).toBe(0);
     for (const f of node.flags.items) {

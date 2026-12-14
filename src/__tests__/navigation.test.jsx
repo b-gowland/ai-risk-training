@@ -17,6 +17,7 @@ import { MemoryRouter, Routes, Route, Link } from 'react-router-dom';
 import App from '../App.jsx';
 import ScenarioPlayer from '../player/ScenarioPlayer.jsx';
 import { scenarios } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 const Machine = () => (
   <Routes><Route path="/scenario/:id" element={<ScenarioPlayer />} /></Routes>
@@ -42,6 +43,7 @@ describe('navigating from one scenario to another', () => {
     expect(document.activeElement).toBe(screen.getByRole('article', { name: scenarios[0].title }));
 
     fireEvent.click(byName('Answer it'));
+    readCall();
     fireEvent.click(byName('Skip this')); // the pause-and-flag step comes first
     expect(screen.queryByRole('button', { name: /Send the money/ })).toBeTruthy();
     expect(document.activeElement).toBe(screen.getByRole('article', { name: 'Decision 1 of up to 5' }));
@@ -55,6 +57,7 @@ describe('navigating from one scenario to another', () => {
   it('from the Close screen: "Try another" starts the next scenario at Setup, unspoiled', () => {
     render(<MemoryRouter initialEntries={['/scenario/home-voice-clone']}><Machine /></MemoryRouter>);
     fireEvent.click(byName('Answer it'));
+    readCall();
     fireEvent.click(byName('Skip this')); // the pause-and-flag step comes first
     fireEvent.click(byName(`Say you'll call her straight back, and hang up`)); keepGoing();
     fireEvent.click(byName('Mum, on the number saved in your contacts')); keepGoing();

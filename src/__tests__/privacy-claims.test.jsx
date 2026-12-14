@@ -9,6 +9,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import ScenarioPlayer from '../player/ScenarioPlayer.jsx';
 import { byId } from '../scenarios/index.js';
+const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
 describe('privacy claims match what the code sends', () => {
   beforeEach(() => { window.plausible = vi.fn(); });
@@ -27,6 +28,7 @@ describe('privacy claims match what the code sends', () => {
     fireEvent.click(screen.getByRole('button', { name: sc.begin }));
     // Take the first option at every decision until the debrief.
     for (let i = 0; i < 10; i++) {
+      readCall();
       // Skip the pause-and-flag step where a node has one.
       const skip = screen.queryByRole('button', { name: 'Skip this' });
       if (skip) fireEvent.click(skip);

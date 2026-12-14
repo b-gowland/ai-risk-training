@@ -95,3 +95,10 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
   border: 0;
 }
+
+/* Door colours (Stage 1, 14 Dec 2026; Ink & Proof, brand §16, free app
+   only). Any element with data-door gets --door for its edges and labels.
+   Always paired with the door's words ("At home", "At work"), never colour
+   alone. */
+[data-door='home'] { --door: var(--door-home); }
+[data-door='work'] { --door: var(--door-work); }

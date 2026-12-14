@@ -2,37 +2,16 @@
 // door, fixed, §3), then every situation listed by door.
 //
 // Layout from the 6 Dec 2026 design sprint (prototype D, "civic workbook").
-// The starter watercolours are gone: the pictures are the scenarios' own
-// objects, drawn small (a phone ringing, a work document), because
-// decorative images lower learning and these were probably AI-made
-// (experience review, 6 Dec).
+// Stage 1 (14 Dec 2026, owner: light pictures and colour): each featured
+// situation opens with its door's setting picture, and each door has its
+// colour (rust for home, Prussian blue for work), always next to its words.
+// The pictures sit here and on the start screen, never beside a decision.
 
 import { Link } from 'react-router-dom';
 import { scenarios, FEATURED_PAIR } from '../../scenarios/index.js';
 import { rangeDigits, minutesShort, minutesWords } from '../../engine/timing.js';
+import { DoorArt, DoorTile } from '../DoorArt/DoorArt.jsx';
 import s from './Homepage.module.css';
-
-function PhoneRinging() {
-  return (
-    <svg className={s.object} viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-      <rect x="20" y="8" width="24" height="48" rx="4" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M28 49h8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="32" cy="24" r="5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M10 22c-3 6-3 14 0 20M15 26c-1.5 3.5-1.5 8.5 0 12M54 22c3 6 3 14 0 20M49 26c1.5 3.5 1.5 8.5 0 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function WorkDocument() {
-  return (
-    <svg className={s.object} viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
-      <path d="M16 6h24l10 10v42H16z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M40 6v10h10" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M22 26h22M22 33h22M22 40h14" stroke="currentColor" strokeWidth="2.5" />
-      <path d="M22 47h18" stroke="var(--marker)" strokeWidth="5" />
-    </svg>
-  );
-}
 
 export default function Homepage() {
   const pair = FEATURED_PAIR.map((id) => scenarios.find((sc) => sc.id === id)).filter(Boolean);
@@ -53,12 +32,14 @@ export default function Homepage() {
 
         <div className={s.featured}>
           {pair.map((sc) => (
-            <section key={sc.id} className={s.feature} aria-labelledby={`f-${sc.id}`}>
+            <section key={sc.id} className={s.feature} data-door={sc.door} aria-labelledby={`f-${sc.id}`}>
               <div className={s.featureTop}>
-                {sc.door === 'home' ? <PhoneRinging /> : <WorkDocument />}
-                <p className={s.kicker}>{sc.door === 'home' ? 'At home' : 'At work'}</p>
+                <DoorArt door={sc.door} className={s.featureArt} eager sizes="9rem" />
+                <div>
+                  <p className={s.kicker}>{sc.door === 'home' ? 'At home' : 'At work'}</p>
+                  <h2 id={`f-${sc.id}`} className={s.featureTitle}>{sc.title}</h2>
+                </div>
               </div>
-              <h2 id={`f-${sc.id}`} className={s.featureTitle}>{sc.title}</h2>
               <p className={s.featureHook}>{sc.hook}</p>
               <div className={s.featureFoot}>
                 <Link className={s.start} to={`/scenario/${sc.id}`} aria-describedby={`f-${sc.id}`}>
@@ -93,9 +74,10 @@ export default function Homepage() {
 
 function Group({ label, items }) {
   const id = `door-${label.replace(/\s+/g, '-').toLowerCase()}`;
+  const door = label === 'At home' ? 'home' : 'work';
   return (
-    <section className={s.group} aria-labelledby={id}>
-      <h3 id={id} className={s.groupTitle}>{label}</h3>
+    <section className={s.group} data-door={door} aria-labelledby={id}>
+      <h3 id={id} className={s.groupTitle}><DoorTile door={door} />{label}</h3>
       <ul className={s.rows}>
         {items.map((sc) => (
           <li key={sc.id}>

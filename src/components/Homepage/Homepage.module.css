@@ -25,14 +25,22 @@
   flex-direction: column;
   background: var(--sheet-2);
   border: 1px solid var(--rule);
-  border-left: 5px solid var(--ink);
+  border-left: 5px solid var(--door, var(--ink));
   border-radius: var(--r);
   padding: var(--sp-4) var(--sp-4) var(--sp-5);
 }
-.featureTop { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
-.object { color: var(--ink); flex-shrink: 0; }
-.kicker { margin: 0; color: var(--ink-2); font-weight: 600; }
-.featureTitle { font-size: var(--step-2); margin-bottom: var(--sp-2); }
+/* The picture sits beside the title, not above it, so the start button
+   stays in the first screen (checked at 960x600 and 1536x730 at 125%). */
+.featureTop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3) var(--sp-4);
+  align-items: center;
+  margin-bottom: var(--sp-2);
+}
+.featureArt { width: clamp(6rem, 24vw, 9rem); aspect-ratio: 3 / 2; }
+.kicker { margin: 0 0 var(--sp-2); color: var(--door, var(--ink-2)); font-weight: 700; }
+.featureTitle { font-size: var(--step-2); margin: 0; }
 .featureHook { font-size: var(--step-0); margin-bottom: var(--sp-4); max-width: 38em; }
 .featureFoot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
 .start {
@@ -65,9 +73,12 @@
   padding: var(--sp-4) var(--sp-4) var(--sp-2);
 }
 .groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
   font-size: var(--step-1);
   padding-bottom: var(--sp-2);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 3px solid var(--door, var(--ink));
 }
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li + li { border-top: 1px solid var(--rule); }
