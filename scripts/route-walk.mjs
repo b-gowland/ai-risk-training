@@ -107,6 +107,9 @@ const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: proc
       await press(pg.locator('main button').first(), 'begin');
       for (const [si, st] of plan.steps.entries()) {
         const n = `d${si + 1}`;
+        // The incoming-call card (Stage 1, 14 Dec) comes before a ringing call is read.
+        const ring = btn('Read the call');
+        if (await ring.isVisible().catch(() => false)) { report.screens++; await audit(n + '-call-card', true); await press(ring, n + '-read-call'); }
         if (st.flags) {
           await btn('Skip this').waitFor({ timeout: 8000 }); report.screens++; await audit(n + '-flags', true);
           const v = ri % 3;
