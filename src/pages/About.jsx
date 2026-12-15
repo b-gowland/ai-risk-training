@@ -56,7 +56,7 @@ export default function About() {
         <section className={s.section}>
           <h2 className={s.h2}>What it is</h2>
           <p className={s.p}>
-            Nine short scenarios about AI going wrong, at home and at work. You decide with part of
+            Eleven short scenarios about AI going wrong, at home and at work. You decide with part of
             the picture, see what follows, and leave with one check you can use the next day. An At
             Home scenario takes {rangeWords(HOME)}, an At Work
             one {rangeWords(WORK).replace(/^about /, '')}. Each also comes

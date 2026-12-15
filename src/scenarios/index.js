@@ -1,4 +1,4 @@
-// Scenario registry. These nine are the whole live set.
+// Scenario registry. These eleven are the whole live set.
 //
 // The pre-rebuild scenarios were deleted in October 2026 (they are in git
 // history if ever needed). RETIRED below is what old links to them resolve to.
@@ -12,11 +12,15 @@ import { scenario as d3Ip } from './d3-ip.js';
 import { scenario as homeVoiceClone } from './home-voice-clone.js';
 import { scenario as homeAiAnswer } from './home-ai-answer.js';
 import { scenario as homeAlgorithmSaidNo } from './home-algorithm-said-no.js';
+import { scenario as homeHealthAnswer } from './home-health-answer.js';
+import { scenario as homeInvestmentAd } from './home-investment-ad.js';
 
 export const scenarios = [
   homeVoiceClone,
   homeAiAnswer,
   homeAlgorithmSaidNo,
+  homeHealthAnswer,
+  homeInvestmentAd,
   f2ShadowAi,
   a1Hallucination,
   d2Privacy,
