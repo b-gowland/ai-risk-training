@@ -92,6 +92,35 @@ function auditRepo() {
     const p = join(dir, f);
     return statSync(p).isDirectory() ? (f === '__tests__' ? [] : walk(p)) : p.endsWith('.jsx') ? [p] : [];
   });
+  // One destination, one name (design-skills trial, 6 Dec 2026): the same link
+  // shouldn't be called "All situations" here and "See all situations" there.
+  const names = new Map();
+  for (const file of walk('src')) {
+    const src = withoutNonWording(readFileSync(file, 'utf8'));
+    for (const m of src.matchAll(/<(?:Link|a)\b[^>]*?\b(?:to|href)=["']([^"'{}]+)["'][^>]*>([^<{}]+)</g)) {
+      const label = m[2].replace(/\s+/g, ' ').replace(/^[←→]\s*|\s*[←→]$/g, '').trim();
+      if (!label) continue;
+      if (!names.has(m[1])) names.set(m[1], new Map());
+      names.get(m[1]).set(label.toLowerCase(), `${label} (${file})`);
+    }
+  }
+  for (const [to, labels] of names) {
+    if (labels.size > 1) add(`links to ${to}`, 'button', [{ rule: 'one destination, several names', text: [...labels.values()].join(' · ') }]);
+  }
+  // Sentence case in the source, capitals on screen: text-transform hides it
+  // from every other check. Artefacts copy real apps' own styling, so they may.
+  const css = (dir) => readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? css(p) : p.endsWith('.css') ? [p] : [];
+  });
+  for (const file of css('src')) {
+    if (file.includes('/Artefact/')) continue;
+    const text = readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/([^{}]+)\{[^}]*text-transform:\s*uppercase/g)) {
+      add(file, 'button', [{ rule: 'shown in capitals by CSS (write it in sentence case on screen too)', text: m[1].trim() }]);
+    }
+  }
+
   for (const file of walk('src')) {
     const m = extractMarkup(readFileSync(file, 'utf8'));
     for (const h of m.headings) add(`${file} heading`, 'title', checkTitle(h).filter(uiHeadingRule));

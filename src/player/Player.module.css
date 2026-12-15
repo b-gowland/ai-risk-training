@@ -272,6 +272,9 @@
   color: #f4f4f2;
   border-radius: 24px;
   border: 1px solid #3a3e45;
+  /* The card is dark in both themes, so its focus ring is the light blue. Set as
+     --focus so every check that reads the variable sees the ring actually drawn. */
+  --focus: #7aa2ff;
 }
 .callState { margin: 0; color: #c9ccd2; font-size: 0.9375rem; }
 .callRings {
@@ -315,7 +318,7 @@
   font-weight: 700;
 }
 .callRead:hover { background: #17663a; }
-.callRead:focus-visible { outline: 3px solid #7aa2ff; outline-offset: 3px; }
+.callRead:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ── Warning signs: tick boxes (they toggle) ─────────────────── */
 
