@@ -308,6 +308,20 @@ export const scenario = {
       url: `https://www.healthdirect.gov.au/paracetamol`,
     },
     {
+      quote: `If you are worried that you have taken too much paracetamol, call the Poisons Information Centre on 13 11 26`,
+      who: `Healthdirect Australia`,
+      title: `Paracetamol - uses, side effects and how to take it (the two phone numbers)`,
+      date: `Fetched 19 Dec 2026`,
+      url: `https://www.healthdirect.gov.au/paracetamol`,
+    },
+    {
+      quote: `You can also call the healthdirect helpline on 1800 022 222 (known as NURSE-ON-CALL in Victoria)`,
+      who: `Healthdirect Australia`,
+      title: `Paracetamol - uses, side effects and how to take it`,
+      date: `Fetched 19 Dec 2026`,
+      url: `https://www.healthdirect.gov.au/paracetamol`,
+    },
+    {
       quote: `You should also avoid taking paracetamol at the same time as other medicines containing paracetamol, for example, cold and flu remedies.`,
       who: `NHS`,
       title: `Paracetamol for adults`,
