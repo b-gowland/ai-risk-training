@@ -155,3 +155,19 @@ describe('invented names stay invented', () => {
     }
   });
 });
+
+// Persona play-through, 19 Dec 2026: two scenarios showed raw markdown
+// ("*It said it's fine…*"), because scenario text is plain text on every
+// surface (player, static pages, cards, SCORM). Quote messages instead.
+describe('scenario text is plain text', () => {
+  const strings = (v) => (typeof v === 'string' ? [v]
+    : Array.isArray(v) ? v.flatMap(strings)
+      : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+  it('has no markdown emphasis, bold or headings', () => {
+    for (const s of scenarios) {
+      for (const t of strings(s)) {
+        expect(t, `${s.id}: markdown in "${t.slice(0, 60)}"`).not.toMatch(/(^|\s)[*_]{1,2}\S[^*_]*\S?[*_]{1,2}(\s|[.,!?]|$)|^#{1,6}\s/);
+      }
+    }
+  });
+});
