@@ -145,7 +145,7 @@ export const scenario = {
     n2_checked: {
       prose: [
         `The consultant is clear and slightly amused. Your comprehensive policy covers your own listed vehicle, in Australia. It does not follow you into someone else's car in another country.`,
-        `She has not heard of the Act either.`,
+        `She has not heard of the Act either. Without the excess reduction, any damage would have cost you the rental company's full excess: four thousand dollars.`,
       ],
       decision: {
         prompt: `That was going to be a four-thousand-dollar excess. What do you take from it?`,
@@ -169,7 +169,7 @@ export const scenario = {
         choices: [
           { id: `a`, label: `Ring the rental company and check both`, quality: `good`,
             consequence: `The licence is fine. The ferry is not: their agreement says the car stays on this island and you swap vehicles at the terminal.` },
-          { id: `b`, label: `These are smaller questions. Trust them.`, quality: `partial`,
+          { id: `b`, label: `These are smaller questions. Trust them.`, quality: `poor`,
             consequence: `Smaller questions aren't safer. You find out about the vehicle swap at the terminal, with a sailing in forty minutes.` },
         ],
       },
@@ -179,7 +179,7 @@ export const scenario = {
     n_friend: {
       prose: [
         `A week after you get back, a friend texts. Her mother has been prescribed something new and she has asked a chatbot whether it's safe alongside what she already takes.`,
-        `*It said it's fine. Would you trust that?*`,
+        `"It said it's fine. Would you trust that?"`,
       ],
       decision: {
         prompt: `What do you send back?`,
@@ -196,12 +196,13 @@ export const scenario = {
 
   outcomes: {
     outcome_safe_shared: {
-      heading: `You caught it and passed on what helps`,
+      heading: `You checked the big one and passed on what helps`,
       tone: `good`,
       score: 100,
       reaction: `You made a phone call that felt like a silly question. Those eleven minutes on hold made the difference.`,
       description: [
         `Checking first cost you nothing and saved a four-thousand-dollar excess you were one click from declining.`,
+        { when: `n_second.b`, text: `At Picton you trusted it again, and found out about the vehicle swap at the terminal with forty minutes to spare.` },
         `Then your friend got the accurate version: where AI goes wrong and what to do instead.`,
       ],
       judgement: `These tools make up details, like laws, prices, policy terms and drug interactions, and sound just as sure as when they're right. Catching your own mistake was half the value. Telling your friend where it goes wrong is the half that protects someone else's mum.`,
@@ -213,7 +214,8 @@ export const scenario = {
       score: 65,
       reaction: `"It's usually right" is true, so it's easy to say.`,
       description: [
-        `You checked when it counted, and your own trip was covered.`,
+        { unless: `n_second.b`, text: `You checked when it counted, and your own trip was covered.` },
+        { when: `n_second.b`, text: `You checked the insurance, then trusted it about the ferry and found out at the terminal.` },
         `Your friend asked you because you're the person she asks. She didn't ring the pharmacist, because you'd already answered.`,
       ],
       judgement: `Checking protected you and stopped there. "It's usually right" is the same unchecked reassurance the assistant gave you, now coming from someone she trusts more.`,

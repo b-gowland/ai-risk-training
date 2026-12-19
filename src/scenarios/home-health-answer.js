@@ -142,7 +142,7 @@ export const scenario = {
         prompt: `You feel fine. What do you do now?`,
         choices: [
           { id: `a`, label: `Ring the poisons information line and ask`, quality: `good`,
-            consequence: `The nurse asks your weight and when you took each one. Tonight's amount isn't dangerous on its own for most adults, she says. Two days of your plan would have been. No more paracetamol until morning, and one product at a time.` },
+            consequence: `In Australia that's 13 11 26, any time. The person who answers asks your weight and when you took each one. Tonight's amount isn't dangerous on its own for most adults, she says. Two days of your plan would have been. No more paracetamol until morning, and one product at a time.` },
           { id: `b`, label: `Ask the chatbot whether it's a problem`, quality: `partial`,
             consequence: `It says you're probably within safe limits and to keep an eye on how you feel. It doesn't ask your weight, or what you were planning for tomorrow.` },
           { id: `c`, label: `Go to bed and stick to the plan tomorrow`, quality: `poor`,
@@ -203,8 +203,10 @@ export const scenario = {
 
     n4_hospital: {
       prose: [
-        `By Saturday night you're short of breath walking to the kitchen, and your partner drives you to emergency.`,
-        `It's pneumonia. You go home on Sunday with antibiotics, after a night on a drip and a doctor asking why you waited.`,
+        `By Saturday night you're short of breath walking to the kitchen, and you get a lift to emergency.`,
+        `It's pneumonia. You go home on Sunday with antibiotics, after a night on a drip.`,
+        { when: `n3_symptom.b`, text: `The doctor asks why you waited.` },
+        { when: `n3_symptom.c`, text: `The doctor says Monday's appointment would have been too late, and that a health line would have sent you to a GP on Thursday.` },
       ],
       decision: {
         prompt: `Next time you're unwell, what do you use the chatbot for?`,
@@ -240,7 +242,7 @@ export const scenario = {
       heading: `A night in hospital, and a better habit`,
       tone: `warn`,
       score: 60,
-      reaction: `Waiting felt sensible. The chatbot had said to see a doctor if it lasted a week.`,
+      reaction: `Not rushing felt sensible. The chatbot had said to see a doctor if it lasted a week.`,
       description: [
         `The chatbot's "see your doctor if it lasts more than a week" sounded careful. It was the wrong advice for pain on breathing with a fever.`,
         `You've kept the useful part: your questions are ready before you ring.`,
@@ -256,7 +258,7 @@ export const scenario = {
       description: [
         { when: [`n3_symptom.a`], text: `You checked when it mattered, and a GP saw you that day.` },
         { unless: [`n3_symptom.a`], text: `It cost you a night in hospital.` },
-        `Now you've dropped the tool altogether, including the part that helped you get your questions straight.`,
+        `Now you've dropped the tool altogether, including the part it's good at: getting your symptoms and questions straight before you ring.`,
       ],
       judgement: `It's useful for writing down symptoms and questions. It's unreliable on what's in your box and on whether something can wait. Keep the first, and ring a pharmacist or health line for the second.`,
     },
@@ -267,6 +269,8 @@ export const scenario = {
       score: 30,
       reaction: `Asking twice feels thorough, and the second answer often sounds more careful.`,
       description: [
+        { when: `n3_symptom.a`, text: `This time a nurse and a GP checked. Next time's plan leaves them out.` },
+        { unless: `n3_symptom.a`, text: `It cost you a night in hospital.` },
         `The second answer comes from the same chatbot, with the same gaps. It still can't see your box or hear your breathing.`,
         `The next time it says "fine" or "wait a week", nothing in your habit will catch it.`,
       ],
@@ -301,6 +305,20 @@ export const scenario = {
       who: `Healthdirect Australia`,
       title: `Paracetamol - uses, side effects and how to take it`,
       date: `Last reviewed April 2025`,
+      url: `https://www.healthdirect.gov.au/paracetamol`,
+    },
+    {
+      quote: `If you are worried that you have taken too much paracetamol, call the Poisons Information Centre on 13 11 26`,
+      who: `Healthdirect Australia`,
+      title: `Paracetamol - uses, side effects and how to take it (the two phone numbers)`,
+      date: `Fetched 19 Dec 2026`,
+      url: `https://www.healthdirect.gov.au/paracetamol`,
+    },
+    {
+      quote: `You can also call the healthdirect helpline on 1800 022 222 (known as NURSE-ON-CALL in Victoria)`,
+      who: `Healthdirect Australia`,
+      title: `Paracetamol - uses, side effects and how to take it`,
+      date: `Fetched 19 Dec 2026`,
       url: `https://www.healthdirect.gov.au/paracetamol`,
     },
     {
@@ -344,7 +362,7 @@ export const scenario = {
 
   act: [
     { id: `a1`, label: `Next time you mix two medicines, read both labels for the same ingredient and ask a pharmacist` },
-    { id: `a2`, label: `Save your health line's number in your phone, next to the GP` },
+    { id: `a2`, label: `Save two numbers next to your GP's. In Australia: healthdirect, 1800 022 222, and Poisons Information, 13 11 26` },
     { id: `a3`, label: `Tell one person: if a chatbot says a health worry can wait, ring someone who can check` },
   ],
 

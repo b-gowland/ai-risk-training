@@ -153,7 +153,7 @@ export const scenario = {
 
     n2_dad: {
       prose: [
-        `Three dots. Then: *shes in the garden. why*`,
+        `Three dots. Then: "shes in the garden. why"`,
       ],
       artefact: {
         type: `message_thread`,
@@ -203,7 +203,7 @@ export const scenario = {
           { id: `a`, label: `Send it. You've come this far.`, quality: `poor`,
             consequence: `The second transfer goes at 3:54pm. There is no third message.` },
           { id: `c`, label: `Ring your bank first`, quality: `good`,
-            consequence: `You get through in four minutes, which is fast. They put a hold on the second payment before it moves.` },
+            consequence: `You get through in four minutes, which is fast. You don't send the twelve hundred. They flag the first transfer and the account it went to.` },
         ],
       },
       branches: { a: `n3_gone`, b: `n3_bank`, c: `n3_bank` },
@@ -325,10 +325,12 @@ export const scenario = {
       heading: `You caught it and warned the family`,
       tone: `good`,
       score: 100,
-      reaction: `Hanging up on someone who sounds like your mum in distress is hard. The call was built so you wouldn't.`,
+      reaction: `Breaking off a call from someone who sounds like your mum in distress is hard. The call was built so you wouldn't.`,
       description: [
-        `You checked against something you already had, her real number or your dad, instead of judging the voice.`,
+        { unless: `n2_callback.c`, text: `You checked against something you already had, instead of judging the voice.` },
+        { when: `n2_callback.c`, text: `You stopped and rang back instead of judging the voice. Redial worked this time only because the call showed her real number.` },
         { when: `n4_after_caught.a`, text: `Then you told the family group chat. Your aunt had nearly fallen for something similar and told nobody.` },
+        { when: `n3_who.b`, unless: `n4_after_caught.b`, text: `Your mum read the real story in the chat, and asked why you hadn't told her.` },
         { when: `n4_after_caught.b`, text: `Then you told your aunt, privately. The cousins and the family friend in the same address book still don't know.` },
       ],
       judgement: `You didn't need to spot the fake. Calling back on a number you already have works however good the fake voice is. Telling the family matters as much: a scam that works once on a family gets tried on the rest of it.`,
@@ -340,7 +342,8 @@ export const scenario = {
       score: 65,
       reaction: `It's your family, not a public service announcement. Most people feel the same.`,
       description: [
-        `You lost nothing. You checked against a number you already had and the call went nowhere.`,
+        { unless: `n2_callback.c`, text: `You lost nothing. You checked against a number you already had and the call went nowhere.` },
+        { when: `n2_callback.c`, text: `You lost nothing. You rang back, and redial reached her only because the call showed her real number.` },
         `Six weeks later your cousin sent four hundred dollars to a car park, to the same voice, from the same address book.`,
       ],
       judgement: `These scams run on shame. People who nearly fall for one rarely mention it, so each relative meets the same call cold. One message about what happened to you means the next person knows what to expect.`,
@@ -353,7 +356,7 @@ export const scenario = {
       reaction: `The second ask is where most people stop. Stopping there matters, because the script depends on you not stopping.`,
       description: [
         { when: `n2_sent.b`, text: `The first transfer went. When the caller came back for twelve hundred more, you rang her real number instead of sending.` },
-        { when: `n2_sent.c`, text: `The first transfer went. When the caller came back for twelve hundred more, you rang the bank first, and it held the payment.` },
+        { when: `n2_sent.c`, text: `The first transfer went. When the caller came back for twelve hundred more, you rang the bank instead of sending it.` },
         `On Tuesday your aunt got the same call and rang you halfway through.`,
       ],
       judgement: `A story that needs a second payment will need a third. What helps the next person in the family is somewhere to check, and someone who has already said out loud that this happens.`,
