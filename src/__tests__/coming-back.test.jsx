@@ -3,8 +3,11 @@ import { describe, it, expect, vi } from 'vitest';
 import { render as rtlRender, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Close from '../player/Close.jsx';
+import { groupSources } from '../player/sources.js';
 import { reminderFile, scenarioUrl, SITE } from '../player/reminder.js';
 import { scenario as home } from '../scenarios/home-voice-clone.js';
+import { scenario as work } from '../scenarios/f1-automation-bias.js';
+import { minutesWords } from '../engine/timing.js';
 import { scenarios } from '../scenarios/index.js';
 const readCall = () => { const b = screen.queryByRole('button', { name: 'Read the call' }); if (b) fireEvent.click(b); };
 
@@ -53,6 +56,15 @@ describe('ways back without a login', () => {
     const text = decodeURIComponent(link.getAttribute('href').split('text=')[1]);
     expect(text).toContain(home.tell);
     expect(text).toContain(`${SITE}/scenarios/${home.id}/`);
+  });
+
+  it('words the share for the door, with the time from the timing engine', () => {
+    const { unmount } = render(<Close {...base} scenario={work} recallAnswer={null} />);
+    expect(screen.queryByText('Send to family on WhatsApp')).toBeNull();
+    const link = screen.getByText('Send on WhatsApp').closest('a');
+    const text = decodeURIComponent(link.getAttribute('href').split('text=')[1]);
+    expect(text).toContain(`(${minutesWords(work)}, free)`);
+    unmount();
   });
 
   it('counts the share method only', () => {
@@ -112,5 +124,15 @@ describe('flags: what makes you pause', () => {
     expect(byId.voice).toBe(false);
     expect(byId.number).toBe(false);
     expect(byId.secret).toBe(true);
+  });
+});
+
+describe('sources on the close screen', () => {
+  it('lists each source address once, with every quote cited from it', () => {
+    for (const sc of scenarios.filter((x) => x.sources?.length)) {
+      const grouped = groupSources(sc.sources);
+      expect(new Set(grouped.map((g) => g.url)).size).toBe(grouped.length);
+      expect(grouped.reduce((n, g) => n + g.quotes.length, 0)).toBe(sc.sources.length);
+    }
   });
 });

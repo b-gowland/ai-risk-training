@@ -44,7 +44,7 @@ export const scenario = {
   authority: `You can ask for reasons, request a human review, and decide how you use what you learn. You can't make the company change its tool.`,
   ending: `You find out whether an automated 'no' is the end of it. And whether what you learn helps only you, or the people who apply after you.`,
 
-  begin: `Read it again`,
+  begin: `Open the rejection email`,
 
   entry: `start`,
 
