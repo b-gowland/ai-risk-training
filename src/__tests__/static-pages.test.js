@@ -74,7 +74,7 @@ describe('static pages (dist/, post-build)', () => {
     }
   });
 
-  it('scenarios index lists all nine with working relative links', () => {
+  it('scenarios index lists every scenario with working relative links', () => {
     const html = read('scenarios/index.html');
     const text = textOf(html);
     for (const s of scenarios) {
@@ -83,7 +83,7 @@ describe('static pages (dist/, post-build)', () => {
     }
   });
 
-  it('sitemap.xml lists the root, both hubs, and all nine scenario pages — nothing else', () => {
+  it('sitemap.xml lists the root, both hubs, and every scenario page — nothing else', () => {
     const xml = read('sitemap.xml');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toContain('https://app.airiskpractice.org/');

@@ -9,13 +9,13 @@
  * into dist/ after `vite build`, generated from the live scenario registry
  * so they cannot drift from the app:
  *
- *   dist/scenarios/index.html        — both doors, all nine, with links
+ *   dist/scenarios/index.html        — both doors, all eleven, with links
  *   dist/scenarios/<id>/index.html   — one per scenario (× 9)
  *   dist/cards/index.html            — what the discussion cards are
  *   dist/sitemap.xml                 — replaces vite-plugin-sitemap's
  *                                       one-URL sitemap
  *
- * It also fills the empty #root in dist/index.html with the same nine links,
+ * It also fills the empty #root in dist/index.html with the same eleven links,
  * so the SPA's actual entry point isn't blank either. createRoot() replaces
  * this markup on mount; it is a crawler fallback, not a hydration target.
  *
@@ -232,7 +232,7 @@ function scenarioRows(door) {
 
 const scenariosIndexHtml = page({
   head: HEAD({
-    title: 'All nine situations — AI Risk Practice',
+    title: 'All eleven situations — AI Risk Practice',
     description:
       'Nine short, specific situations about AI going wrong, at home and at work. Free, no login, nothing to install.',
     canonical: `${SITE}/scenarios/`,
@@ -248,7 +248,7 @@ const scenariosIndexHtml = page({
     },
   }),
   body: `<main class="wide">
-<h1>All nine situations</h1>
+<h1>All eleven situations</h1>
 <p>Short, specific situations about AI going wrong, at home and at work. You decide
 with incomplete information, then see what follows. Nothing is scored. Pick whichever one
 sounds most like your week.</p>
