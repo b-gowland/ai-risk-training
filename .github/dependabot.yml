@@ -1,13 +1,18 @@
 version: 2
 
 # Security updates are on in repo settings. This adds weekly version updates,
-# grouped to keep PR noise down, and covers the workflow actions. Mirrors
-# ai-risk-kb.
+# grouped to keep PR noise down, and covers the workflow actions. The day is
+# set so updates open on Monday morning (Sydney) and are green in time for the
+# Wednesday merge job (dependabot-merge.yml). Without it they opened on
+# Thursdays and waited six days.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
@@ -16,6 +21,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       actions:
         patterns: ["*"]
