@@ -59,7 +59,7 @@ export const scenario = {
         prompt: `One citation is made up. What do you assume about the rest?`,
         choices: [
           { id: `a`, label: `Treat every citation it drafted this week as unchecked`, quality: `good`,
-            consequence: `You write down four document names on a sticky note. It is going to be a long day and you have not spoken to the client yet.` },
+            consequence: `You write the four other briefings it drafted this week on a sticky note. It is going to be a long day, and the client is still holding.` },
           { id: `b`, label: `Verify the other two in this document before you say anything`, quality: `partial`,
             consequence: `Two citations, about nine minutes. That tells you nothing about the four briefings that went out on Monday and Tuesday.` },
           { id: `c`, label: `Likely a one-off. The tool's been right for three weeks.`, quality: `poor`,
@@ -79,7 +79,7 @@ export const scenario = {
           { id: `b`, label: `Check the other citations first. You want the full picture before you speak`, quality: `partial`,
             consequence: `You tell them you'll call back within the hour. That leaves them waiting an hour about a document their board has already seen.` },
           { id: `a`, label: `Say now that it's wrong, and that you're reviewing the whole document`, quality: `good`,
-            consequence: `"Right. Thanks for ringing me straight back." The call lasts under two minutes, and they stay friendly.` },
+            consequence: `"Right. Thanks for being straight with me." The call lasts under two minutes, and they stay friendly.` },
           { id: `c`, label: `Say it may be real but obscure, and you'll find the source`, quality: `poor`,
             consequence: `They accept that, because it is plausible and because you sound certain. Their compliance team starts searching for it, and so do you.` },
         ],
@@ -141,6 +141,7 @@ export const scenario = {
       prose: [
         `The client is handled. Now the part nobody's watching: the tool has drafted four other briefings this week, all already sent, all client-facing.`,
         `Checking them properly is most of a day you don't have.`,
+        { when: `start.a`, text: `Their names are on the sticky note from this morning.` },
       ],
       decision: {
         prompt: `What do you do about the other four?`,
@@ -175,7 +176,8 @@ export const scenario = {
 
     n3_process: {
       prose: [
-        `The immediate problem is nearly sorted. The compliance director's question is still open: how does the firm check AI-written content?`,
+        { when: `n2_audit_first.a`, text: `The immediate problem is nearly sorted. The compliance director's question is still open: how does the firm check AI-written content?` },
+        { unless: `n2_audit_first.a`, text: `The immediate problem is nearly sorted. The client's question is still open: how does the firm check AI-written content?` },
         `Right now the honest answer is none. The tool went out with a note in training that it "can sometimes make things up", and no required step.`,
       ],
       decision: {
@@ -210,7 +212,7 @@ export const scenario = {
     },
 
     outcome_good: {
-      heading: `The client held. The fix is above your desk.`,
+      heading: `The client held. The fix is with the partners.`,
       tone: `warn`,
       score: 75,
       reaction: `Asking whether the tool belongs in client work at all is the right instinct, and it isn't yours to settle.`,

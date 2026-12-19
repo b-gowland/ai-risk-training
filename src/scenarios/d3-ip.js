@@ -61,10 +61,10 @@ export const scenario = {
       decision: {
         prompt: `How do you think about the code you wrote with AI?`,
         choices: [
-          { id: `b`, label: `As probably fine. You reviewed it carefully and it worked first time`, quality: `partial`,
-            consequence: `You say so in the reply, twice. Legal's response does not mention correctness at all.` },
+          { id: `b`, label: `As low risk. You reviewed every line, and thousands of teams use the same tool`, quality: `partial`,
+            consequence: `You'd say that to anyone who asked. Legal's message doesn't mention reviews or correctness at all.` },
           { id: `a`, label: `As something that might break a licence you never checked, worth flagging however clean it looks`, quality: `good`,
-            consequence: `You reply to Legal within the hour with a link to the code. The code hasn't changed, but what you know about it has.` },
+            consequence: `You open the pull request again and read it the way Legal will. The code hasn't changed, but what you know about it has.` },
           { id: `c`, label: `As the tool's output. If there's a licence problem, that's the AI vendor's`, quality: `poor`,
             consequence: `Legal forwards you the AI vendor's terms with two clauses highlighted. Neither says what you assumed.` },
         ],
@@ -174,9 +174,9 @@ export const scenario = {
       decision: {
         prompt: `What do you recommend as the lasting fix?`,
         choices: [
-          { id: `b`, label: `An automatic licence scan that blocks problem code, and leave it at that`, quality: `partial`,
+          { id: `b`, label: `An automatic licence scan that blocks problem code. Developers will learn why when it blocks them`, quality: `partial`,
             consequence: `The scan goes in and starts blocking code on day two. Nobody has explained to anyone why it is there.` },
-          { id: `a`, label: `An automatic licence scan that blocks problem code, plus a short briefing on why it's there`, quality: `good`,
+          { id: `a`, label: `A blocking licence scan, introduced with five minutes at stand-up on what it catches`, quality: `good`,
             consequence: `The scan is in place within a fortnight. The briefing takes five minutes at a stand-up and half the room has questions.` },
           { id: `c`, label: `A reminder to developers to think about licences, and a tick-box to confirm they've done it`, quality: `poor`,
             consequence: `The tick-box is added to every code submission. Everybody ticks it, and believes it when they do.` },
