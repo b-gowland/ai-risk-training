@@ -355,6 +355,7 @@ export const scenario = {
       prose: [
         `The meeting is on Thursday and it goes well. Marrowfield's account manager says the one-pager was the clearest thing they have had from you all year.`,
         `Nobody asks how it was written. There is no reason anyone would.`,
+        `It does mention "the Q4 tier changes", which haven't been announced. Nobody at Marrowfield has asked about them yet.`,
       ],
       decision: {
         prompt: `You have all of Friday to say something. Do you?`,
@@ -471,6 +472,7 @@ export const scenario = {
       reaction: `Speaking up was hard. It was still the easiest it was ever going to be.`,
       description: [
         { when: `n3_after_send.a`, text: `You'd already told your team lead on the Friday, before anyone asked.` },
+        { when: [`n3_after_send.a`, `n3_after_send.b`], text: `Marrowfield did ask about "the Q4 tier changes" in the one-pager, and the account team had to explain pricing that wasn't announced yet.` },
         { when: `n3_hold.b`, text: `You told your manager on the Monday the notice landed.` },
         { when: `n3_hold.c`, text: `You went to Legal Operations on the Monday the notice landed.` },
         { when: `n4_disclose.a`, text: `When Legal asked about anything else, you checked your history instead of answering from memory. Two small ones from August went on the list.` },
@@ -487,6 +489,7 @@ export const scenario = {
       reaction: `Saying nothing felt safe for nine days, and nine days is long enough to feel like an answer.`,
       description: [
         `A review prompted by the preservation notice traced the upload to your laptop, and your laptop to you. Nobody suspected you. Somebody just looked at everything.`,
+        { when: [`n3_after_send.a`, `n3_after_send.b`], text: `Marrowfield did ask about "the Q4 tier changes" in the one-pager, and the account team had to explain pricing that wasn't announced yet.` },
         `By the time you were in the room, the timestamp and the volume were already on the screen.`,
       ],
       judgement: `The chance to speak up closed while you were deciding. The facts didn't change between Monday and the meeting. Who found them did, and that turns a mistake into a cover-up.`,

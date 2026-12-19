@@ -53,6 +53,8 @@ export const scenario = {
         ],
         citations: [
           `Financial Disclosure and Transparency Regulation 2021, §14(3)(b). Published 4 March 2021.`,
+          `Financial Disclosure and Transparency (Amendment No. 2) Regulation 2023, Schedule 1, item 4.`,
+          `Disclosure practice note DPN-7, "Indirect holdings", updated June 2022.`,
         ],
       },
       decision: {
