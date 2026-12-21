@@ -80,12 +80,12 @@ export const scenario = {
       decision: {
         prompt: `What do you do first to limit the damage?`,
         choices: [
-          { id: `a`, label: `Stop using it for client work, and write down exactly what you pasted`, quality: `good`,
-            consequence: `It takes you twenty minutes to work out what went in. Three sessions, the full contract, the pricing schedules, one clause you pasted twice.` },
+          { id: `a`, label: `Take down the share link, then write down what you pasted`, quality: `good`,
+            consequence: `You delete the link and ask the search engine to drop the page. Then twenty minutes working out what went in: three sessions, the full contract, the pricing schedules.` },
           { id: `b`, label: `Delete your chat history in the tool so it's not sitting there`, quality: `partial`,
             consequence: `The history clears in one click. Nothing else changes, except that you've now deleted something in the middle of an investigation.` },
-          { id: `c`, label: `Wait to see whether the client has noticed anything before doing anything`, quality: `poor`,
-            consequence: `The client noticed four hours ago. That is why you are in this room.` },
+          { id: `c`, label: `Leave the link up for now, so IT can see exactly what's exposed`, quality: `poor`,
+            consequence: `IT could have seen it without it being public. Every hour it stays up, more people can find it.` },
         ],
       },
       branches: { a: `n_scope`, b: `n_scope`, c: `n_scope` },
@@ -99,7 +99,7 @@ export const scenario = {
       decision: {
         prompt: `What do you do before the logs come back?`,
         choices: [
-          { id: `b`, label: `Tell only IT, and ask them to keep it quiet until you know more`, quality: `partial`,
+          { id: `b`, label: `Tell only IT, and ask them to keep it quiet until you know more`, quality: `poor`,
             consequence: `The IT lead is sympathetic and says nothing to anyone. The partner rings the client at four with a story that leaves out the most important fact.` },
           { id: `a`, label: `Correct it with the partner now: what you pasted, and when`, quality: `good`,
             consequence: `You knock on her door before you have worked out how to start the sentence. It's harder than telling her the first time would have been, and much easier than being caught.` },
@@ -238,6 +238,9 @@ export const scenario = {
       score: 100,
       reaction: `Giving the whole picture is the hardest part. It's what makes you someone the firm trusts with the next problem.`,
       description: [
+        { when: [`n2_honest.b`, `n2_uncertain.b`], text: `Your first account of what went in was vague, so someone had to ask you again.` },
+        { when: `n_contain.b`, text: `You deleted your chat history in the middle of an investigation, and that's on file too.` },
+        { when: `n_contain.c`, text: `The share link stayed public for another afternoon.` },
         { when: `start.c`, text: `Your first answer to the partner, no, is on file.` },
         `The client got a straight answer.`,
         { when: `n_scope.a`, text: `You named the other client documents too, so the firm could check them.` },
@@ -253,6 +256,9 @@ export const scenario = {
       score: 78,
       reaction: `Getting most of this right under pressure is good work. The weak spot is the difference between good and great.`,
       description: [
+        { when: [`n2_honest.b`, `n2_uncertain.b`], text: `Your first account of what went in was vague, so someone had to ask you again.` },
+        { when: `n_contain.b`, text: `You deleted your chat history in the middle of an investigation, and that's on file too.` },
+        { when: `n_contain.c`, text: `The share link stayed public for another afternoon.` },
         { when: `n3_strong.b`, text: `The client got a straight account. The fix you suggested was a reminder to be careful, which is what was in place before.` },
         { when: `n3_soft.a`, text: `You named a real fix. But the client got the softer version of what happened, and the plain truth arrived later as a correction.` },
         `The partner noticed. It holds, with some awkwardness left.`,
@@ -266,6 +272,9 @@ export const scenario = {
       score: 55,
       reaction: `"Be more careful" feels responsible because it admits fault. It doesn't stop the next person doing what you did.`,
       description: [
+        { when: [`n2_honest.b`, `n2_uncertain.b`], text: `Your first account of what went in was vague, so someone had to ask you again.` },
+        { when: `n_contain.b`, text: `You deleted your chat history in the middle of an investigation, and that's on file too.` },
+        { when: `n_contain.c`, text: `The share link stayed public for another afternoon.` },
         `The client got a softened version of what happened. The fix was a reminder to be careful, which is what was in place before.`,
         `The free tool is still faster, and one deadline from the next paste.`,
       ],

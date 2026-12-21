@@ -20,7 +20,7 @@ so the project can see what gets played. Nothing personal is stored.
   You aren't asked who you are before you start.
 - **Artefacts:** the message, the email, the AI output, the transcript. If a
   decision turns on seeing something, you see it.
-- **A short debrief:** what happened, what made it look legitimate, and one
+- **A short debrief:** what happened, why it was easy to get wrong, and one
   sentence worth passing on.
 - **Where to go next:** help if something has gone wrong, free courses, and
   ways to work on AI risk (the About page).

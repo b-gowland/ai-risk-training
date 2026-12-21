@@ -50,7 +50,7 @@ export const scenario = {
         lines: [
           { text: `Ten roles, four teams`, faint: false },
           `Roles: 10 across 4 teams. Applicants per role: 40–180.`,
-          `Shortlisted (top 6 each): a consistent profile — same degree tier, same 2–3 universities, similar career shape, narrow age range.`,
+          `Shortlisted (top 6 each): a consistent profile — same degree tier, same 2–3 universities, similar career shape, similar years since graduating.`,
           `Applicant pool: substantially more varied than the shortlists on every one of those dimensions.`,
         ],
       },
@@ -104,7 +104,8 @@ export const scenario = {
 
     n_pause_comms: {
       prose: [
-        `Paused or not, there are jobs mid-recruitment and hiring managers who were relying on the tool this week.`,
+        { when: `n2_concern_raised.a`, text: `The tool is paused, but there are jobs mid-recruitment and hiring managers who were relying on it this week.` },
+        { when: `n2_concern_raised.b`, text: `The tool is still running, and the hiring managers relying on it this week don't know there's a question over it.` },
         `Your manager asks how to handle them, because "the AI tool is under investigation for bias" is the kind of news that spreads fast.`,
       ],
       decision: {
@@ -214,6 +215,7 @@ export const scenario = {
         { when: `n2_concern_raised.a`, text: `The tool was paused while analytics ran the numbers.` },
         { when: `n2_concern_raised.b`, text: `The tool kept running meanwhile, and three more shortlists came out the same shape.` },
         `Analytics confirmed a significant gap between groups, and the vendor must fix it.`,
+        { when: `n_pause_comms.b`, text: `The managers had been told it was a technical issue. When the findings came out, they rechecked their shortlists weeks late, and asked why nobody had said so.` },
         `The monitoring you recommended catches the next problem in week one, not by luck three months in.`,
       ],
       judgement: `A pattern raised before anyone can prove it is what gives the people with the data something to check. Regular checks turn a lucky catch into a system that doesn't need luck.`,
@@ -227,6 +229,7 @@ export const scenario = {
       description: [
         { when: `n2_concern_raised.a`, text: `The tool was paused and the investigation run properly.` },
         { when: `n2_concern_raised.b`, text: `The investigation ran properly, with the tool still running alongside it.` },
+        { when: `n_pause_comms.b`, text: `The managers had been told it was a technical issue, so none of them rechecked a shortlist until the findings came out.` },
         `But you left the same "someone will notice" approach that let this run for three months. It worked because one colleague kept notes in her own time. The next team might not have her.`,
       ],
       judgement: `Bias in an AI tool stays invisible until someone looks at all its results together, on purpose. The lasting fix is scheduled monitoring with a named owner. Asking everyone to stay alert relies on the alertness that nearly failed.`,
@@ -254,7 +257,7 @@ export const scenario = {
         { when: `n2_investigate_more.b`, text: `Pulling candidates' personal data through a favour made a second problem: a privacy breach on top of the bias question.` },
         `The investigation asks what you knew and when, and now the story is partly about you.`,
       ],
-      judgement: `Personal data like age and gender is protected for good reasons. Going around that is its own breach. "It wasn't my place" is a weak answer in any discrimination case. Raise it early and let the people with the data do the proving.`,
+      judgement: `Two shortcuts lead here: getting protected data like age through a favour, and denying what the record shows. Either turns a question about the tool into one about you. Raise a pattern early and let the people with the data do the proving.`,
     },
   },
 

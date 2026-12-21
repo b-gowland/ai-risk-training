@@ -141,7 +141,7 @@ const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: proc
       }
       const acts = pg.locator('main button[aria-pressed]');
       if (await acts.count()) { await press(acts.nth(ri % (await acts.count())), 'act'); report.screens++; await audit('close-act'); }
-      if (ri % 5 === 0) { const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 5000 }).catch(() => null), btn('Remind me in two weeks').click()]); if (!dl) r.wrong.push(`${tag} reminder gave no download`); }
+      if (ri % 5 === 0) { const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 5000 }).catch(() => null), btn('Add a calendar reminder for two weeks').click()]); if (!dl) r.wrong.push(`${tag} reminder gave no download`); }
     } catch (e) { r.wrong.push(`${tag} stuck: ${e.message.split('\n')[0].slice(0, 160)}`); if (OUT) await pg.screenshot({ path: `${OUT}/STUCK-${plan.scenario}-r${ri}.png`, fullPage: true }).catch(() => {}); }
     for (const e of errs) r.wrong.push(`${tag} error: ${e.slice(0, 160)}`);
     for (const [kind, list] of Object.entries(r)) for (const x of list) report.problems.push(`[${kind}] ${x}`);

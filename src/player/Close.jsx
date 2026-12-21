@@ -28,6 +28,8 @@ import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
 import { reminderFile, scenarioUrl } from './reminder.js';
 import { DoorTile } from '../components/DoorArt/DoorArt.jsx';
+import { minutesWords } from '../engine/timing.js';
+import { groupSources } from './sources.js';
 import s from './Player.module.css';
 
 export default function Close({ scenario, recallAnswer, actChoice, onRecall, onRecallTwin, onAct, onReplay, onShared }) {
@@ -37,7 +39,9 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   const twin = scenario.recallTwin;
   const twinChosen = twin?.options.find((o) => o.id === twinAnswer);
   const link = scenarioUrl(scenario.id);
-  const familyText = `${scenario.tell}\n\nTry it (about seven minutes, free): ${link}`;
+  const familyText = `${scenario.tell}\n\nTry it (${minutesWords(scenario)}, free): ${link}`;
+  // At Home scenarios are sent to family; At Work ones to whoever it suits.
+  const whatsappLabel = scenario.door === 'home' ? 'Send to family on WhatsApp' : 'Send on WhatsApp';
 
   // Answering or skipping unmounts the button that was pressed. Move focus to
   // what appeared in its place (the answer, else the next question, else the
@@ -96,7 +100,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   return (
     <article className={`${s.screen} ${s.sheet} ${s.medium}`} tabIndex={-1} aria-labelledby="close-title">
       <div className={s.body}>
-        <h1 id="close-title" className={s.beatTitle}>What made this look legitimate</h1>
+        <h1 id="close-title" className={s.beatTitle}>Why this was easy to get wrong</h1>
         {(() => {
           const frame = scenario.debrief.frame;
           const explicit = scenario.debrief.keyLine;
@@ -113,10 +117,10 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               </div>
               {scenario.sources?.length > 0 && (
                 <ul className={s.sources} aria-label="Sources">
-                  {scenario.sources.map((src) => (
+                  {groupSources(scenario.sources).map((src) => (
                     <li key={src.url}>
                       Source: {src.who}, <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>,
-                      {' '}{src.date}: &ldquo;{src.quote}&rdquo;
+                      {' '}{src.date}: {src.quotes.map((q, i) => <span key={i}>{i > 0 && ' '}&ldquo;{q}&rdquo;</span>)}
                     </li>
                   ))}
                 </ul>
@@ -199,7 +203,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               rel="noreferrer"
               onClick={() => onShared?.('whatsapp')}
             >
-              Send to family on WhatsApp
+              {whatsappLabel}
             </a>
             <button type="button" className={s.secondary} onClick={shareTell}>
               {copied ? 'Copied' : 'Share this'}
@@ -208,7 +212,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               Print it as a card
             </button>
             <button type="button" className={s.secondary} onClick={downloadReminder}>
-              Remind me in two weeks
+              Add a calendar reminder for two weeks
             </button>
           </div>
         </section>

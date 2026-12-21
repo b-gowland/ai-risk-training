@@ -146,7 +146,7 @@ export const scenario = {
 
     n2_register: {
       prose: [
-        { when: [`n2_callback.c`], text: `The licence number Leon gave you belongs to a real company in Brisbane with a different name. Scammers borrow real numbers.` },
+        { when: [`n2_callback.c`], text: `You look the number up on ASIC's register yourself. It belongs to a real company in Brisbane with a different name. Scammers borrow real numbers.` },
         `Quorvex is missing from the register of licensed companies, and it's on the regulator's investor alert list, added three weeks ago.`,
         `It took five minutes. Whatever the video showed, Quorvex has no licence to take your money.`,
       ],
@@ -227,7 +227,7 @@ export const scenario = {
         choices: [
           { id: `b`, label: `Help him pay it, so he can get the $22,400 out`, quality: `poor`,
             consequence: `He pays the $3,360. The next email asks for a "release fee".` },
-          { id: `c`, label: `Tell him to wait and see if they drop the fee`, quality: `partial`,
+          { id: `c`, label: `Tell him to wait and see if they drop the fee`, quality: `poor`,
             consequence: `He waits. Leon rings every day with a new deadline.` },
           { id: `a`, label: `Don't pay. Ring his bank's fraud line together, then report it.`, quality: `good`,
             consequence: `You sit with him for the call. The bank stops the payment he'd set up and opens a case.` },
@@ -245,18 +245,20 @@ export const scenario = {
       reaction: `Telling your uncle his money is gone is a hard conversation. You had it with the warning in your hand.`,
       description: [
         `You checked the register before any money moved, and Quorvex was on the alert list.`,
+        { when: `start.a`, text: `Quorvex still has your name, mobile and email from the form. Don't take their calls.` },
         `Terry's $20,000 may not come back. But he didn't pay the $3,360, and the bank is on it.`,
       ],
       judgement: `The video was built so you couldn't tell. The check didn't need you to: a company that takes investments needs a licence, and the register shows it. The fee to withdraw is how these scams end.`,
     },
 
     outcome_terry_waited: {
-      heading: `You were safe, and Terry is still waiting`,
+      heading: `Your money stayed put, and Terry is still waiting`,
       tone: `warn`,
       score: 55,
       reaction: `Waiting sounds cautious. To Leon it sounds like a customer still in play.`,
       description: [
         `Your money never moved.`,
+        { when: `start.a`, text: `Quorvex still has your name, mobile and email from the form. Don't take their calls.` },
         `Terry is still taking Leon's calls, each with a new deadline. Every day he waits is a day the bank can't act on it.`,
       ],
       judgement: `A fee to release your own money means it's a scam. Don't wait for it to drop. Ring the bank's fraud line straight away and report it.`,
@@ -275,12 +277,13 @@ export const scenario = {
     },
 
     outcome_terry_alone: {
-      heading: `Safe yourself, and Terry on his own`,
+      heading: `Your money stayed put. Terry's on his own.`,
       tone: `bad`,
       score: 30,
       reaction: `It's his money, and nobody likes telling a relative they've been fooled.`,
       description: [
         `You knew Quorvex was on the alert list. Terry didn't.`,
+        { when: `start.a`, text: `Quorvex still has your name, mobile and email from the form. Don't take their calls.` },
         `When the "tax" to withdraw arrives, he'll face it alone, and he may well pay it.`,
       ],
       judgement: `These ads run for weeks and reach whole families. Showing someone the regulator's warning gives them something to check for themselves, which works better than your opinion.`,
@@ -293,6 +296,7 @@ export const scenario = {
       reaction: `Paying to get $22,400 back feels like the only way to rescue it.`,
       description: [
         `The $3,360 "tax" led straight to a "release fee".`,
+        { when: `start.a`, text: `Quorvex still has your name, mobile and email from the form. Don't take their calls.` },
         `Nothing has come out, and nothing will. The bank can do less the longer it goes.`,
       ],
       judgement: `A fee to release your own money is the last stage of the scam, not a way out of it. Stop paying, ring the bank's fraud line, and report it.`,

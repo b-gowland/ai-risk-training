@@ -72,7 +72,7 @@ export function FlagReveal({ flags, picked }) {
   const neutral = flags.items.filter((f) => !f.matters);
   const mark = (f) => (picked.includes(f.id) ? ' (you tapped this)' : '');
   return (
-    <section className={s.flagReveal} aria-label="What mattered in that call">
+    <section className={s.flagReveal} aria-label="What mattered here">
       <div className={s.revealGrid}>
         <div className={s.revealSigns}>
           <h3 className={s.flagHead}>{flags.signsHead}</h3>

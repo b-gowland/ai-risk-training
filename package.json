@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "readability": "node scripts/readability-report.mjs",
     "joins": "node scripts/branch-joins.mjs",
+    "transcripts": "node scripts/route-transcripts.mjs",
     "og": "node scripts/render-og.mjs",
     "review-pack": "node scripts/review-pack.mjs",
     "build:study": "vite build --config vite.study.config.js",

@@ -44,7 +44,7 @@ export const scenario = {
   authority: `You can ask for reasons, request a human review, and decide how you use what you learn. You can't make the company change its tool.`,
   ending: `You find out whether an automated 'no' is the end of it. And whether what you learn helps only you, or the people who apply after you.`,
 
-  begin: `Read it again`,
+  begin: `Open the rejection email`,
 
   entry: `start`,
 
@@ -269,15 +269,16 @@ export const scenario = {
     },
 
     outcome_silent: {
-      heading: `You learned it and kept it to yourself`,
+      heading: `You learned it and didn't pass it on`,
       tone: `warn`,
       score: 40,
       reaction: `"AI hiring is dodgy" feels like saying something. It leaves the listener wary but no better able to act.`,
       description: [
-        `You learned that asking often works, and that a requirement missing from the ad is fair to raise. Then you kept it to yourself, or turned it into a grumble.`,
+        { when: `start.b`, text: `You learned that asking often works, and that a requirement missing from the ad is fair to raise. Then you kept it to yourself, or turned it into a grumble.` },
+        { unless: `start.b`, text: `You'd seen that a requirement missing from the ad is fair to question, and that candidates can ask why. Then you turned it into a grumble.` },
         `The next person meets the same blank rejection with the same blank options.`,
       ],
-      judgement: `"AI hiring is unfair" makes people cautious. "You can ask why, and challenge a requirement that wasn't in the ad" lets them act. You had the second and passed on the first.`,
+      judgement: `"AI hiring is dodgy" makes people cautious. "You can ask why, and challenge a requirement that wasn't in the ad" lets them act. You had the second and passed on the first.`,
     },
 
     outcome_walked: {

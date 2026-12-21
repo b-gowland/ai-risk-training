@@ -33,7 +33,7 @@ export const scenario = {
   coldOpen: [
     `Scan 75 of 80 for the day. The AI diagnostic aid returns its result before you've finished your own read: Normal, 91% confidence.`,
     `But your eye caught a faint shadow in the lower right lung. It's probably nothing. The AI has been right all week, and it's overruled your doubts three times already.`,
-    `91% is not 100%. And the AI has seen 74 scans today. You've seen all 75.`,
+    `91% is not 100%. And the AI can't tell you what your own eye just caught.`,
   ],
 
   standing: `Radiologist, mid-career, in a department that runs AI-assisted reads`,
@@ -93,7 +93,7 @@ export const scenario = {
             consequence: `You zoom in twice. What you can see doesn't change, and nothing is written down yet.` },
           { id: `a`, label: `Flag it: write down what you see and ask for a second opinion before signing off`, quality: `good`,
             consequence: `You write two lines describing what you can see and send it for a second read. It takes ninety seconds you did not have.` },
-          { id: `c`, label: `Accept the AI result. It says 91% confidence, and there are six more to get through`, quality: `poor`,
+          { id: `c`, label: `Accept the AI result. It says 91% confidence, and there are five more to get through`, quality: `poor`,
             consequence: `Twelve seconds, signed, next scan. The one after is a simple fracture and you're back in rhythm.` },
         ],
       },
@@ -102,11 +102,11 @@ export const scenario = {
 
     n2_flagged: {
       prose: [
-        `You flag it and request a second opinion. A senior colleague looks at it without being told what you saw. She spots the same shadow, and orders a follow-up CT scan.`,
+        `You flag it and request a second opinion. A senior colleague reads the scan before she opens your two lines. She spots the same shadow, and orders a follow-up CT scan.`,
         `The CT shows a small tumour that can be removed. It's early, and the outlook is good.`,
       ],
       decision: {
-        prompt: `The patient is fine. But you're thinking about the other 74 scans, and the screen layout that nearly hid this one. What do you do with that?`,
+        prompt: `The patient's outlook is good. But you're thinking about the other 74 scans, and the screen layout that nearly hid this one. What do you do with that?`,
         choices: [
           { id: `b`, label: `Note it in your own records as a reminder to be more careful`, quality: `partial`,
             consequence: `You note it in your own file and mean it. Nobody else's screen changes.` },
@@ -126,7 +126,7 @@ export const scenario = {
         prompt: `Looking longer has made you more sure. Now what?`,
         choices: [
           { id: `a`, label: `Flag it for a second opinion`, quality: `good`,
-            consequence: `Your colleague finds the same thing within a minute, without being told where to look.` },
+            consequence: `Your colleague reads it before looking at your note, and finds the same thing within a minute.` },
           { id: `b`, label: `Override the AI yourself and document your finding. No second opinion needed`, quality: `partial`,
             consequence: `You write your own report against the aid's result and sign it. It's your name and your call alone on scan 75 of 80.` },
           { id: `c`, label: `It's 91% confidence and your read could still be wrong. Accept normal`, quality: `poor`,
@@ -139,7 +139,7 @@ export const scenario = {
     n2_accepted: {
       prose: [
         `You sign it off as normal. Twelve seconds on scan 75 of 80.`,
-        `Three months later the patient returns with symptoms. A new scan confirms early-stage lung cancer, and the original X-ray is reviewed. The tumour was visible. The AI missed it, and so did your sign-off.`,
+        `Three months later the patient returns with symptoms. A CT confirms early-stage lung cancer, and scan 75 is reviewed. The tumour was visible. The AI missed it, and so did your sign-off.`,
       ],
       decision: {
         prompt: `The review board asks whether anything on the original scan gave you pause. What do you tell them?`,
@@ -252,7 +252,8 @@ export const scenario = {
       reaction: `Arguing for fewer scans a day, in a department judged on that number, takes nerve. You made the case plainly.`,
       description: [
         { unless: `n2_accepted.a`, text: `The tumour was caught early and the patient did well.` },
-        { when: `n2_accepted.a`, text: `The cancer was diagnosed three months late. Because you told the board the truth, the review looked at the screen, not just at you.` },
+        { when: `n_board.a`, text: `The cancer was diagnosed three months late. Because you told the board the screen played a part, the review looked at it, not just at you.` },
+        { when: `n_board.b`, text: `The cancer was diagnosed three months late. The board recorded it as your mistake, and the screen only changed because you pushed afterwards.` },
         `Radiologists now finish their own read before the AI's answer appears, and more cancers were caught early the next quarter.`,
       ],
       judgement: `Over-trusting AI is a design problem as much as a personal one. An answer shown first pulls your read towards it. Fixing the screen protects every radiologist on their 75th scan.`,

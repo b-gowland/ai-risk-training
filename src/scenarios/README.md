@@ -66,7 +66,7 @@ export const scenario = {
     },
   },
   debrief: {
-    frame: [ `What made this look legitimate. Scenario-level, not per outcome.` ],
+    frame: [ `Why this was easy to get wrong. Scenario-level, not per outcome.` ],
   },
 
   // ── Close (§4.6–4.8) ────────────────────────────────────────────
