@@ -118,10 +118,3 @@
   .page { padding: var(--sp-3) var(--sp-3) var(--sp-6); }
   .hero { padding: var(--sp-4); }
 }
-
-/* Small phones: both answers of the first quick case stay in the first
-   screen (checked at 360x740). */
-@media (max-width: 40rem) {
-  .page { padding-top: var(--sp-3); }
-  .hero { padding: var(--sp-4) var(--sp-4) var(--sp-5); }
-}

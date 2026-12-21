@@ -39,8 +39,8 @@ const SAM = {
   question: `It sounds exactly like your son. Do you send the money?`,
   go: { label: `Send the $400`,
     reaction: `The money goes to an account you can't trace. It wasn't Sam. His voice was copied from a video he posted.` },
-  check: { label: `Ring Sam's own number`,
-    reaction: `Sam picks up at work. He hasn't lost anything. Someone copied his voice from a video he posted.` },
+  check: { label: `Ring Sam yourself`,
+    reaction: `You ring the number you've always had for him. Sam picks up at work, and he hasn't lost anything. Someone copied his voice from a video.` },
 };
 
 const EMAIL = {
