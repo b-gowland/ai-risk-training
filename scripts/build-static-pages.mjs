@@ -66,7 +66,8 @@ const server = await createServer({
 });
 const { scenarios } = await server.ssrLoadModule('/src/scenarios/index.js');
 // Times come from the content (src/engine/timing.js), never typed in.
-const { minutesWords, minutesShort, isoDuration } = await server.ssrLoadModule('/src/engine/timing.js');
+const { minutesWords, minutesShort, isoDuration, spell } = await server.ssrLoadModule('/src/engine/timing.js');
+const { ROUNDS, TITLE: ROUND_TITLE, RULE: ROUND_RULE, roundMinutes, roundMinutesWords } = await server.ssrLoadModule('/src/round/cases.js');
 await server.close();
 
 const DOOR = { home: 'At home', work: 'At work' };
@@ -170,7 +171,7 @@ function checkLd(where, ld) {
 // are served from this site (public/fonts), not Google Fonts (26 Nov).
 const FONTS = `<link href="/fonts/fonts.css" rel="stylesheet">`;
 
-const OG_ALT = 'AI Risk Practice: What would you do? Short situations where AI goes wrong.';
+const OG_ALT = 'AI Risk Practice: Go ahead, or check first? A voice message that sounds like your son asks for $400.';
 const HEAD = ({ title, description, canonical, jsonLd, image = `${SITE}/og.png`, imageAlt = OG_ALT }) => `<meta charset="UTF-8" />
 ${CSP_META}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -232,9 +233,9 @@ function scenarioRows(door) {
 
 const scenariosIndexHtml = page({
   head: HEAD({
-    title: 'All eleven situations — AI Risk Practice',
+    title: `All ${spell(scenarios.length)} situations — AI Risk Practice`,
     description:
-      'Nine short, specific situations about AI going wrong, at home and at work. Free, no login, nothing to install.',
+      `${cap(spell(scenarios.length))} short, specific situations about AI going wrong, at home and at work. Free, no login, nothing to install.`,
     canonical: `${SITE}/scenarios/`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -248,7 +249,7 @@ const scenariosIndexHtml = page({
     },
   }),
   body: `<main class="wide">
-<h1>All eleven situations</h1>
+<h1>All ${spell(scenarios.length)} situations</h1>
 <p>Short, specific situations about AI going wrong, at home and at work. You decide
 with incomplete information, then see what follows. Nothing is scored. Pick whichever one
 sounds most like your week.</p>
@@ -346,6 +347,55 @@ ${canWhat}
   writeFileSync(join(dir, 'index.html'), html);
 }
 
+// ── /round/a/ and /round/b/ ──────────────────────────────────────────
+// The page a challenge link or a reminder opens, with its own preview. It
+// shows the first case and its two choices, never what follows either.
+
+if (!existsSync(join(DIST, 'og', 'round.jpg'))) {
+  console.error('public/og/round.jpg is missing. Run `npm run build && npm run share-cards`, then build again.');
+  process.exit(1);
+}
+for (const r of Object.values(ROUNDS)) {
+  const c = r.cases[0];
+  const description = `Five quick messages and AI answers, some of them fine. Free, ${roundMinutesWords(r)}, no login.`;
+  const dir = join(DIST, 'round', r.id);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), page({
+    head: HEAD({
+      title: `${ROUND_TITLE} Five quick AI and scam calls${r.id === 'b' ? ', set two' : ''} — AI Risk Practice`,
+      description,
+      canonical: `${SITE}/round/${r.id}/`,
+      image: `${SITE}/og/round.jpg`,
+      imageAlt: `A card from AI Risk Practice reading "${ROUND_TITLE}"`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'LearningResource',
+        name: ROUND_TITLE,
+        description,
+        url: `${SITE}/round/${r.id}/`,
+        isAccessibleForFree: true,
+        inLanguage: 'en',
+        learningResourceType: 'Quiz',
+        educationalLevel: 'Beginner',
+        timeRequired: `PT${roundMinutes(r)}M`,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        publisher: { '@type': 'Organization', name: 'AI Risk Practice', url: SITE },
+      },
+    }),
+    body: `<main>
+<h1>${ROUND_TITLE}</h1>
+<p>Five quick messages and AI answers. Some are fine to act on and some need a check first. Can you tell which?</p>
+<h2>The first one</h2>
+<p class="meta">${esc(c.kind)}, ${esc(c.from)}</p>
+<div class="coldOpen">${c.lines.map((l) => `<p>${esc(l)}</p>`).join('\n')}</div>
+<p>${esc(c.question)}</p>
+<div class="actions"><a class="btn primary" href="/#/round/${r.id}">Play the five</a></div>
+<p class="meta">${cap(roundMinutesWords(r))} · no login · nothing graded</p>
+<div class="actions"><a class="btn" href="/scenarios/">See all situations</a></div>
+</main>`,
+  }));
+}
+
 // ── /cards/ ──────────────────────────────────────────────────────────
 
 const cardsHtml = page({
@@ -396,6 +446,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(LASTMOD || '')) LASTMOD = new Date().toISOString
 
 const urls = [
   '/',
+  ...Object.keys(ROUNDS).map((id) => `/round/${id}/`),
   '/scenarios/',
   ...scenarios.map((s) => `/scenarios/${s.id}/`),
   '/cards/',
@@ -412,6 +463,12 @@ writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 const llms = `# AI Risk Practice
 
 > Free, open-source practice scenarios about AI going wrong, at home and at work. You decide with incomplete information, then see what follows and how someone experienced would read it. No login, nothing scored. Code Apache 2.0, content CC BY 4.0.
+
+## Five quick ones
+
+${Object.values(ROUNDS).map((r) => `- [${ROUND_TITLE} Set ${r.id === 'a' ? 'one' : 'two'}](${SITE}/round/${r.id}/): five messages and AI answers; decide which are fine and which need a check first (${roundMinutesWords(r)})`).join('\n')}
+
+The rule it teaches: ${ROUND_RULE}
 
 ## Scenarios
 
@@ -434,7 +491,7 @@ writeFileSync(join(DIST, 'llms.txt'), llms);
 // createRoot() replaces this on mount; it exists only for a crawler or a
 // browser with JS disabled. The <style> must stay INSIDE #root so it is
 // removed on mount too: its bare h1/h2/p/main rules otherwise leak into the
-// live app (they uppercased every app heading until Oct 2026). Same nine links as the React homepage — not a
+// live app (they uppercased every app heading until Oct 2026). Same links as the React homepage — not a
 // different, second copy of the product's content.
 
 const indexPath = join(DIST, 'index.html');
@@ -446,7 +503,9 @@ if (!indexHtml.includes('<div id="root"></div>')) {
 }
 
 const fallback = `<div id="root"><main class="wide">
-<h1>What would you do?</h1>
+<h1>${ROUND_TITLE}</h1>
+<p>Five quick messages and AI answers, ${roundMinutesWords(ROUNDS.a)}. Some are fine.</p>
+<div class="actions"><a class="btn primary" href="/#/round/a">Play the five</a></div>
 <p>Short, specific situations about AI going wrong, at home and at work. You decide
 with incomplete information, then see what follows. Free, no login, nothing to
 install.</p>
@@ -501,4 +560,4 @@ if (!indexHtml.includes('application/ld+json')) {
 
 writeFileSync(indexPath, indexHtml);
 
-console.log(`Static pages written: /scenarios/ (×${scenarios.length + 1}), /cards/, og/ (×${scenarios.length}), sitemap.xml (${urls.length} URLs), llms.txt, #root fallback filled.`);
+console.log(`Static pages written: /round/ (×${Object.keys(ROUNDS).length}), /scenarios/ (×${scenarios.length + 1}), /cards/, og/ (×${scenarios.length}), sitemap.xml (${urls.length} URLs), llms.txt, #root fallback filled.`);

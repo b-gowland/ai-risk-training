@@ -26,7 +26,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
-import { reminderFile, scenarioUrl } from './reminder.js';
+import { downloadReminder, scenarioUrl } from './reminder.js';
 import { DoorTile } from '../components/DoorArt/DoorArt.jsx';
 import { minutesWords } from '../engine/timing.js';
 import { groupSources } from './sources.js';
@@ -63,16 +63,8 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
     onRecallTwin?.(id);
   };
 
-  const downloadReminder = () => {
-    const blob = new Blob([reminderFile(scenario, new Date())], { type: 'text/calendar' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ai-risk-practice-reminder.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const addReminder = () => {
+    downloadReminder(scenario);
     onShared?.('calendar');
   };
 
@@ -211,7 +203,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
             <button type="button" className={s.secondary} onClick={() => window.print()}>
               Print it as a card
             </button>
-            <button type="button" className={s.secondary} onClick={downloadReminder}>
+            <button type="button" className={s.secondary} onClick={addReminder}>
               Add a calendar reminder for two weeks
             </button>
           </div>

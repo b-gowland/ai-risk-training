@@ -1,5 +1,5 @@
-// Home: one page. One quick call first (O5, 14 Dec 2026), then the task,
-// the two featured situations (one per door, fixed, §3), then every
+// Home: one page. A round of five quick cases first (21 Dec 2026; it replaced
+// the single opening call, O5), then what the site is, the two featured situations (one per door, fixed, §3), then every
 // situation listed by door.
 //
 // Layout from the 6 Dec 2026 design sprint (prototype D, "civic workbook").
@@ -12,9 +12,16 @@ import { Link } from 'react-router-dom';
 import { scenarios, FEATURED_PAIR } from '../../scenarios/index.js';
 import { rangeDigits, minutesShort, minutesWords } from '../../engine/timing.js';
 import { DoorArt, DoorTile } from '../DoorArt/DoorArt.jsx';
-import Opener from '../Opener/Opener.jsx';
-import { OPENER } from '../Opener/opener.js';
+import Round from '../../round/Round.jsx';
+import { ROUNDS, TITLE, roundMinutesWords } from '../../round/cases.js';
 import s from './Homepage.module.css';
+
+// The app routes on the hash, so "#all" can't be a plain link.
+function toList() {
+  const list = document.getElementById('all');
+  list?.scrollIntoView({ block: 'start' });
+  list?.querySelector('h2')?.focus({ preventScroll: true });
+}
 
 export default function Homepage() {
   const pair = FEATURED_PAIR.map((id) => scenarios.find((sc) => sc.id === id)).filter(Boolean);
@@ -24,18 +31,15 @@ export default function Homepage() {
   return (
     <main id="main-content" className={s.page} tabIndex={-1}>
       <section className={s.hero} aria-labelledby="home-title">
-        <h1 id="home-title" className={s.headline}>What would you do?</h1>
-        {/* O5 (owner, 14 Dec 2026): one quick call before the shelf. */}
-        <Opener
-          fullTitle={scenarios.find((sc) => sc.id === OPENER.scenario)?.title}
-          count={scenarios.length}
-        />
+        <h1 id="home-title" className={s.headline}>{TITLE}</h1>
+        <p className={s.intro}>Five messages and AI answers, {roundMinutesWords(ROUNDS.a)}. Some are fine to act on.</p>
+        <Round set="a" onList={toList} />
         <p className={s.lede}>
           Free practice for when AI goes wrong: a call that sounds like family, an AI answer
           that&rsquo;s confidently wrong, a shortcut at work. You decide, then see what follows.
         </p>
         <p className={s.facts}>
-          {rangeDigits(scenarios)} each. Free, no sign-up, and nothing is scored.
+          The longer situations take {rangeDigits(scenarios)} each. Free, no sign-up, no grades.
         </p>
 
         <div className={s.featured}>

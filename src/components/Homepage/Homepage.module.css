@@ -13,7 +13,8 @@
   padding: var(--sp-5) var(--sp-5) var(--sp-5);
   margin-bottom: var(--sp-6);
 }
-.headline { font-size: var(--step-4); margin-bottom: var(--sp-3); }
+.headline { font-size: var(--step-4); margin-bottom: var(--sp-1, 0.25rem); }
+.intro { color: var(--ink-2); margin: 0 0 var(--sp-3); }
 .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 40em; margin-bottom: var(--sp-2); line-height: 1.5; }
 .facts { color: var(--muted); margin-bottom: var(--sp-5); }
 

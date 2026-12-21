@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import App from './App.jsx';
 import Homepage from './components/Homepage/Homepage.jsx';
+import RoundPage from './round/RoundPage.jsx';
 import ScenarioPlayer from './player/ScenarioPlayer.jsx';
 import { Privacy } from './pages/Privacy.jsx';
 import About from './pages/About.jsx';
@@ -23,6 +24,8 @@ createRoot(document.getElementById('root')).render(
           <Route path="/" element={<App />}>
             <Route index element={<Homepage />} />
             <Route path="/scenario/:id" element={<ScenarioPlayer />} />
+            <Route path="/round/:set" element={<RoundPage />} />
+            <Route path="/round" element={<Navigate to="/round/a" replace />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/about" element={<About />} />
             <Route path="/cards" element={<Cards />} />

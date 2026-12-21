@@ -36,11 +36,14 @@ const fold = (line) => {
 
 // An all-day event fourteen days from `now`, so it lands on the right date
 // whatever the time zone, with no time to get wrong.
+// Takes a scenario, or anything with { id, title, tell } plus its own `url`
+// and `line` (the quick round has a page of its own).
 export function reminderFile(scenario, now) {
   const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14);
   const next = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
   const date = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
-  const url = scenarioUrl(scenario.id);
+  const url = scenario.url ?? scenarioUrl(scenario.id);
+  const line = scenario.line ?? `Two minutes to check it still comes to mind`;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -52,10 +55,23 @@ export function reminderFile(scenario, now) {
     `DTSTART;VALUE=DATE:${date(day)}`,
     `DTEND;VALUE=DATE:${date(next)}`,
     `SUMMARY:${esc(`AI Risk Practice: ${scenario.title}`)}`,
-    `DESCRIPTION:${esc(`${scenario.tell}\n\nTwo minutes to check it still comes to mind: ${url}`)}`,
+    `DESCRIPTION:${esc(`${scenario.tell}\n\n${line}: ${url}`)}`,
     `URL:${url}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ];
   return `${lines.map(fold).join('\r\n')}\r\n`;
+}
+
+// Hands the file to the browser as a download. Nothing leaves the device.
+export function downloadReminder(item) {
+  const blob = new Blob([reminderFile(item, new Date())], { type: 'text/calendar' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ai-risk-practice-reminder.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
