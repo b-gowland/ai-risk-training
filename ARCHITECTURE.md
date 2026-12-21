@@ -15,7 +15,8 @@ paths; the static pages and existing links depend on it, so it stays.
 
 | Route | Renders |
 |---|---|
-| `/` | `Homepage` — the two doors and the nine scenarios |
+| `/` | `Homepage` — the first round of five quick cases, then every scenario by door |
+| `/round/:set` | `RoundPage` — one round (`a` or `b`) on its own, for shared links and the reminder. Cases and rules for writing them: `src/round/cases.js`. Nothing is stored or sent |
 | `/scenario/:id` | `ScenarioPlayer` |
 | `/cards` | `Cards` — printable discussion cards |
 | `/about`, `/privacy` | Static pages |

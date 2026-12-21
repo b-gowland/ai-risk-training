@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { scenarios } from '../src/scenarios/index.js';
 import { minutesWords } from '../src/engine/timing.js';
+import { ROUNDS, TITLE as ROUND_TITLE, roundMinutesWords } from '../src/round/cases.js';
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, 'dist');
@@ -52,15 +53,20 @@ p{font-size:30px;line-height:1.35;color:#3c4048;max-width:1000px}
 </style></head><body>
 <div class="bar"><svg width="34" height="34" viewBox="0 0 22 22"><rect x="2" y="2" width="18" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 8h10M6 12h10" stroke="#fff" stroke-width="2"/><path d="M6 16h6" stroke="#ffe14d" stroke-width="2.5"/></svg>AI Risk Practice</div>
 <div class="sheet">
-<div class="door">${ICON[s.door]}${s.door === 'home' ? 'At home' : 'At work'}</div>
+<div class="door">${s.door ? `${ICON[s.door]}${s.door === 'home' ? 'At home' : 'At work'}` : 'Five quick ones'}</div>
 <h1>${esc(s.title)}</h1>
 <p>${esc(s.hook || s.shelfLine)}</p>
-<div class="foot"><span>Free practice, ${esc(minutesWords(s))}</span><span>app.airiskpractice.org</span></div>
+<div class="foot"><span>Free practice, ${esc(s.time ?? minutesWords(s))}</span><span>app.airiskpractice.org</span></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const s of scenarios) {
+// The quick round's card, used by /round/a/ and /round/b/.
+const roundCard = {
+  id: 'round', title: ROUND_TITLE, time: roundMinutesWords(ROUNDS.a),
+  hook: 'A message from your son, a text from your bank, a tidied-up email. Some are fine to act on and some need a check.',
+};
+for (const s of [roundCard, ...scenarios]) {
   const file = join(DIST, `share-card-${s.id}.html`);
   writeFileSync(file, html(s));
   await page.goto(pathToFileURL(file).href);

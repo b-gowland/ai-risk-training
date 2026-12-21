@@ -19,6 +19,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import sharp from 'sharp';
 import { scenarios } from '../scenarios/index.js';
 import { isoDuration, minutesWords } from '../engine/timing.js';
+import { ROUNDS, RULE } from '../round/cases.js';
 
 const DIST = join(process.cwd(), 'dist');
 const read = (p) => readFileSync(join(DIST, p), 'utf8');
@@ -83,7 +84,7 @@ describe('static pages (dist/, post-build)', () => {
     }
   });
 
-  it('sitemap.xml lists the root, both hubs, and every scenario page — nothing else', () => {
+  it('sitemap.xml lists the root, both hubs, both rounds and every scenario page — nothing else', () => {
     const xml = read('sitemap.xml');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toContain('https://app.airiskpractice.org/');
@@ -92,8 +93,19 @@ describe('static pages (dist/, post-build)', () => {
     for (const s of scenarios) {
       expect(locs).toContain(`https://app.airiskpractice.org/scenarios/${s.id}/`);
     }
-    expect(locs.length).toBe(3 + scenarios.length);
+    for (const id of Object.keys(ROUNDS)) expect(locs).toContain(`https://app.airiskpractice.org/round/${id}/`);
+    expect(locs.length).toBe(3 + Object.keys(ROUNDS).length + scenarios.length);
     expect(xml).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  });
+
+  it.each(Object.values(ROUNDS).map((r) => [r.id, r]))('/round/%s/: shows the first case, never an answer or the rule', (_id, r) => {
+    const html = read(`round/${r.id}/index.html`);
+    const text = textOf(html);
+    expect(text).toContain(norm(r.cases[0].question));
+    expect(html).toContain(`href="/#/round/${r.id}"`);
+    expect(existsSync(join(DIST, 'og', 'round.jpg'))).toBe(true);
+    for (const c of r.cases) for (const k of ['go', 'check']) expect(text).not.toContain(norm(c[k].reaction));
+    expect(text).not.toContain(RULE);
   });
 
   // DECIDED 5 Oct: the play button comes straight after the cold open and

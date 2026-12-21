@@ -1,7 +1,9 @@
-/* O5 opener (14 Dec 2026). Kept short so the three answers sit in the first
-   screen at 960x600, 1536x730 at 125% and 390x844. Tokens only. */
-.opener {
+/* The quick round. Kept short so both answers sit in the first screen at
+   960x600, 1536x730 at 125% and 390x844. Tokens only. */
+.round {
+  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-3);
   margin-bottom: var(--sp-5);
 }
@@ -10,10 +12,12 @@
   max-width: 36rem;
   background: #14161a;
   color: #f4f4f2;
+  border: 1px solid #4a4e57;
   border-radius: 18px;
   padding: var(--sp-3) var(--sp-4);
 }
-.messageHead { margin: 0 0 var(--sp-2); font-weight: 700; }
+.messageHead { margin: 0 0 var(--sp-2); font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+.count { flex: none; color: #c9cbd0; font-weight: 600; font-size: 0.9375rem; }
 .kind {
   display: inline-block;
   margin-right: var(--sp-2);
@@ -37,14 +41,14 @@
   background: var(--sheet);
   color: var(--ink);
   border: 2px solid var(--control);
-  border-left: 6px solid var(--door-home);
+  border-left-width: 6px;
   border-radius: var(--r);
   text-align: left;
   font: inherit;
   font-size: var(--step-1);
   cursor: pointer;
 }
-.choice:hover { background: var(--sheet-2); border-color: var(--ink); border-left-color: var(--door-home); }
+.choice:hover { background: var(--sheet-2); border-color: var(--ink); }
 
 .result { display: grid; gap: var(--sp-3); max-width: 40rem; }
 .result:focus { outline: none; }
@@ -73,7 +77,30 @@
 .result[data-tone='partial'] .mark { color: var(--partial); }
 .result[data-tone='poor'] .mark { color: var(--risky); }
 
-.check { margin: 0; font-size: var(--step-1); line-height: 1.45; }
+.verdict { font-weight: 700; }
+.round:focus { outline: none; }
+.round:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+
+.endTitle { font-size: var(--step-3); margin: 0; }
+.counts { margin: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); max-width: 40rem; }
+.counts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--sp-3) var(--sp-4); background: var(--sheet-2); border: 1px solid var(--rule); border-radius: var(--r); }
+.counts dd { margin: 0; font-size: var(--step-3); font-weight: 700; line-height: 1.2; }
+.counts dt { color: var(--ink-2); }
+.second {
+  min-height: 48px; padding: var(--sp-2) var(--sp-4);
+  background: var(--sheet); color: var(--ink);
+  border: 2px solid var(--control); border-radius: var(--r);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.second:hover { background: var(--sheet-2); border-color: var(--ink); }
+.onward { margin: 0; line-height: 2.2; }
+.sources { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.9375rem; display: grid; gap: var(--sp-1, 0.25rem); max-width: 40rem; }
+
+.page { max-width: 46rem; width: 100%; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+.title { font-size: var(--step-4); margin: 0 0 var(--sp-1, 0.25rem); }
+.intro { color: var(--ink-2); margin: 0 0 var(--sp-3); }
+
+.check { margin: 0; max-width: 40rem; font-size: var(--step-1); line-height: 1.45; }
 
 .next { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
 .full {
@@ -82,18 +109,15 @@
   background: var(--action); color: var(--action-ink);
   border-radius: var(--r); font-weight: 700; text-decoration: none;
 }
+.full { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .full:hover { background: var(--action-hover); }
-.more {
-  min-height: 48px; padding: var(--sp-2) var(--sp-3);
-  background: none; border: 0; color: var(--ink);
-  font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
-}
+.more { min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
-@media print { .opener { display: none; } }
+@media print { .round { display: none; } }
 
-/* Fold (checked 390x844 and 1536x730 at 125%): all three answers in the
-   first screen. */
-.opener { gap: var(--sp-2); }
+/* Fold (checked 390x844 and 1536x730 at 125%): both answers in the first
+   screen. */
+.round { gap: var(--sp-2); }
 .question { margin-top: var(--sp-1, 0.25rem); }
 @media (max-width: 40rem) {
   .message { padding: var(--sp-2) var(--sp-3); }

@@ -74,7 +74,7 @@ export const headlineMinutes = (scenario) => Math.max(1, Math.round(estimateMinu
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
-const spell = (n) => WORDS[n] ?? String(n);
+export const spell = (n) => WORDS[n] ?? String(n);
 
 /** Smallest and largest headline across a set of scenarios. */
 export function minuteRange(list) {

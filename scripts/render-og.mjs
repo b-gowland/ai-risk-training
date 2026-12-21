@@ -25,9 +25,9 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'public', 'og.png');
 const WIDTH = 1200, HEIGHT = 630;
-// Captured as a 1920-wide desktop window (same 1.9:1 shape), then scaled
-// down: at 1200 wide the door tiles are cut off mid-sentence.
-const SCALE = 1.6;
+// Captured at its real size: the first quick case and both answers fit, and
+// the words stay readable in a small preview.
+const SCALE = 1;
 
 if (!existsSync(join(ROOT, 'dist', 'index.html'))) {
   console.error('No dist/. Run `npm run build` first.');
@@ -57,7 +57,7 @@ try {
   // that actually loaded, and for the homepage itself.
   const loaded = await page.evaluate(() => [...document.fonts]
     .filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-  const missing = ['Archivo Black', 'Archivo', 'Newsreader'].filter((f) => !loaded.includes(f));
+  const missing = ['Schibsted Grotesk', 'Atkinson Hyperlegible Next'].filter((f) => !loaded.includes(f));
   const isHome = await page.locator('a[href="#/scenario/home-voice-clone"], a[href*="/scenario/"]').count();
   if (!isHome) {
     console.error(`${url} did not serve the homepage. Not overwriting ${OUT}.`);
