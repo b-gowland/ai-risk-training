@@ -27,11 +27,13 @@ describe('analytics', () => {
     analytics.trackCardShared('s', 'good', 'copy');
     analytics.trackReplayChosen('s');
     analytics.trackCardsPrinted('all');
+    analytics.trackRoundStarted('a');
+    analytics.trackRoundFinished('a');
     const fired = window.plausible.mock.calls.map(c => c[0]);
     const src = readFileSync(resolve(process.cwd(), 'src/utils/analytics.js'), 'utf8');
     const goalBlock = src.slice(src.indexOf('GOAL SETUP'), src.indexOf('An event with no matching goal'));
     for (const name of fired) expect(goalBlock).toContain(`'${name}'`);
-    expect(new Set(fired).size).toBe(9);
+    expect(new Set(fired).size).toBe(11);
   });
 
   it('never throws when the Plausible script has not loaded', () => {
@@ -48,7 +50,7 @@ describe('analytics', () => {
     expect(Object.keys(analytics).sort()).toEqual([
       'trackCardShared', 'trackCardsPrinted', 'trackCommitmentSelected',
       'trackDebriefViewed', 'trackDecisionMade', 'trackPageview', 'trackRecallAnswered',
-      'trackReplayChosen', 'trackScenarioCompleted', 'trackScenarioStarted',
+      'trackReplayChosen', 'trackRoundFinished', 'trackRoundStarted', 'trackScenarioCompleted', 'trackScenarioStarted',
     ]);
   });
 });

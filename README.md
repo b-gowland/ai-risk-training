@@ -30,9 +30,10 @@ dated or legal fact, its primary source is shown at the end (`sources`).
 
 ## Scenarios
 
-Nine scenarios are live: three At Home and six At Work. Each one runs in four
+Eleven scenarios are live: five At Home and six At Work. Each one runs in four
 beats (Setup → Decide → Debrief → Close). They are registered in
-`src/scenarios/index.js`.
+`src/scenarios/index.js`. The home page opens on a quick round of five short
+cases (`src/round/cases.js`).
 
 - Schema reference: `src/scenarios/README.md`
 - How the app fits together: `ARCHITECTURE.md`

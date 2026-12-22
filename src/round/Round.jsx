@@ -1,13 +1,15 @@
 // One round of five quick cases, played in place on the home page (set A)
 // or on its own page (/round/a, /round/b). One tap gets a reaction, one more
 // brings the next case. At the end: two plain counts, the rule, and a way on.
-// Nothing is stored or sent. The answers live in this component only.
+// The answers live in this component only: never stored, never sent. Two
+// anonymous events say that a round was started and finished, and which set.
 
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ToneMark } from '../player/Decision.jsx';
 import { downloadReminder } from '../player/reminder.js';
 import { byId } from '../scenarios/index.js';
+import { trackRoundFinished, trackRoundStarted } from '../utils/analytics.js';
 import { ROUNDS, RULE, TITLE, resultWords, roundUrl, tally, toneOf } from './cases.js';
 import s from './Round.module.css';
 
@@ -32,8 +34,16 @@ export default function Round({ set = 'a', onList }) {
     if (!answer) el?.scrollIntoView?.({ block: 'start' });
   }, [at, answer, c]);
 
-  const pick = (choice) => { moved.current = true; setAnswers([...answers, choice]); };
-  const next = () => { moved.current = true; setAt(at + 1); };
+  const pick = (choice) => {
+    moved.current = true;
+    if (at === 0) trackRoundStarted(set);
+    setAnswers([...answers, choice]);
+  };
+  const next = () => {
+    moved.current = true;
+    if (at + 1 === total) trackRoundFinished(set);
+    setAt(at + 1);
+  };
 
   if (!c) return <End round={round} answers={answers} endRef={endRef} onList={onList} />;
 

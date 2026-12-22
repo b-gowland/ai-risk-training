@@ -11,7 +11,7 @@
 // Site settings → Goals → Add goal → Custom event, for each of:
 //   'Scenario Started', 'Decision Made', 'Recall Answered', 'Debrief Viewed',
 //   'Scenario Completed', 'Action Selected', 'Card Shared', 'Replay Chosen',
-//   'Cards Printed'
+//   'Cards Printed', 'Round Started', 'Round Finished'
 // An event with no matching goal is not shown in the dashboard.
 //
 // Props are anonymous and aggregate: scenario, node, choice quality, outcome
@@ -95,3 +95,11 @@ export const trackCommitmentSelected = (scenarioId, actId) =>
 // this is intent, and it is the demand signal for the printed format.
 export const trackCardsPrinted = (scope) =>
   safe(() => trackEvent('Cards Printed', { props: { scope } }));
+
+// The quick round. Started = the first of the five answered; finished = the
+// result reached. Only which set (a or b): never an answer or the counts.
+export const trackRoundStarted = (set) =>
+  safe(() => trackEvent('Round Started', { props: { set } }));
+
+export const trackRoundFinished = (set) =>
+  safe(() => trackEvent('Round Finished', { props: { set } }));
