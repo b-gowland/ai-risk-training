@@ -1,126 +1,71 @@
-/* GENERATED from design/tokens.json by design/build-tokens.mjs. Do not edit. */
+/* The look of the site: colours, type, corners and motion, in one place.
+   Edit it here (since Dec 2026; it used to be generated in another repo).
+
+   Plum ink on white, with big flat fields of colour. The top of the home page
+   changes colour with each quick question; stories are coral at home and yellow
+   at work. There is one light
+   look for everyone: it doesn't follow the device into dark mode. */
 :root {
   --ground: #ffffff;
   --sheet: #ffffff;
-  --sheet-2: #f5f5f3;
-  --ink: #14161a;
-  --ink-2: #3c4048;
-  --muted: #5d626b;
-  --rule: #dddfe2;
-  --rule-strong: #a7abb2;
-  --control: #80858d;
-  --action: #14161a;
-  --action-hover: #2c3038;
+  --sheet-2: #f5effa;
+  --ink: #2b0a3d;
+  --ink-2: #4d3560;
+  --muted: #5f4a70;
+  --rule: #e5dbec;
+  --rule-strong: #b9a6c6;
+  --control: #7d678d;
+  --action: #2b0a3d;
+  --action-hover: #4b1c66;
   --action-ink: #ffffff;
-  --focus: #2457d6;
-  --marker: #ffe14d;
-  --marker-ink: #14161a;
-  --chat-in: #eff0f2;
-  --chat-out: #e6eef9;
-  --band: #f5f5f3;
-  --lift: 0 1px 0 rgba(20, 22, 26, 0.06), 0 8px 24px -12px rgba(20, 22, 26, 0.25);
-  --lift-lg: 0 1px 0 rgba(20, 22, 26, 0.06), 0 14px 36px -18px rgba(20, 22, 26, 0.35);
-  --door-work: #1b4965;
-  --door-home: #9e3b24;
-  --door-on: #ffffff;
+  --focus: #1236a8;
+  --marker: #ffd84a;
+  --marker-ink: #2b0a3d;
+  --chat-in: #f1ecf5;
+  --chat-out: #dcefff;
+
+  /* Fields. Text on any of them is --ink. */
+  --pink: #ff9ec4;
+  --yellow: #ffd84a;
+  --blue: #7cc6ff;
+  --orange: #ffa564;
+  --green: #8fdc8b;
+  --sky: #bfe6f8;      /* About, Privacy, cards */
+  --home: #f58a70;
+  --work: #ffcf52;
+  --home-wash: #ffe7df;
+  --work-wash: #fff2cc;
+  --door-home: #a02d15;
+  --door-work: #744c00;
+
   --strong: #17663a;
-  --strong-bg: #e1f0e6;
-  --partial: #8a5300;
-  --partial-bg: #faeed4;
+  --strong-bg: #dcf5dd;
+  --partial: #7d4a00;
+  --partial-bg: #fff0cc;
   --risky: #b0261d;
-  --risky-bg: #fae3df;
+  --risky-bg: #ffe3df;
   --over: #3a48a6;
   --over-bg: #e5e8f9;
   --held: #4b5a72;
   --reported: #0d6b72;
-  --display: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --display: 'Gabarito', 'Trebuchet MS', Arial, sans-serif;
+  --body: 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --step--1: 0.8125rem;
+  --step--1: 0.9375rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
   --step-2: 1.625rem;
-  --step-3: clamp(1.9rem, 4vw, 2.5rem);
-  --step-4: clamp(2.3rem, 6vw, 3.6rem);
+  --step-3: clamp(1.9rem, 4vw, 2.6rem);
+  --step-4: clamp(2.5rem, 6.4vw, 5.25rem);
   --measure: 44rem;
-  --r: 3px;
+  --r: 14px;
+  --r-lg: 26px;
+  --lift: 0 10px 28px -18px rgba(43, 10, 61, 0.45);
+  --lift-lg: 0 16px 40px -22px rgba(43, 10, 61, 0.5);
   --t-fast: 120ms;
   --t-base: 200ms;
-  --t-slow: 320ms;
+  --t-slow: 450ms;
   --ease: cubic-bezier(.2,.7,.2,1);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ground: #121417;
-    --sheet: #1a1d21;
-    --sheet-2: #202328;
-    --ink: #ecebe7;
-    --ink-2: #c9c8c3;
-    --muted: #9c9fa6;
-    --rule: #2c3036;
-    --rule-strong: #454a52;
-    --control: #767b84;
-    --action: #ecebe7;
-    --action-hover: #ffffff;
-    --action-ink: #121417;
-    --focus: #7aa2ff;
-    --marker: #f2d43c;
-    --marker-ink: #14161a;
-    --chat-in: #24282e;
-    --chat-out: #1d3350;
-    --band: #16191c;
-    --lift: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
-    --lift-lg: 0 1px 0 rgba(0, 0, 0, 0.3), 0 14px 36px -18px rgba(0, 0, 0, 0.8);
-    --door-work: #8fbbdb;
-    --door-home: #ee9e86;
-    --door-on: #121417;
-    --strong: #6fd39a;
-    --strong-bg: #13301f;
-    --partial: #eab45a;
-    --partial-bg: #33260e;
-    --risky: #f2897f;
-    --risky-bg: #3a1916;
-    --over: #a3adf7;
-    --over-bg: #1f2548;
-    --held: #a5b2c6;
-    --reported: #5fc8cf;
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
-  --ground: #121417;
-  --sheet: #1a1d21;
-  --sheet-2: #202328;
-  --ink: #ecebe7;
-  --ink-2: #c9c8c3;
-  --muted: #9c9fa6;
-  --rule: #2c3036;
-  --rule-strong: #454a52;
-  --control: #767b84;
-  --action: #ecebe7;
-  --action-hover: #ffffff;
-  --action-ink: #121417;
-  --focus: #7aa2ff;
-  --marker: #f2d43c;
-  --marker-ink: #14161a;
-  --chat-in: #24282e;
-  --chat-out: #1d3350;
-  --band: #16191c;
-  --lift: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
-  --lift-lg: 0 1px 0 rgba(0, 0, 0, 0.3), 0 14px 36px -18px rgba(0, 0, 0, 0.8);
-  --door-work: #8fbbdb;
-  --door-home: #ee9e86;
-  --door-on: #121417;
-  --strong: #6fd39a;
-  --strong-bg: #13301f;
-  --partial: #eab45a;
-  --partial-bg: #33260e;
-  --risky: #f2897f;
-  --risky-bg: #3a1916;
-  --over: #a3adf7;
-  --over-bg: #1f2548;
-  --held: #a5b2c6;
-  --reported: #5fc8cf;
-  color-scheme: dark;
 }

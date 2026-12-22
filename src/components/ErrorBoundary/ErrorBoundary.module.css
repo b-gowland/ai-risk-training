@@ -1,76 +1,19 @@
-.wrap {
-  max-width: 480px;
-  margin: 80px auto 0;
-  text-align: center;
-  padding: 0 24px;
-  animation: fadeIn .4s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.icon {
-  font-size: 40px;
-  color: var(--c-text-secondary);
-  margin-bottom: 20px;
-  opacity: .4;
-}
-
-.heading {
-  font-family: var(--display);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--c-ink);
-  margin-bottom: 12px;
-}
-
-.body {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--c-text-secondary);
-  margin-bottom: 32px;
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
+.wrap { max-width: 34rem; margin: 5rem auto; padding: var(--sp-6); border-radius: var(--r-lg); background: var(--sky); }
+.icon { display: none; }
+.heading { font-size: var(--step-3); margin-bottom: var(--sp-3); }
+.body { margin-bottom: var(--sp-5); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
 .primaryBtn {
-  background: var(--c-ink);
-  color: var(--c-bg);
-  border: none;
-  border-radius: 6px;
-  padding: 12px 28px;
-  font-size: 15px;
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-5);
+  background: var(--action);
+  color: var(--action-ink);
+  border: 0;
+  border-radius: 18px;
   font-family: var(--display);
-  font-weight: 500;
-  cursor: pointer;
-  transition: opacity .2s;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
-.primaryBtn:hover { opacity: .85; }
-
-.secondaryLink {
-  font-size: 13px;
-  color: var(--c-text-secondary);
-  text-decoration: none;
-}
-.secondaryLink:hover { color: var(--c-ink); }
-
-.devError {
-  margin-top: 32px;
-  text-align: left;
-  font-size: 11px;
-  font-family: var(--mono);
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: 6px;
-  padding: 12px;
-  overflow: auto;
-  color: var(--c-text-secondary);
-  white-space: pre-wrap;
-}
+.primaryBtn:hover { background: var(--action-hover); }
+.secondaryLink { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.devError { margin-top: var(--sp-5); padding: var(--sp-3); background: #fff; border-radius: 8px; font-family: var(--mono); font-size: 0.8125rem; overflow: auto; white-space: pre-wrap; }

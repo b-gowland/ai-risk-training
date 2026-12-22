@@ -13,7 +13,7 @@ import { useState } from 'react';
 import s from './Player.module.css';
 
 // The picker is controlled by Decision, which also highlights each ticked
-// sign's place in the call (design sprint, 6 Dec 2026). Every item points at
+// sign's place in the call. Every item points at
 // the call, so ticking any of them highlights something: the highlight never
 // tells the player which ones are the real signs (scenario audit checks this).
 export function FlagPicker({ flags, picked, onToggle, onDone }) {

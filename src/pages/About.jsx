@@ -23,7 +23,7 @@ export default function About() {
   return (
     <main id="main-content" className={s.page} tabIndex={-1}>
       <div className={s.inner}>
-        <Link to="/" className={s.back}>← Back to the situations</Link>
+        <Link to="/" className={s.back}>Back to the stories</Link>
 
         <h1 className={s.h1}>Why this exists</h1>
 
@@ -70,8 +70,7 @@ export default function About() {
             every part was reviewed by a person.
           </p>
           <p className={s.p}>
-            The drawings of a kitchen bench and a work desk were made with an AI image tool. They
-            show no real people and set the scene only.
+            The drawings were made with AI. They show no real people and set the scene only.
           </p>
           <p className={s.note}>
             This is practice, not a certification.

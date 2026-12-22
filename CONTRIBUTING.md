@@ -28,4 +28,4 @@ Code in this repository is licensed under [Apache License 2.0](./LICENSE). Scena
 - Invented organisations and products must not belong to real ones; check ABN Lookup, trade mark registers and a web search. Web addresses and email domains are `.example`
 - Every scenario has a `question` (what someone would search, ending in `?`) that its `tell` answers. It is shown on the static page and in search data
 - Don't type times into pages: they come from `src/engine/timing.js`
-- CI runs `npm run lint`, `npm test`, `npm run route-audit`, `npm run audit`, `npm run test:scorm` and `npm run build` on every PR. Run them locally first
+- CI runs `npm run lint`, `npm test`, `npm run route-audit`, `npm run audit`, `npm run test:scorm` and `npm run build` on every PR, then two browser checks, `npm run route-walk` and `npm run site-check`. Run them locally first

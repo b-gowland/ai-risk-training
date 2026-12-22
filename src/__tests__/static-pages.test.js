@@ -249,7 +249,7 @@ describe('static pages (dist/, post-build)', () => {
   it('serves its own fonts, and no page asks Google for them', () => {
     // Google Fonts sent each visitor's IP address to Google (audit, 26 Nov).
     const css = read('fonts/fonts.css');
-    for (const f of ['Schibsted Grotesk', 'Atkinson Hyperlegible Next', 'IBM Plex Mono']) {
+    for (const f of ['Gabarito', 'Atkinson Hyperlegible Next', 'IBM Plex Mono']) {
       expect(css).toContain(`font-family: '${f}'`);
     }
     for (const [, file] of css.matchAll(/url\(([^)]+)\)/g)) {

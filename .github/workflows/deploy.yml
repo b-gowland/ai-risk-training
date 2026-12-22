@@ -56,14 +56,18 @@ jobs:
       - name: Study page builds
         run: npm run build:study
 
-  # Plays every choice of every scenario (about 70 routes, four sizes and both
-  # colour schemes) and runs axe plus focus, target-size, contrast and
-  # sideways-scroll checks on every screen. Added 15 Dec 2026 (design-skills
-  # trial, 6 Dec, recommendation 2). Playwright and axe-core are installed for
-  # this job only; they are not dependencies of the app.
-  route-walk:
+  # Two browser checks, side by side. route-walk plays every choice of every
+  # story; site-check covers every other page. Both check each screen on phones
+  # and laptops for accessibility, focus, tap size, contrast and layout.
+  # Playwright and axe-core are installed for this job only; they are not
+  # dependencies of the app.
+  browser:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [route-walk, site-check]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -76,18 +80,18 @@ jobs:
         run: |
           npm install --no-save playwright@1.66.0 axe-core@4.14.1
           npx playwright install --with-deps chromium
-      - name: Walk every route
+      - name: Check every screen
         run: |
           npx vite preview --port 4173 --strictPort &
           for i in $(seq 1 30); do curl -s http://localhost:4173/ >/dev/null && break; sleep 1; done
-          node scripts/route-walk.mjs http://localhost:4173/
+          node scripts/${{ matrix.check }}.mjs http://localhost:4173/
 
   # Deploys only on push to main (or manual dispatch), never from a PR, so
   # unreviewed branches cannot reach production. It rebuilds rather than
   # passing an artifact between jobs; the build takes seconds.
   deploy:
     if: github.event_name != 'pull_request'
-    needs: [build, route-walk]
+    needs: [build, browser]
     runs-on: ubuntu-latest
     environment:
       name: production

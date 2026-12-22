@@ -1,8 +1,5 @@
-// App: the shell. A plain service bar, the outlet, a quiet footer.
-// The bar is the "civic workbook" from the 6 Dec 2026 design sprint
-// (prototype D): the name on the left, the few things you can do on the
-// right, and nothing that competes with the page. During play the footer
-// shrinks to one line.
+// App: the shell. A bar in the page's own colour, the page, the footer.
+// During a story the footer shrinks to one line.
 
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import RouteFocus from './components/RouteFocus.jsx';
@@ -21,12 +18,14 @@ function skipToMain(e) {
   main.scrollIntoView();
 }
 
+// A message with a question in it.
 function Mark() {
   return (
-    <svg className={s.mark} width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="2" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
-      <path d="M6 8h10M6 12h10" stroke="currentColor" strokeWidth="2" />
-      <path d="M6 16h6" stroke="var(--marker)" strokeWidth="2.5" />
+    <svg className={s.mark} width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#2b0a3d" />
+      <path fill="#ffd84a" d="M10 6h12a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5l-6 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z" />
+      <path fill="none" stroke="#2b0a3d" strokeWidth="2.4" strokeLinecap="round" d="M13.2 12.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3.9-1.3 1.7" />
+      <circle cx="16" cy="19.6" r="1.5" fill="#2b0a3d" />
     </svg>
   );
 }
@@ -44,12 +43,9 @@ export default function App() {
         <div className={s.headInner}>
           <Link className={s.brand} to="/"><Mark />AI Risk Practice</Link>
           <nav className={s.headNav} aria-label="Site">
-            {playing
-              ? <Link className={s.barBtn} to="/">All situations</Link>
-              : <>
-                  <Link className={s.navLink} to="/cards">Printable cards</Link>
-                  <Link className={s.navLink} to="/about">About</Link>
-                </>}
+            <Link className={s.navLink} to="/" state={{ to: 'stories' }}>{playing ? 'All stories' : 'Stories'}</Link>
+            {!playing && <Link className={`${s.navLink} ${s.wideOnly}`} to="/cards">Printable cards</Link>}
+            {!playing && <Link className={s.navLink} to="/about">About</Link>}
             <TextSize className={s.sizeBtn} />
           </nav>
         </div>
@@ -66,10 +62,11 @@ export default function App() {
         <footer className={s.foot}>
           <div className={s.footInner}>
             <p className={s.footLine}>
-              Short situations where AI could go wrong. You decide, then see what follows.
+              Free practice for AI scams and AI mistakes. You decide, then see what happens.
               Based on real incidents and known risks.
             </p>
             <nav className={s.footNav} aria-label="More">
+              <Link to="/cards">Printable cards</Link>
               <Link to="/privacy">What we don&rsquo;t collect</Link>
               <a href="https://github.com/b-gowland/ai-risk-training" target="_blank" rel="noreferrer">Source code</a>
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Free to reuse (CC BY 4.0)</a>

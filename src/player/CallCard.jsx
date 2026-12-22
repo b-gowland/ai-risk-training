@@ -1,8 +1,6 @@
 // CallCard: the phone ringing, before the call is read.
 //
-// Chosen in the 6 Dec 2026 experience review (`experience.md` §4 item 3) and
-// built in Stage 1 (owner, 14 Dec): text only, because call audio is parked.
-// So the card offers "Read the call" and nothing plays. The ring is drawn
+// Text only: there is no call audio, so the card offers "Read the call" and nothing plays. The ring is drawn
 // rings that pulse, and they stand still under reduced motion.
 //
 // It shows what a real phone shows: the name saved in your contacts. That is

@@ -5,18 +5,21 @@
 // The first page load is left alone so the skip link stays the first Tab stop.
 
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 
 export default function RouteFocus() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  const how = useNavigationType();
   const lastPath = useRef(pathname);
 
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
+    // A followed link opens at the top. Going back keeps the reader's place.
+    if (how !== 'POP' && !state?.to) document.documentElement.scrollTop = 0;
     if (pathname.startsWith('/scenario/')) return;
     document.getElementById('main-content')?.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [pathname, state, how]);
 
   return null;
 }

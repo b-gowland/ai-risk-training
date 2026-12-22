@@ -1,0 +1,3 @@
+/* A story's picture, wherever it appears. */
+.scene { display: block; overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 3; }
+.scene svg { display: block; width: 100%; height: 100%; }

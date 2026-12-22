@@ -1,15 +1,6 @@
-/* ─────────────────────────────────────────────────────────────────────────
-   The player, in the "civic workbook" layout (design sprint, 6 Dec 2026,
-   prototype D) on the shared brand tokens (src/tokens.css).
-
-   - Sheets of paper with one strong top rule; no ornament.
-   - Evidence beside the question on wide screens, stacked on phones.
-   - Controls look like what they do: tick boxes toggle, plain buttons act.
-   - Tone (good, mixed, costly) is carried by colour AND line style, so it
-     reads without colour, and no word grades the player.
-   - The 960x600 LMS frame is a first-class viewport: the compact block at
-     the end keeps every control of a question screen in view.
-   ───────────────────────────────────────────────────────────────────────── */
+/* The story screens. White sheets on coral for home and yellow for work. Evidence sits beside the question on wide screens and above it on
+   phones. How a choice turned out is shown by colour, edge and shape together,
+   so it reads without colour. */
 
 .stage {
   max-width: var(--wide);
@@ -23,48 +14,40 @@
 
 .sheet {
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: var(--r);
-  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
 }
-.narrow { max-width: 44rem; margin-inline: auto; }
-/* The start screen's begin button stays on screen while the player reads
-   (cleanup after the live QA, 14 Dec 2026: on 8 of 9 start screens it sat
-   below the fold at 960x600, and on phones on all but one). Same pattern as
-   "Keep going" after a choice. */
+.narrow { max-width: 46rem; margin-inline: auto; }
+/* The begin button stays on screen while the player reads. */
 .beginBar {
   position: sticky;
   bottom: 0;
   z-index: 1;
-  margin-inline: calc(-1 * var(--sp-4));
-  margin-bottom: calc(-1 * var(--sp-4));
-  padding: var(--sp-3) var(--sp-4);
+  margin-inline: calc(-1 * var(--sp-6));
+  margin-bottom: calc(-1 * var(--sp-6));
+  padding: var(--sp-3) var(--sp-6) var(--sp-4);
   background: var(--sheet);
   border-top: 1px solid var(--rule);
-  border-radius: 0 0 var(--r) var(--r);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
 @media print { .beginBar { position: static; } }
-.sheet[data-door] { border-top-color: var(--door); }
-/* Start screen: the picture sits beside the title, so it costs almost no
-   height and the start button stays where it was. */
+
+/* Start screen: a strip of colour with the story's picture. */
+.setup { overflow: clip; }
 .setupHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--sp-4);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  align-items: center;
+  margin: calc(-1 * var(--sp-6)) calc(-1 * var(--sp-6)) var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+  background: var(--door-field);
 }
-.setupHead .title { margin-bottom: var(--sp-4); }
-.setupHead .setupArt { grid-column: 2; grid-row: 1; }
-.setupText { grid-column: 1; grid-row: 1; }
-.setupArt { width: clamp(5rem, 20vw, 9rem); aspect-ratio: 3 / 2; }
-/* Phones: a small picture, so the title keeps its width and the start
-   button stays in the first screen at 390x844. */
-@media (max-width: 30rem) {
-  .setupHead { display: flow-root; }
-  .setupArt { float: right; width: 4.5rem; margin: 0 0 var(--sp-2) var(--sp-3); }
-}
-.kicker.doorKicker { color: var(--door, var(--ink-2)); font-weight: 700; }
+.setupHead .title { margin: 0; }
+/* Sized in rem, so at the larger text sizes the picture drops under the title. */
+.setupText { flex: 1 1 11.5rem; min-width: 0; }
+.setupHead .setupArt { flex: 0 1 clamp(6.25rem, 32%, 15rem); }
+.kicker.doorKicker { color: var(--ink); font-weight: 700; }
 .medium { max-width: 52rem; margin-inline: auto; }
 
 .body { max-width: var(--measure); }
@@ -107,11 +90,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 52px;
   padding: var(--sp-2) var(--sp-5);
-  border-radius: var(--r);
-  font-family: var(--body);
-  font-size: 1rem;
+  border-radius: 18px;
+  font-family: var(--display);
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -126,7 +109,7 @@
 .secondary, .secondaryLink, .secondaryAsLink, .skip {
   background: var(--sheet);
   color: var(--ink);
-  border: 2px solid var(--control);
+  border: 2px solid var(--ink);
 }
 .secondary:hover, .secondaryLink:hover, .secondaryAsLink:hover, .skip:hover { border-color: var(--ink); background: var(--sheet-2); }
 .skip { margin-top: var(--sp-3); }
@@ -144,14 +127,13 @@
   gap: var(--sp-1) var(--sp-4);
   margin-bottom: var(--sp-4);
   padding-bottom: var(--sp-3);
-  border-bottom: 1px solid var(--rule);
 }
 .caseTitle { margin: 0; font-family: var(--display); font-weight: 700; flex: 1 1 auto; }
 .stepCount { margin: 0; color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .rail { display: flex; gap: 4px; }
-.tick { width: 22px; height: 6px; border-radius: 3px; background: var(--rule); }
-.tickDone { background: var(--ink-2); }
-.tickNow { background: var(--ink); outline: 2px solid var(--marker); outline-offset: 1px; }
+.tick { width: 28px; height: 8px; border-radius: 9px; background: #fff; }
+.tickDone, .tickNow { background: var(--ink); }
+.sheet .tick { background: var(--rule); }
 
 /* ── The workbench: evidence beside the question ─────────────── */
 
@@ -174,10 +156,8 @@
 
 .panel {
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: var(--r);
-  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
 }
 .single .panel { margin-top: var(--sp-4); }
 
@@ -193,19 +173,19 @@
   width: 100%;
   min-height: 52px;
   padding: var(--sp-3) var(--sp-4);
-  background: var(--sheet);
+  background: var(--door-wash, var(--sheet-2));
   color: var(--ink);
-  border: 2px solid var(--control);
-  border-left: 6px solid var(--ink);
-  border-radius: var(--r);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
   text-align: left;
-  font-family: var(--body);
-  font-size: 1.0625rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.35;
 }
-.option:hover { background: var(--sheet-2); border-color: var(--ink); }
-.optionChosen { background: var(--sheet-2); border-color: var(--ink); border-left-color: var(--marker); }
+/* Hovering only thickens the edge, so an answer never looks picked early. */
+@media (hover: hover) { .option:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
+.optionChosen, .optionChosen:hover { background: var(--ink); color: #fff; }
 
 /* ── Consequence (returned in place) ─────────────────────────── */
 
@@ -227,56 +207,50 @@
   line-height: 1.45;
   padding: var(--sp-3) var(--sp-4);
   border: 2px solid var(--rule-strong);
-  border-left: 6px solid var(--ink);
   border-radius: var(--r);
 }
 .consequenceBody > p { grid-column: 2; margin: 0; }
-/* Stage 1 QA (14 Dec 2026): the consequence, the warning signs and the
-   button rarely fit one screen (960x600, 1536x730 at 125%, phones). The
-   button stays pinned to the bottom of the screen while the player reads,
-   so neither the consequence nor the way on is ever out of sight. */
+/* The way on stays pinned to the bottom of the screen while the player
+   reads what happened. */
 .consequence .actions {
   position: sticky;
   bottom: 0;
   z-index: 1;
-  margin-inline: calc(-1 * var(--sp-4));
+  margin-inline: calc(-1 * var(--sp-5));
   margin-bottom: calc(-1 * var(--sp-5));
-  padding: var(--sp-3) var(--sp-4);
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
   background: var(--sheet);
   border-top: 1px solid var(--rule);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
 }
-/* O2, 14 Dec 2026: tint, edge and shape together, readable in dark mode. */
-.consequenceBody[data-tone='good'] { background: var(--strong-bg); border-color: var(--strong); border-left-style: solid; }
-.consequenceBody[data-tone='partial'] { background: var(--partial-bg); border-color: var(--partial); border-style: dashed; border-left-style: dashed; }
-.consequenceBody[data-tone='poor'] { background: var(--risky-bg); border-color: var(--risky); border-left: 8px double var(--risky); }
+/* Tint, edge and shape together. */
+.consequenceBody[data-tone='good'] { background: var(--strong-bg); border-color: var(--strong); }
+.consequenceBody[data-tone='partial'] { background: var(--partial-bg); border-color: var(--partial); border-style: dashed; }
+.consequenceBody[data-tone='poor'] { background: var(--risky-bg); border: 6px double var(--risky); }
 .toneMark { display: inline-flex; padding-top: 2px; }
 .consequenceBody[data-tone='good'] .toneMark { color: var(--strong); }
 .consequenceBody[data-tone='partial'] .toneMark { color: var(--partial); }
 .consequenceBody[data-tone='poor'] .toneMark { color: var(--risky); }
 
-/* ── The ringing call card (Stage 1, 14 Dec 2026) ────────────────
-   Looks like a phone's incoming-call screen: dark glass, the saved name
-   large, one button. Stays dark in both themes, like the artefacts,
-   because it copies a real phone. The rings stand still under reduced
-   motion (the global rule stops the animation). */
+/* ── The ringing call ─────────────────────────────────────────────
+   Drawn as a phone's incoming-call screen. The rings stand still when the
+   device asks for less motion. */
 
 .callCard {
   max-width: 22rem;
   margin: 0 auto var(--sp-4);
-  padding: var(--sp-5) var(--sp-4);
+  padding: var(--sp-6) var(--sp-4);
   display: grid;
   justify-items: center;
   gap: var(--sp-2);
   text-align: center;
-  background: #14161a;
-  color: #f4f4f2;
-  border-radius: 24px;
-  border: 1px solid #3a3e45;
-  /* The card is dark in both themes, so its focus ring is the light blue. Set as
-     --focus so every check that reads the variable sees the ring actually drawn. */
-  --focus: #7aa2ff;
+  background: #3b1454;
+  color: #ffffff;
+  border: 10px solid var(--ink);
+  border-radius: 2.4rem;
+  --focus: #ffd84a;
 }
-.callState { margin: 0; color: #c9ccd2; font-size: 0.9375rem; }
+.callState { margin: 0; color: #e8dcf2; font-size: 0.9375rem; }
 .callRings {
   position: relative;
   display: grid;
@@ -284,14 +258,14 @@
   width: 96px;
   height: 96px;
   margin: var(--sp-2) 0;
-  color: #f4f4f2;
+  color: #ffffff;
 }
 .callRings svg { position: relative; z-index: 1; }
 .callRings span {
   position: absolute;
   inset: 24px;
   border-radius: 50%;
-  border: 2px solid #8fbbdb;
+  border: 2px solid #ffd84a;
   animation: ring 1.8s var(--ease) infinite;
 }
 .callRings span:nth-child(2) { animation-delay: 0.6s; }
@@ -305,7 +279,7 @@
   .callRings span:nth-child(n + 2) { display: none; }
 }
 .callWho { font-size: var(--step-3); color: #ffffff; margin: 0; }
-.callLine { margin: 0; color: #c9ccd2; }
+.callLine { margin: 0; color: #e8dcf2; }
 .callRead {
   margin-top: var(--sp-4);
   min-height: 52px;
@@ -349,7 +323,7 @@
   display: grid;
   place-items: center;
   border: 2px solid var(--control);
-  border-radius: 3px;
+  border-radius: 6px;
   background: var(--sheet);
 }
 .box svg { display: none; }
@@ -368,8 +342,8 @@
   border-radius: var(--r);
   padding: var(--sp-3) var(--sp-4);
 }
-.revealSigns { border-top: 4px solid var(--ink); background: var(--sheet-2); }
-.revealNeutral { border-top: 4px dashed var(--control); }
+.revealSigns { border: 2px solid var(--ink); background: var(--sheet-2); }
+.revealNeutral { border: 2px dashed var(--control); }
 .flagHead { font-size: 1.0625rem; margin-bottom: var(--sp-2); }
 .flagReveal ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--sp-1); }
 .flagMine { color: var(--ink-2); font-size: 0.9375rem; }
@@ -377,7 +351,6 @@
   margin: var(--sp-3) 0 0;
   padding: var(--sp-3) var(--sp-4);
   background: var(--sheet-2);
-  border-left: 4px solid var(--ink);
   border-radius: var(--r);
 }
 
@@ -407,15 +380,15 @@
 .sources { margin: var(--sp-4) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.875rem; }
 .sources a { color: var(--ink-2); }
 .closeSection { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
-.sectionHead { font-size: var(--step-1); margin-bottom: var(--sp-4); }
+.sectionHead { font-size: 1.375rem; line-height: 1.2; margin-bottom: var(--sp-4); }
 
 .tellBlock { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
 .card {
   page: tellcard;
   max-width: 30rem;
   background: var(--sheet);
-  border: 2px solid var(--ink);
-  border-radius: var(--r);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-lg);
   overflow: hidden;
   break-inside: avoid;
 }
@@ -425,17 +398,14 @@
   justify-content: space-between;
   gap: var(--sp-1) var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  background: #14161a;
+  background: var(--ink);
   color: #ffffff;
-  border-bottom: 3px solid var(--marker);
   font-size: 0.9375rem;
   font-weight: 700;
 }
 .cardHead span:last-child { font-weight: 400; }
 .tell {
   margin: var(--sp-4);
-  padding-left: var(--sp-4);
-  border-left: 4px solid var(--ink);
   font-family: var(--display);
   font-size: var(--step-1);
   font-weight: 700;
@@ -459,19 +429,17 @@
   align-items: center;
   gap: var(--sp-3);
   min-height: 56px;
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--sheet);
-  border: 1px solid var(--control);
-  border-left: 5px solid var(--door, var(--ink));
-  border-radius: var(--r);
+  padding: var(--sp-3);
+  background: var(--door-field);
+  border-radius: 18px;
   color: var(--ink);
   text-decoration: none;
 }
 .nextText { display: grid; gap: 2px; }
-.nextRow:hover { background: var(--sheet-2); }
 .nextRow:hover .nextLine { text-decoration: underline; }
 
-.nextDoor { color: var(--door, var(--ink-2)); font-size: 0.9375rem; font-weight: 700; }
+.nextTile { flex: none; width: 7rem; }
+.nextDoor { color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
 .nextLine { font-weight: 600; }
 .allLink { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); }
 .closeFoot { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
@@ -483,25 +451,26 @@
   margin: var(--sp-6) auto;
   padding: var(--sp-5);
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: var(--r);
 }
 .missingLinks { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
 .missingLinks a { display: inline-flex; align-items: center; min-height: var(--target); }
 
 @media (max-width: 30rem) {
   .stage { padding: var(--sp-3) var(--sp-3) var(--sp-6); }
-  .sheet, .panel { padding: var(--sp-4); }
+  .sheet, .panel { padding: var(--sp-4); border-radius: 20px; }
+  .setupHead { margin: calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) var(--sp-4); padding: var(--sp-4); }
+  .beginBar { margin-inline: calc(-1 * var(--sp-4)); margin-bottom: calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); border-radius: 0 0 20px 20px; }
+  .consequence .actions { margin-inline: calc(-1 * var(--sp-4)); margin-bottom: calc(-1 * var(--sp-4)); padding: var(--sp-3) var(--sp-4); border-radius: 0 0 20px 20px; }
 }
 
-/* ── The LMS frame and other short landscape screens ─────────────
+/* ── Short windows, such as a learning platform's frame ──────────
    Last in the file so it wins over the rules above. Every control of a
    question screen stays in view at 960x600. */
 @media (min-width: 700px) and (max-height: 700px) {
   .stage { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
   .stepBar { margin-bottom: var(--sp-3); padding-bottom: var(--sp-2); }
-  .panel { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  .panel { padding: var(--sp-4); }
+  .consequence .actions { margin-inline: calc(-1 * var(--sp-4)); margin-bottom: calc(-1 * var(--sp-4)); padding: var(--sp-2) var(--sp-4) var(--sp-3); }
   .prompt { font-size: var(--step-1); margin-bottom: var(--sp-3); }
   .options { gap: var(--sp-2); }
   .option { min-height: 46px; padding: var(--sp-2) var(--sp-3); font-size: 1rem; }
@@ -510,7 +479,8 @@
   .flagHint, .flagHintOn { margin-top: var(--sp-2); }
   .flags .actions { margin-top: var(--sp-2); }
   .primary, .secondary { min-height: 44px; padding: var(--sp-1) var(--sp-4); }
-  .sheet { padding: var(--sp-4); }
+  .setupHead { padding-block: var(--sp-3); }
+  .setupHead .setupArt { flex-basis: clamp(6.25rem, 32%, 9rem); }
   .title { font-size: var(--step-2); }
 }
 
@@ -525,9 +495,9 @@
   .body > :not(.tellBlock),
   .tellBlock > :not(.card) { display: none !important; }
   .tellBlock { margin: 0; padding: 0; border: 0; }
-  .card { max-width: none; border: 1.5pt solid #14161a; }
+  .card { max-width: none; border: 1.5pt solid #2b0a3d; }
   .cardHead {
-    background: #14161a !important;
+    background: #2b0a3d !important;
     color: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -535,3 +505,9 @@
   .tell { font-size: 13pt; color: #000; }
   .cardFoot { font-size: 8.5pt; }
 }
+
+/* What happened lands, then its mark. The same movement as on the home page. */
+.option:active, .primary:active, .secondary:active { transform: scale(0.985); }
+.consequenceBody { animation: land 0.4s var(--ease) both; }
+@keyframes land { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .consequenceBody { animation: none; } }

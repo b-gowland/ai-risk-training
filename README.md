@@ -1,6 +1,6 @@
 # ai-risk-training
 
-Interactive scenario-based AI risk training.
+**Would you act on this?** Free practice for AI scams and AI mistakes. No sign-up.
 
 **Live:** https://app.airiskpractice.org/
 
@@ -8,11 +8,12 @@ Interactive scenario-based AI risk training.
 
 ## What it is
 
-One training app with two doors. **At home** covers personal AI risk: scams,
-chatbot harm, deepfakes, data exposure. **At work** covers AI risk in a job.
-The same person can use both.
+The site opens on a phone with a message on it. Five quick questions: some are
+traps and some are fine, and you pick what you'd do. Then there are eleven
+short stories. **At home** covers scams, chatbot harm, deepfakes and personal
+information. **At work** covers AI risk in a job. Your choices change how each
+one ends.
 
-You're dropped into a situation. You decide, then see what follows.
 Nothing is scored and there's no login. Anonymous, aggregate usage is recorded
 so the project can see what gets played. Nothing personal is stored.
 
@@ -32,8 +33,8 @@ dated or legal fact, its primary source is shown at the end (`sources`).
 
 Eleven scenarios are live: five At Home and six At Work. Each one runs in four
 beats (Setup → Decide → Debrief → Close). They are registered in
-`src/scenarios/index.js`. The home page opens on a quick round of five short
-cases (`src/round/cases.js`).
+`src/scenarios/index.js`. The home page opens on five quick questions
+(`src/round/cases.js`).
 
 - Schema reference: `src/scenarios/README.md`
 - How the app fits together: `ARCHITECTURE.md`

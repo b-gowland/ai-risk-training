@@ -22,7 +22,8 @@
     "build:study": "vite build --config vite.study.config.js",
     "writing": "node scripts/writing-audit.mjs",
     "share-cards": "node scripts/render-share-cards.mjs",
-    "route-walk": "node scripts/route-walk.mjs"
+    "route-walk": "node scripts/route-walk.mjs",
+    "site-check": "node scripts/site-check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

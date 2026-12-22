@@ -243,7 +243,7 @@ function FacilitatorSheet() {
         answer. The cards carry it.
       </p>
       <ol className={s.steps}>
-        <li><b>Deal the deck in order.</b> Cards 4, 5 and 7 have an orange band. Put those face down in a pile beside you.</li>
+        <li><b>Deal the deck in order.</b> Cards 4, 5 and 7 have an orange band at the top that says when to turn them over. Put those face down in a pile beside you.</li>
         <li><b>Read cards 1 and 2 aloud</b>, or pass them round. Let people look at the evidence properly; most of the discussion lives there.</li>
         <li><b>Card 3: everyone chooses privately.</b> Count to three and hold up fingers for A, B, C or D. Deciding before talking stops the loudest person setting the answer.</li>
         <li><b>Talk before you turn anything over.</b> Why did people pick differently? What would change their mind?</li>
@@ -306,21 +306,26 @@ export default function Cards() {
 
   useLayoutEffect(() => { fit(); }, [fit, current, all]);
 
+  // Refit whenever a card's box or its words change size after that, whatever
+  // the cause: a typeface arriving late, the window, the print layout. The
+  // same sizes always give the same fit, so this settles after one pass.
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !deckRef.current) return undefined;
+    let frame;
+    const watch = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); });
+    deckRef.current.querySelectorAll(`.${s.body}, .${s.inner}`).forEach((el) => watch.observe(el));
+    return () => { cancelAnimationFrame(frame); watch.disconnect(); };
+  }, [fit, current, all]);
+
   useEffect(() => {
     document.body.classList.add(s.printScope);
-    let t;
-    const onResize = () => { clearTimeout(t); t = setTimeout(fit, 150); };
-    window.addEventListener('resize', onResize);
-    document.fonts?.ready?.then(fit);
     const after = () => setAll(false);
     window.addEventListener('afterprint', after);
     return () => {
       document.body.classList.remove(s.printScope);
-      window.removeEventListener('resize', onResize);
       window.removeEventListener('afterprint', after);
-      clearTimeout(t);
     };
-  }, [fit]);
+  }, []);
 
   const printOne = () => { trackCardsPrinted(current); window.print(); };
   const printAll = () => {
@@ -335,10 +340,10 @@ export default function Cards() {
   return (
     <main id="main-content" className={`${a.page} ${s.page}`} tabIndex={-1}>
       <div className={`${a.inner} ${s.intro} ${s.screenOnly}`}>
-        <Link to="/" className={a.back}>← Back to the situations</Link>
+        <Link to="/" className={a.back}>Back to the stories</Link>
         <h1 className={a.h1}>Discussion cards</h1>
         <p className={a.lede}>
-          Every situation also comes as eight printable cards, for a table of three to six people
+          Every story also comes as eight printable cards, for a table of three to six people
           at work, in a class or at a community session. The group reads the situation, looks at
           the evidence, and everyone makes the call privately before anyone argues. Then the
           face-down cards come over.

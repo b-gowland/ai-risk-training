@@ -15,8 +15,8 @@ paths; the static pages and existing links depend on it, so it stays.
 
 | Route | Renders |
 |---|---|
-| `/` | `Homepage` — the first round of five quick cases, then every scenario by door |
-| `/round/:set` | `RoundPage` — one round (`a` or `b`) on its own, for shared links and the reminder. Cases and rules for writing them: `src/round/cases.js`. Answers are never stored or sent; two anonymous events count rounds started and finished |
+| `/` | `Homepage` — five quick questions on the phone (`src/round/`), then every story in two lists, at home and at work |
+| `/round/:set` | `RoundPage` — the same home page with set `a` or `b` on the phone, for shared links and the reminder. Cases and rules for writing them: `src/round/cases.js`. Answers are never stored or sent; two anonymous events count rounds started and finished |
 | `/scenario/:id` | `ScenarioPlayer` |
 | `/cards` | `Cards` — printable discussion cards |
 | `/about`, `/privacy` | Static pages |
@@ -76,8 +76,6 @@ closed; an unknown type throws in development.
 the only scenarios in the repo. The pre-rebuild scenarios were deleted in
 October 2026; they are in git history before that if ever needed.
 
-`FEATURED_PAIR` fixes the two scenarios shown first on the homepage.
-
 ## Analytics
 
 `src/utils/analytics.js` sends anonymous custom events through the Plausible
@@ -134,12 +132,13 @@ site.
 | `npm run lint` | ESLint |
 | `npm run test:scorm` | SCORM adapter call sequence against a mock LMS |
 
-All of these run in CI. Not in CI, run by hand:
+All of these run in CI, and so do `route-walk` and `site-check` below, which need Playwright and axe-core (see the script headers). The deploy waits for all of them. `og`, `share-cards` and `review-pack` are run by hand:
 
 | Command | What it does |
 |---|---|
 | `npm run og` | Regenerates `public/og.png`, the homepage share image, as a screenshot of the built homepage (needs Playwright; see the script header) |
-| `npm run route-walk` | Plays every choice of every scenario in a browser (about 70 routes, four screen sizes and both colour schemes) and checks every screen: axe, focus after each key press, 44 px targets, focus-ring contrast, sideways scroll, decision buttons in view at 960×600, page errors, and that each route reaches its own ending. Run it before a release and after any change to the player or a scenario's screens (needs Playwright and axe-core; see the script header) |
+| `npm run route-walk` | Plays every choice of every story in a browser (about 90 routes) by keyboard, on a small phone, a phone asking for dark mode, a phone at the largest text size, a learning platform's frame and a laptop, and checks every screen |
+| `npm run site-check` | Checks everything outside the stories: every page at six set-ups, both sets of five questions, every way between pages, links, share previews, printing, outside requests and page weight |
 | `npm run review-pack` | Builds `review-pack/` for an outside reviewer: text, joins, reports, and with `-- --shots` screenshots. Send it with [`docs/REVIEW_PROMPT.md`](docs/REVIEW_PROMPT.md) |
 
 ## Route-aware text
@@ -178,13 +177,31 @@ and Plausible; no page has an inline script (Plausible's queue stub is
 would go in `public/_headers` now, and is left off so the scenarios can be
 embedded by others.
 
-## Pictures
+## The look
 
-`public/art/` holds the two door pictures (home and work) at 600 and 900 px
-wide, plus a small tile for each, as WebP. They appear on the home page, the
-start screen and in lists, never beside a decision, a transcript or an
-outcome, and the About page credits them as AI-made. A test keeps each under
-100 kB and all of them under 260 kB.
+The whole look is in `src/tokens.css`: colours, type, corners, motion. Three
+other files repeat a few of its values because they can't import it: the static
+pages (`scripts/build-static-pages.mjs`), the share cards
+(`scripts/render-share-cards.mjs`) and `public/404.html`. Change them together.
+
+- One light look for everyone. It doesn't follow the device into dark mode.
+- The home page is a phone with a message on it. `useField` sets the colour the
+  page sits on, and the header takes the same colour.
+- `src/round/Message.jsx` draws each question as what it is: a voice message, a
+  call, a text, an email, an AI chat or AI notes.
+- Hovering never fills an answer, because a resting pointer would make it look
+  already picked.
+- Motion happens when something arrives or is answered, and stops when the
+  device asks for less motion.
+
+## Drawings
+
+`src/scenes/scenes.js` holds one small SVG drawing per story. The same drawing
+is in the home page list, on the start screen, in "Try another", on the static
+page and in the share picture. Never beside a decision or an outcome, where it
+could hint at the answer. People have no faces, and the About page says the
+drawings were made with AI. After changing one, or the look, run `npm run og`
+and `npm run share-cards`.
 
 ## SCORM
 

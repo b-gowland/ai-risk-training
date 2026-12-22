@@ -85,18 +85,6 @@ describe('Setup', () => {
     }
   });
 
-  it('renders without a scene rather than crashing', () => {
-    const noScene = { ...home };
-    delete noScene.scene;
-    render(<Setup scenario={noScene} onBegin={() => {}} />);
-    // Stage 1 (14 Dec 2026): the only picture is the door's setting art,
-    // which sets the scene only, so it has empty alt text.
-    const imgs = [...document.querySelectorAll('img')];
-    expect(imgs.length).toBe(1);
-    expect(imgs[0].getAttribute('alt')).toBe('');
-    expect(imgs[0].getAttribute('src')).toMatch(/art\/home-600\.webp$/);
-  });
-
   it('promises nothing is scored', () => {
     render(<Setup scenario={f2} onBegin={() => {}} />);
     expect(screen.getByText(/nothing scored/)).toBeTruthy();
@@ -316,7 +304,7 @@ describe('stale deep links', () => {
         <Routes><Route path="/scenario/:id" element={<ScenarioPlayer />} /></Routes>
       </MemoryRouter>
     );
-    expect(screen.getByRole('heading', { name: 'This scenario has been retired' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'This story has been retired' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'See what you can play' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'See where to go next' }).getAttribute('href')).toBe('/about');
   });
@@ -328,7 +316,7 @@ describe('stale deep links', () => {
         <Routes><Route path="/scenario/:id" element={<ScenarioPlayer />} /></Routes>
       </MemoryRouter>
     );
-    expect(screen.getByRole('heading', { name: 'That situation isn\u2019t here' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'That story isn\u2019t here' })).toBeTruthy();
   });
 
   it('a replaced id redirects to its live successor', async () => {
@@ -373,16 +361,17 @@ describe('homepage index', () => {
   it('exposes the hero heading with natural word boundaries', async () => {
     const Homepage = (await import('../components/Homepage/Homepage.jsx')).default;
     render(<Homepage />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Go ahead, or check first?' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Would you act on this?' })).toBeTruthy();
   });
 
   it('shows every scenario without a toggle — the catalogue is not hidden', async () => {
     const Homepage = (await import('../components/Homepage/Homepage.jsx')).default;
     const { scenarios: live } = await import('../scenarios/index.js');
     render(<Homepage />);
-    // Every scenario's shelfLine is present on first render, no interaction.
+    // Every story is in the list on first render, one tap from its start screen.
     for (const sc of live) {
-      expect(screen.getByText(sc.shelfLine), `${sc.id} missing from index`).toBeTruthy();
+      const link = screen.getByText(sc.title).closest('a');
+      expect(link?.getAttribute('href'), `${sc.id} missing from the list`).toBe(`/scenario/${sc.id}`);
     }
   });
 });

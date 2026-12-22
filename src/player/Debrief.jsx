@@ -5,7 +5,7 @@
 // argues for one idea per screen during instruction, not for stretching an
 // ending across five taps after the decisions are over.
 //
-// Design sprint, 6 Dec 2026: the outcome sits in a panel whose edge carries
+// The outcome sits in a panel whose edge carries
 // its tone (good, mixed, costly) in colour and line style together, so it
 // reads without colour. No word grades the player: the score is never shown.
 

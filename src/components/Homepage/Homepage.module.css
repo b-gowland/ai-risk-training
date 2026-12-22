@@ -1,120 +1,53 @@
-.page {
+.page { width: 100%; }
+
+/* The phone. */
+.hero { background: var(--field, var(--pink)); transition: background-color var(--t-slow); overflow: hidden; }
+.heroIn {
   max-width: var(--wide);
-  width: 100%;
   margin: 0 auto;
-  padding: var(--sp-5) var(--sp-4) var(--sp-7);
-}
-
-.hero {
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ink);
-  border-radius: var(--r);
-  padding: var(--sp-5) var(--sp-5) var(--sp-5);
-  margin-bottom: var(--sp-6);
-}
-.headline { font-size: var(--step-4); margin-bottom: var(--sp-1, 0.25rem); }
-.intro { color: var(--ink-2); margin: 0 0 var(--sp-3); }
-.lede { font-size: var(--step-1); color: var(--ink-2); max-width: 40em; margin-bottom: var(--sp-2); line-height: 1.5; }
-.facts { color: var(--muted); margin-bottom: var(--sp-5); }
-
-.featured { display: grid; gap: var(--sp-4); }
-@media (min-width: 760px) { .featured { grid-template-columns: 1fr 1fr; } }
-
-.feature {
-  display: flex;
-  flex-direction: column;
-  background: var(--sheet-2);
-  border: 1px solid var(--rule);
-  border-left: 5px solid var(--door, var(--ink));
-  border-radius: var(--r);
-  padding: var(--sp-4) var(--sp-4) var(--sp-5);
-}
-/* The picture sits beside the title, not above it, so the start button
-   stays in the first screen (checked at 960x600 and 1536x730 at 125%). */
-.featureTop {
+  padding: var(--sp-3) var(--sp-5) 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--sp-3) var(--sp-4);
-  align-items: center;
-  margin-bottom: var(--sp-2);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 25rem);
+  gap: var(--sp-7);
+  align-items: start;
 }
-.featureArt { width: clamp(6rem, 24vw, 9rem); aspect-ratio: 3 / 2; }
-.kicker { margin: 0 0 var(--sp-2); color: var(--door, var(--ink-2)); font-weight: 700; }
-.featureTitle { font-size: var(--step-2); margin: 0; }
-.featureHook { font-size: var(--step-0); margin-bottom: var(--sp-4); max-width: 38em; }
-.featureFoot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
-.start {
+/* Pinned by its top, so the headline stays put when the phone grows. */
+.words { padding: clamp(3rem, 14vh, 8.5rem) 0 var(--sp-6); }
+.headline { font-size: var(--step-4); font-weight: 900; line-height: 0.96; letter-spacing: -0.03em; margin-bottom: var(--sp-5); }
+.lede { font-size: 1.3125rem; line-height: 1.45; max-width: 27em; margin-bottom: var(--sp-4); }
+.facts { font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .heroIn { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: 0 var(--sp-4); justify-items: center; }
+  .words { padding: 0; justify-self: stretch; }
+  .headline { font-size: 2.375rem; margin-bottom: var(--sp-2); }
+  .lede { font-size: 1rem; line-height: 1.4; margin-bottom: var(--sp-1); max-width: none; }
+  .facts { font-size: 1rem; margin: 0; }
+}
+@media (min-width: 52.01rem) and (max-height: 760px) {
+  .heroIn { padding-top: 0; }
+  .headline { font-size: clamp(2.5rem, 5.4vw, 4.25rem); margin-bottom: var(--sp-4); }
+  .lede { font-size: 1.125rem; }
+}
+
+/* More to use. */
+.more { background: var(--sheet); }
+.moreIn { max-width: var(--wide); margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.moreIn > div { padding: 0 var(--sp-4); }
+.moreIn p { max-width: 30em; font-size: 1.125rem; }
+.moreTitle { font-size: var(--step-2); margin-bottom: var(--sp-2); }
+.moreLink {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 var(--sp-5);
-  background: var(--action);
-  color: var(--action-ink);
-  border: 2px solid var(--action);
-  border-radius: var(--r);
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-5);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  font-family: var(--display);
   font-weight: 700;
+  font-size: 1.125rem;
   text-decoration: none;
 }
-.start:hover { background: var(--action-hover); color: var(--action-ink); }
-.muted { color: var(--muted); font-size: 0.9375rem; }
-
-.index { margin-top: var(--sp-5); }
-.indexTitle { font-size: var(--step-2); margin-bottom: var(--sp-1); }
-.indexSub { color: var(--ink-2); margin-bottom: var(--sp-4); }
-
-.directory { display: grid; gap: var(--sp-5); }
-@media (min-width: 760px) { .directory { grid-template-columns: 1fr 1fr; align-items: start; } }
-
-.group {
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: var(--r);
-  padding: var(--sp-4) var(--sp-4) var(--sp-2);
-}
-.groupTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font-size: var(--step-1);
-  padding-bottom: var(--sp-2);
-  border-bottom: 3px solid var(--door, var(--ink));
-}
-.rows { list-style: none; margin: 0; padding: 0; }
-.rows li + li { border-top: 1px solid var(--rule); }
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px var(--sp-3);
-  align-items: baseline;
-  min-height: 56px;
-  padding: var(--sp-3) var(--sp-1);
-  color: var(--ink);
-  text-decoration: none;
-}
-.row:hover { background: var(--sheet-2); }
-.row:hover .rowTitle { text-decoration: underline; }
-.rowTitle { font-weight: 700; }
-.rowTime { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rowLine { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; }
-
-.cards {
-  display: block;
-  margin-top: var(--sp-5);
-  padding: var(--sp-4);
-  background: var(--sheet-2);
-  border: 1px solid var(--control);
-  border-left: 5px solid var(--ink);
-  border-radius: var(--r);
-  color: var(--ink);
-  text-decoration: none;
-}
-.cards:hover .cardsTitle { text-decoration: underline; }
-.cardsTitle { display: block; font-family: var(--display); font-weight: 700; font-size: var(--step-1); margin-bottom: var(--sp-1); }
-.cardsLine { display: block; color: var(--ink-2); }
-
-@media (max-width: 30rem) {
-  .page { padding: var(--sp-3) var(--sp-3) var(--sp-6); }
-  .hero { padding: var(--sp-4); }
-}
+.moreLink:hover { background: var(--sheet-2); }
+@media (max-width: 52rem) { .moreIn { grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-4); gap: var(--sp-6); } .moreIn > div { padding: 0; } }

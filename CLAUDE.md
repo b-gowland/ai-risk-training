@@ -16,7 +16,9 @@ live in the owner's private working repo, never here (decided 28 Nov and
 
 Run what CI runs: `npm run lint`, `npm test`, `npm run route-audit`,
 `npm run audit`, `npm run test:scorm`, `npm run build`. After any change to
-scenario branches or endings, also read `npm run joins`.
+scenario branches or endings, also read `npm run joins`. After any change to
+how a page looks or behaves, run `npm run site-check` and `npm run route-walk`
+and look at the screens yourself, on a phone size first.
 
 ## Rules that are easy to break
 
@@ -30,6 +32,9 @@ scenario branches or endings, also read `npm run joins`.
 - **Endings and joins:** a screen or ending reached from several choices may
   only claim what every one of those routes did. Use `{ when }` / `{ unless }`
   paragraphs (`resolveParas`), never text written for one route.
+- **The look:** one light look, set in `src/tokens.css`, phone first. See "The
+  look" and "Drawings" in `ARCHITECTURE.md`. Older descriptions of the look, in
+  git history or anywhere else, don't apply.
 - **Option order and length:** the best option must not be findable by its
   position or by being the longest. Tests enforce both.
 - **Times:** never type a time into a page. They come from

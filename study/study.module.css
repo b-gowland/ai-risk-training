@@ -1,5 +1,5 @@
 /* Study page layout. Colours, type and spacing come from the app's tokens in
-   src/index.css; nothing here sets a colour of its own. */
+   src/tokens.css; nothing here sets a colour of its own. */
 .wrap { max-width: 44rem; margin: 0 auto; padding: var(--sp-4) var(--sp-4) var(--sp-6); }
 /* The scenario uses the app's full width, so the call sits beside the question
    as it does in the app (the player switches layout on the window width). */
@@ -13,15 +13,15 @@
 .fieldset { border: 0; padding: 0; margin: var(--sp-4) 0; }
 .legend { display: block; font-family: var(--display); font-weight: 600; margin-bottom: var(--sp-2); }
 .option { display: flex; gap: var(--sp-2); align-items: flex-start; min-height: 44px; padding: var(--sp-2);
-  border: 1px solid var(--control); border-radius: 4px; margin-bottom: var(--sp-2); cursor: pointer;
+  border: 1px solid var(--control); border-radius: var(--r); margin-bottom: var(--sp-2); cursor: pointer;
   font-size: var(--step-0); line-height: 1.4; }
 .option input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; flex: none; }
 .agree { display: flex; gap: var(--sp-2); align-items: flex-start; margin: var(--sp-4) 0; font-weight: 600; }
 .agree input { width: 1.25rem; height: 1.25rem; flex: none; margin-top: 0.15rem; }
 .textLabel { display: block; margin: var(--sp-4) 0; }
 .textLabel textarea { width: 100%; font: inherit; font-size: var(--step-0); padding: var(--sp-2);
-  border: 1px solid var(--control); border-radius: 4px; }
+  border: 1px solid var(--control); border-radius: var(--r); }
 .optional { font-weight: 400; color: var(--ink-2); }
 .note { color: var(--ink-2); }
-.reveal { border-left: 3px solid var(--ink); padding-left: var(--sp-3); margin: var(--sp-4) 0; }
+.reveal { background: var(--sheet-2); border-radius: var(--r); padding: var(--sp-4); margin: var(--sp-4) 0; }
 .pre { white-space: pre-wrap; font-size: 0.8125rem; background: var(--sheet-2); padding: var(--sp-3); overflow-x: auto; }
