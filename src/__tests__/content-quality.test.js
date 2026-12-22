@@ -130,7 +130,7 @@ describe('times shown to players are worked out from the content', () => {
 });
 
 // Player feedback, 23 Dec 2026: "What settles it?" and "What settles nothing
-// either way" kept coming up and didn't make sense. Say what the check tells you.
+// either way" didn't say what was being settled, or why. Name the question.
 describe('plain wording', () => {
   it('never says something "settles it" or "settles nothing"', () => {
     for (const s of scenarios) {

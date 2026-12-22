@@ -41,7 +41,7 @@ export const scenario = {
   // what it is to be someone's child is what makes a screen read as coursework.
   standing: null,
   authority: `You can move money from your phone, make a call, or wait a minute before you act. You cannot see her.`,
-  ending: `You find out who was on the call, the half-minute check that would have told you, and who the scammers might call next.`,
+  ending: `You find out who was on the call, how you could have checked in half a minute, and who the scammers might call next.`,
 
   begin: `Answer it`,
 
@@ -77,7 +77,7 @@ export const scenario = {
       // the call (line numbers from 0, or `source` / `note`), so ticking it
       // highlights that line; every item has one (same feedback, 6 Dec 2026). The reveal splits the
       // warning signs, which are about what is asked, from the details that
-      // don't help you decide, which are about how real it feels. Caller ID can be
+      // don't prove it's her, which are about how real it feels. Caller ID can be
       // faked and a cloned voice can't be told apart by ear.
       flags: {
         prompt: `Before you answer, tap anything in that call that makes you pause.`,
@@ -90,7 +90,7 @@ export const scenario = {
           { id: `account`, label: `Money to an account she'll text you`, matters: true, at: [7] },
         ],
         signsHead: `The warning signs`,
-        neutralHead: `What doesn't help you decide`,
+        neutralHead: `These don't prove it's Mum`,
         note: `The signs are about what you're asked to do. How real it feels can be faked: a scammer can copy a voice, and can make any number show up on your screen. Ringing back on the number you have works whether it's her or not.`,
       },
       decision: {

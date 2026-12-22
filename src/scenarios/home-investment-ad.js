@@ -40,7 +40,7 @@ export const scenario = {
 
   standing: null,
   authority: `You can click, search, look the company up, or scroll past. You can't tell from the video whether Bev ever said any of it.`,
-  ending: `You find out who was behind the ad, the five-minute check that would have told you, and who else in your family saw it.`,
+  ending: `You find out who was behind the ad, how you could have checked in five minutes, and who else in your family saw it.`,
 
   begin: `Read the captions`,
 
@@ -78,7 +78,7 @@ export const scenario = {
           { id: `call`, label: `Leave your number and they'll call you`, matters: true, at: [5, `note`] },
         ],
         signsHead: `The warning signs`,
-        neutralHead: `What doesn't help you decide`,
+        neutralHead: `These don't prove the offer is real`,
         note: `The signs are about what's offered and how. How real it looks can be faked: a video of a well-known face can be made with AI. Looking the company up yourself works whether the video is real or not.`,
       },
       decision: {

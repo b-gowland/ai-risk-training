@@ -72,7 +72,7 @@ export const scenario = {
           { id: `common`, label: `"Commonly used together"`, matters: false },
         ],
         signsHead: `What should make you check`,
-        neutralHead: `What doesn't help you decide`,
+        neutralHead: `These don't mean it's safe for you`,
         note: `How sure it sounds tells you nothing. It answered the words you typed, and it has never seen your box. The small print on the box can tell you, and so can a pharmacist.`,
       },
       decision: {
@@ -353,7 +353,7 @@ export const scenario = {
 
   recall: {
     id: `home-health-answer-recall`,
-    prompt: `Your new blood pressure tablets came with a leaflet you didn't read. You ask a chatbot whether they're fine with your morning grapefruit juice, and it says yes. How do you make sure?`,
+    prompt: `Your new blood pressure tablets came with a leaflet you didn't read. You ask a chatbot whether they're fine with your morning grapefruit juice, and it says yes. How do you check they're safe together?`,
     options: [
       { id: `c`, quality: `poor`, label: `Ask the chatbot again in different words`,
         note: `It's the same chatbot, and it still hasn't seen your prescription. A second wording gets you a second guess.` },
