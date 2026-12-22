@@ -306,28 +306,26 @@ export default function Cards() {
 
   useLayoutEffect(() => { fit(); }, [fit, current, all]);
 
+  // Refit whenever a card's box or its words change size after that, whatever
+  // the cause: a typeface arriving late, the window, the print layout. The
+  // same sizes always give the same fit, so this settles after one pass.
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined' || !deckRef.current) return undefined;
+    let frame;
+    const watch = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); });
+    deckRef.current.querySelectorAll(`.${s.body}, .${s.inner}`).forEach((el) => watch.observe(el));
+    return () => { cancelAnimationFrame(frame); watch.disconnect(); };
+  }, [fit, current, all]);
+
   useEffect(() => {
     document.body.classList.add(s.printScope);
-    let t;
-    const onResize = () => { clearTimeout(t); t = setTimeout(fit, 150); };
-    window.addEventListener('resize', onResize);
-    // Refit whenever the deck itself changes width, not only the window.
-    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onResize);
-    if (deckRef.current) watch?.observe(deckRef.current);
-    // A typeface can finish loading after the first fit, and change the wrapping.
-    document.fonts?.ready?.then(fit);
-    document.fonts?.addEventListener?.('loadingdone', fit);
     const after = () => setAll(false);
     window.addEventListener('afterprint', after);
     return () => {
       document.body.classList.remove(s.printScope);
-      window.removeEventListener('resize', onResize);
-      watch?.disconnect();
-      document.fonts?.removeEventListener?.('loadingdone', fit);
       window.removeEventListener('afterprint', after);
-      clearTimeout(t);
     };
-  }, [fit]);
+  }, []);
 
   const printOne = () => { trackCardsPrinted(current); window.print(); };
   const printAll = () => {
