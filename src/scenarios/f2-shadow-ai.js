@@ -499,9 +499,19 @@ export const scenario = {
   debrief: {
     frame: [
       `None of this looked like a security decision. It looked like a deadline, a colleague who sounded certain, and a tool that wrote better than you could at four in the afternoon.`,
-      `Most cases of staff using unapproved AI look like this. The tool is good, the person is competent and busy, and the policy is four years old and filed where nobody looks. The gap is between what an organisation has decided and what it has told anyone.`,
+      `Using unapproved AI at work can look just like this. The tool is good, the person is competent and busy, and the policy is four years old and filed where nobody looks. The gap is between what an organisation has decided and what it has told anyone.`,
     ],
   },
+
+  sources: [
+    {
+      quote: `the OAIC recommends that organisations do not enter personal information, and particularly sensitive information, into publicly available generative AI tools`,
+      who: `Office of the Australian Information Commissioner`,
+      title: `Guidance on privacy and the use of commercially available AI products`,
+      date: `Read 22 December 2026`,
+      url: `https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products`,
+    },
+  ],
 
   recall: {
     id: `f2-recall`,

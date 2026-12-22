@@ -247,6 +247,23 @@ export const scenario = {
     ],
   },
 
+  sources: [
+    {
+      quote: `even top-performing LLMs produce a non-negligible proportion (0.88% to 2.01%) of code strikingly similar to existing open-source implementations`,
+      who: `Xu and others, ICSE 2025`,
+      title: `LiCoEval: Evaluating LLMs on License Compliance in Code Generation`,
+      date: `2025`,
+      url: `https://arxiv.org/abs/2408.02487`,
+    },
+    {
+      quote: `You cannot incorporate GPL-covered software in a proprietary system.`,
+      who: `GNU Project`,
+      title: `Frequently Asked Questions about the GNU Licenses`,
+      date: `Read 22 December 2026`,
+      url: `https://www.gnu.org/licenses/gpl-faq.html`,
+    },
+  ],
+
   recall: {
     id: `d3-recall`,
     prompt: `A teammate says they've made AI-suggested code safe by "refactoring it heavily. Renamed everything, restructured the logic, so it's not the original code anymore." Does that solve the GPL problem?`,

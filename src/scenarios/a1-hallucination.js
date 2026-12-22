@@ -210,7 +210,7 @@ export const scenario = {
         { when: `n2_defended.a`, text: `The client had spent an afternoon searching for a document that never existed.` },
         `The required-check rule went out to the team, so the next briefing can't leave like this one.`,
       ],
-      judgement: `The client never expected the tool to be perfect. They expected someone to own the output. An honest admission, a real fix and a better process is the whole response. The process is the part most people skip.`,
+      judgement: `The client never expected the tool to be perfect. They expected someone to own the output. An honest admission, a real fix and a better process is the whole response. The process is the part that's easy to skip.`,
     },
 
     outcome_good: {
@@ -251,7 +251,7 @@ export const scenario = {
         `Your manager is now in the chain.`,
         `A 24-hour correction became two weeks of repair work, with a client who now reads everything you send more carefully.`,
       ],
-      judgement: `Clients broadly understand that AI makes things up. What they don't forgive is dodging or stalling, because that's a choice. Playing down an error to someone who already has the facts adds a second error to the first.`,
+      judgement: `A client may accept that AI makes things up. Dodging or stalling is harder to forgive, because that's a choice. Playing down an error to someone who already has the facts adds a second error to the first.`,
     },
   },
 
@@ -261,6 +261,16 @@ export const scenario = {
       `A wrong answer that looks wrong gets caught. One delivered in the same confident voice as every right answer doesn't. So the check can't depend on the output looking suspicious. It never will.`,
     ],
   },
+
+  sources: [
+    {
+      quote: `Deloitte will partially refund the federal government after acknowledging that generative AI was used in a report containing several fabricated references and quotes.`,
+      who: `Information Age, Australian Computer Society`,
+      title: `Deloitte to refund government over AI errors`,
+      date: `7 October 2025`,
+      url: `https://ia.acs.org.au/article/2025/deloitte-to-refund-government-over-ai-errors.html`,
+    },
+  ],
 
   recall: {
     id: `a1-recall`,

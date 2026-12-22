@@ -184,7 +184,7 @@ export const scenario = {
     n4_fee: {
       prose: [
         `Leon rings back. Before they can release your $312, you need to pay $600 in "capital gains tax".`,
-        `Tax doesn't work like that. It's never paid to the company holding your money.`,
+        `Tax doesn't work like that. You don't pay it to the company holding your money to get your money out.`,
       ],
       decision: {
         prompt: `$600 to get $312 back. What do you do?`,
@@ -318,8 +318,8 @@ export const scenario = {
 
   debrief: {
     frame: [
-      `Everything in the ad was built for trust. There was a face you know, a story about the banks and a small first step. The video was likely made with AI, and nothing in it would have told you.`,
-      `The check doesn't depend on the video. Anyone taking investments in Australia needs a licence, and ASIC's register shows it. If the company isn't there, nothing in the ad matters.`,
+      `Everything in the ad was built for trust. There was a face you know and a small first step. The video was likely made with AI, and nothing in it would have told you.`,
+      `The check doesn't depend on the video. Anyone offering investments in Australia needs a licence, or to be authorised by someone who has one, and ASIC's register shows it. If the company isn't there, walk away. Being there doesn't make it a good investment.`,
     ],
   },
 
@@ -339,6 +339,13 @@ export const scenario = {
       title: `ASIC warning: Pump and dump scammers intensify use of fake celebrity endorsements (26-157MR)`,
       date: `July 2026`,
       url: `https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-157mr-asic-warning-pump-and-dump-scammers-intensify-use-of-fake-celebrity-endorsements`,
+    },
+    {
+      quote: `In Australia, companies or people offering investments must have an AFS licence or be authorised by someone who does.`,
+      who: `Moneysmart, ASIC`,
+      title: `Check before you invest`,
+      date: `Read 22 December 2026`,
+      url: `https://moneysmart.gov.au/check-and-report-scams/check-before-you-invest`,
     },
   ],
 

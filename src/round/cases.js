@@ -168,8 +168,8 @@ export const ROUNDS = {
     sources: [
       { who: `Wang and others (Microsoft Research)`, title: `Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers`,
         claim: `copying a voice from a few seconds of audio`, url: `https://arxiv.org/abs/2301.02111` },
-      { who: `UK Foreign Office`, title: `Entry requirements, Indonesia`,
-        claim: `six months left on a passport`, url: `https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements` },
+      { who: `Smartraveller, Australian Government`, title: `Indonesia`,
+        claim: `six months left on a passport`, url: `https://www.smartraveller.gov.au/destinations/asia/indonesia` },
       { who: `Healthdirect Australia`, title: `Stroke`,
         claim: `the signs, and why any delay matters`, url: `https://www.healthdirect.gov.au/stroke` },
     ],
@@ -177,7 +177,10 @@ export const ROUNDS = {
   b: {
     id: 'b', other: 'a', longer: 'f2-shadow-ai',
     cases: [LIFT, PASTE, PARCEL, BANK, ARTICLE],
-    sources: [],
+    sources: [
+      { who: `Office of the Australian Information Commissioner`, title: `Guidance on privacy and the use of commercially available AI products`,
+        claim: `keeping personal details out of public AI tools`, url: `https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products` },
+    ],
   },
 };
 
