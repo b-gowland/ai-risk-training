@@ -34,6 +34,12 @@ jobs:
       #   fails over HTTP/2 from GitHub's runners and cloud machines. Both
       #   were confirmed live through search on 28 Nov 2026. Only the exact
       #   home-page URLs are excluded; check them by hand with the others.
+      # - Five sources cited in the stories and quick questions (22 Dec 2026):
+      #   OAIC on AI products, Scamwatch on what to do after a scam, ACMA on
+      #   phone scams, Smartraveller on Indonesia, and Pursuit (University of
+      #   Melbourne). They refuse GitHub's runners. Each was opened from an
+      #   ordinary computer on 22 Dec 2026. Only the exact pages are excluded:
+      #   run scripts/source-check.mjs, and open by hand any it lists.
       - uses: lycheeverse/lychee-action@v2
         with:
           fail: true
@@ -52,5 +58,10 @@ jobs:
             --exclude 'oaic\.gov\.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making'
             --exclude '^https://www\.scamwatch\.gov\.au/$'
             --exclude '^https://www\.ai\.gov\.au/$'
+            --exclude 'oaic\.gov\.au/privacy/.*/guidance-on-privacy-and-the-use-of-commercially-available-ai-products$'
+            --exclude 'scamwatch\.gov\.au/stop-check-protect/what-to-do-if-youve-been-scammed$'
+            --exclude 'acma\.gov\.au/phone-scams$'
+            --exclude 'smartraveller\.gov\.au/destinations/asia/indonesia$'
+            --exclude 'pursuit\.unimelb\.edu\.au/articles/discrimination-by-recruitment-algorithms-is-a-real-problem$'
             'src/**/*.js' 'src/**/*.jsx' 'src/**/*.md'
             README.md CONTRIBUTING.md ARCHITECTURE.md index.html
