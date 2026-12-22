@@ -382,7 +382,7 @@
 .closeSection { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
 .sectionHead { font-size: 1.375rem; line-height: 1.2; margin-bottom: var(--sp-4); }
 
-.tellBlock { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+.sectionHead:focus { outline: none; }
 .card {
   page: tellcard;
   max-width: 30rem;

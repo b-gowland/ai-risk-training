@@ -44,8 +44,9 @@ SETUP → DECISION → DEBRIEF → CLOSE
   consequence in place; there is no back button and no separate feedback
   screen. `ADVANCE` moves to the next node or to an outcome.
 - **Debrief** — the outcome reached, then the scenario-level frame.
-- **Close** — recall question, "one thing you could do this week", the tell,
-  and links on to other scenarios.
+- **Close** — the tell and its share buttons first, then why it was easy to
+  get wrong, a recall question, "one thing you could do this week", and links
+  on to other scenarios.
 
 `score` routes outcomes and is never shown.
 

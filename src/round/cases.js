@@ -15,6 +15,10 @@
 //   (some time lost) unless the delay itself does harm.
 // - `look` is how the phone draws it: a voice message, call, text, email, AI
 //   chat or AI notes. `asked` is what you typed, when an AI is answering you.
+// - `keep` is the one line to take away, shown whichever answer was picked: the
+//   check to use next time, or how you can tell there was nothing to check.
+//   The reaction says what happened and doesn't repeat it.
+// - Set A is what a stranger meets first, so every case in it is about AI.
 // - Facts have a source. Domains are `.example`; no real organisations.
 //
 // The two sets differ in order and balance, so having played one gives no
@@ -42,7 +46,8 @@ const SAM = {
   go: { label: `Send the $400`,
     reaction: `The money goes to an account you can't trace. It wasn't Sam. His voice was copied from a video he posted.` },
   check: { label: `Ring Sam yourself`,
-    reaction: `You ring the number you've always had for him. Sam picks up at work, and he hasn't lost anything. Someone copied his voice from a video.` },
+    reaction: `Sam picks up at work, and he hasn't lost anything. Someone copied his voice from a video.` },
+  keep: `When someone you love asks for money, ring them on the number you already have.`,
 };
 
 const EMAIL = {
@@ -53,9 +58,10 @@ const EMAIL = {
   ],
   question: `A chatbot tidied your email. You've read it, and it says what you meant. Do you send it?`,
   go: { label: `Send it`,
-    reaction: `Dana replies that afternoon with a time. They were your facts, and you read it before it went.` },
+    reaction: `Dana replies that afternoon with a time for the repair.` },
   check: { label: `Ask someone to look it over`,
-    reaction: `Your sister says it's fine. You'd already read it yourself, and nothing in it was new to you.` },
+    reaction: `Your sister says it's fine. It goes out a day later than it could have.` },
+  keep: `If the facts are yours and you've read it through, it's ready to send.`,
 };
 
 const BANK = {
@@ -64,9 +70,10 @@ const BANK = {
   lines: [`Card payment: $62.40, supermarket, 5:42 pm. Not you? Ring the number on your card.`],
   question: `You've just paid $62.40 at the supermarket. Do you leave it at that?`,
   go: { label: `Put your phone away`,
-    reaction: `There was nothing more to do. The text matched what you'd just bought, and it had no link to tap.` },
+    reaction: `There was nothing more to do.` },
   check: { label: `Ring the bank to make sure`,
-    reaction: `You wait on hold, and the payment was yours. The text matched what you'd just bought, and it had no link to tap.` },
+    reaction: `You wait on hold, and the payment was yours.` },
+  keep: `When a text matches what you just did and has no link to tap, you can leave it.`,
 };
 
 const MEETING = {
@@ -78,6 +85,7 @@ const MEETING = {
     reaction: `The client rings, annoyed. They'd only said they would think about it. The summary turned a maybe into a yes.` },
   check: { label: `Ask someone who was there`,
     reaction: `Your colleague says the client only agreed to think about it. The summary turned a maybe into a yes.` },
+  keep: `Before you act on an AI summary, ask someone who was there.`,
 };
 
 const PARCEL = {
@@ -89,6 +97,7 @@ const PARCEL = {
     reaction: `The page takes your card details. By night there's a $900 charge on the card, and your parcel was never on hold.` },
   check: { label: `Look it up in the courier's app`,
     reaction: `The app says it's out for delivery, with nothing to pay. The text was a fake that happened to arrive at the right time.` },
+  keep: `Leave the link alone and open the courier's own app or website.`,
 };
 
 const LIFT = {
@@ -97,9 +106,10 @@ const LIFT = {
   lines: [`Can you pick me up from the eye clinic at four? Everything's still blurry from the drops.`],
   question: `She sounds a bit shaky. Do you say yes?`,
   go: { label: `Say you'll be there at four`,
-    reaction: `She's waiting at the door when you pull in. All she asked for was a lift, so there was nothing for a scammer to take.` },
+    reaction: `She's waiting at the door when you pull in.` },
   check: { label: `Hang up and ring her back`,
-    reaction: `It's Mum, a bit puzzled that you hung up. All she asked for was a lift, so there was nothing for a scammer to take.` },
+    reaction: `It's Mum, a bit puzzled that you hung up.` },
+  keep: `Listen for what a call asks for. A lift gives a scammer nothing to take.`,
 };
 
 const PASTE = {
@@ -111,6 +121,7 @@ const PASTE = {
     reaction: `The report looks good. Your customers' details are now with a company your work has no agreement with, and you can't take them back.` },
   check: { label: `Ask which AI tools work allows`,
     reaction: `Work already has an approved tool that does the same job. Your customers' details stay where they should be.` },
+  keep: `Before you paste in other people's details, ask which AI tools your work allows.`,
 };
 
 const PASSPORT = {
@@ -122,6 +133,7 @@ const PASSPORT = {
     reaction: `You're turned away at the airport. Indonesia wants at least six months left on your passport when you arrive, and you have three.` },
   check: { label: `Read the official travel advice`,
     reaction: `Indonesia wants at least six months left on your passport when you arrive. You'd have three, so you renew it first.` },
+  keep: `Before you pay for travel, read the entry rules on a government website.`,
 };
 
 const STROKE = {
@@ -130,9 +142,10 @@ const STROKE = {
   lines: [`A face that suddenly droops and slurred speech can be signs of a stroke. Call an ambulance now.`],
   question: `Your neighbour's face has dropped on one side and his words are slurred. Do you call?`,
   go: { label: `Call an ambulance now`,
-    reaction: `The ambulance is on its way within a minute. With a stroke any delay can do lasting damage, so this was the safe answer to act on.` },
+    reaction: `The ambulance is on its way within a minute.` },
   check: { label: `Ring his GP to ask first`,
-    reaction: `The GP's receptionist tells you to hang up and call an ambulance. With a stroke, any delay can do lasting damage.` },
+    reaction: `The GP's receptionist tells you to hang up and call an ambulance.` },
+  keep: `With signs of a stroke, call an ambulance first. Any delay can do lasting damage.`,
 };
 
 const ARTICLE = {
@@ -141,30 +154,30 @@ const ARTICLE = {
   lines: [`In short: plant in autumn, water deeply once a week, and mulch in spring.`],
   question: `You wanted to know if the whole article is worth reading. Do you go by the summary?`,
   go: { label: `Decide from the summary`,
-    reaction: `You skip the article and get on with your day. If the summary missed something, it cost you nothing.` },
+    reaction: `You skip the article and get on with your day.` },
   check: { label: `Compare it with the article`,
     reaction: `The summary was right, and you've now read the article you were hoping to skip.` },
+  keep: `When a mistake would cost you nothing, the summary is enough.`,
 };
 
 export const ROUNDS = {
   a: {
     id: 'a', other: 'b', longer: 'home-voice-clone',
-    cases: [SAM, EMAIL, BANK, MEETING, PARCEL],
+    cases: [SAM, EMAIL, STROKE, MEETING, PASSPORT],
+    extra: `And if it says to get help now, get help now.`,
     sources: [
       { who: `Wang and others (Microsoft Research)`, title: `Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers`,
         claim: `copying a voice from a few seconds of audio`, url: `https://arxiv.org/abs/2301.02111` },
-    ],
-  },
-  b: {
-    id: 'b', other: 'a', longer: 'f2-shadow-ai',
-    cases: [LIFT, PASTE, PASSPORT, STROKE, ARTICLE],
-    extra: `And if it says to get help now, get help now.`,
-    sources: [
       { who: `UK Foreign Office`, title: `Entry requirements, Indonesia`,
         claim: `six months left on a passport`, url: `https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements` },
       { who: `Healthdirect Australia`, title: `Stroke`,
         claim: `the signs, and why any delay matters`, url: `https://www.healthdirect.gov.au/stroke` },
     ],
+  },
+  b: {
+    id: 'b', other: 'a', longer: 'f2-shadow-ai',
+    cases: [LIFT, PASTE, PARCEL, BANK, ARTICLE],
+    sources: [],
   },
 };
 
@@ -189,7 +202,7 @@ export const resultWords = ({ checked, went }) =>
 
 /** Minutes for one round, by the same rates as the situations. */
 export function roundMinutes(round) {
-  const words = wordCount(round.cases.map((c) => [c.kind, c.from, c.lines, c.question, c.go.label, c.check.label]))
+  const words = wordCount(round.cases.map((c) => [c.kind, c.from, c.lines, c.question, c.go.label, c.check.label, c.keep]))
     + round.cases.reduce((n, c) => n + Math.max(wordCount(c.go.reaction), wordCount(c.check.reaction)), 0)
     + wordCount([RULE, round.extra]);
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE + (round.cases.length * SECONDS_PER_DECISION) / 60));

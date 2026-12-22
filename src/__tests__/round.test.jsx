@@ -77,6 +77,15 @@ describe('the cases', () => {
     }
   });
 
+  it('the first five are all about AI, and none is an ordinary text message', () => {
+    for (const c of ROUNDS.a.cases) expect(c.look, c.id).not.toBe('text');
+    expect(ROUNDS.a.cases.map((c) => c.id)).toEqual(['voice-message', 'tidied-email', 'ambulance', 'meeting-summary', 'passport']);
+  });
+
+  it('has one line to keep for every case', () => {
+    for (const c of all) expect(c.keep, c.id).toMatch(/^[A-Z].{20,95}\.$/);
+  });
+
   it('works its time out from the content', () => {
     for (const r of sets) {
       expect(roundMinutes(r), r.id).toBeGreaterThanOrEqual(3);
@@ -111,6 +120,9 @@ describe('playing a round', () => {
           expect(screen.getByText(c.question)).toBeTruthy();
           fireEvent.click(button(c, k));
           expect(screen.getByText(c[k].reaction)).toBeTruthy();
+          // The message stays, and either answer brings the line to keep.
+          for (const l of c.lines) expect(screen.getByText(l)).toBeTruthy();
+          expect(screen.getByText(c.keep, { exact: false })).toBeTruthy();
           expect(document.activeElement.getAttribute('data-tone')).toBe(toneOf(c, k));
           fireEvent.click(screen.getByRole('button', { name: i < 4 ? 'See the next one' : 'See how you went' }));
           expect(document.activeElement).not.toBe(document.body);

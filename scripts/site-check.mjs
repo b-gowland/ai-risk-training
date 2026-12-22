@@ -108,6 +108,8 @@ for (const r of Object.values(ROUNDS)) for (const [way, choose] of Object.entrie
       if (!v.largest) {
         const next = await pg.getByRole('button', { name: /^See (the next one|how you went)$/ }).boundingBox();
         if (next.y + next.height > v.h) bad(`${tag} q${i + 1}`, `"See the next one" ends ${Math.round(next.y + next.height - v.h)} px below the screen`);
+        const keep = await pg.locator('[data-tone] [class*="_keep_"]').boundingBox();
+        if (keep.y + keep.height > next.y + 1) bad(`${tag} q${i + 1}`, `the line to keep is ${Math.round(keep.y + keep.height - next.y)} px behind the button`);
       }
       await press(i < r.cases.length - 1 ? 'See the next one' : 'See how you went');
     }
