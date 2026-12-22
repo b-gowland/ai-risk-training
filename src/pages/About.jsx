@@ -28,19 +28,19 @@ export default function About() {
         <h1 className={s.h1}>Why this exists</h1>
 
         <p className={s.lede}>
-          Basic AI risk training for everyone that is accessible and makes a real difference.
+          The aim is basic AI risk training for everyone, that is accessible and makes a real difference.
         </p>
 
         <p className={s.p}>That means it is:</p>
         <ul className={s.list}>
           <li><strong>Free.</strong> No cost and no login. We count plays and choices anonymously
             to improve it, and nothing we keep identifies you.</li>
-          <li><strong>For as many people as possible,</strong> regardless of location, age,
-            ability, language or device, and on paper as well as online.</li>
+          <li><strong>For as many people as possible,</strong> whatever their location, age,
+            ability or device, and on paper as well as online. It's in English only for now.</li>
           <li><strong>About real AI risks affecting people today:</strong> scams, wrong answers,
             personal information, mistakes at work.</li>
-          <li><strong>Tested and improved.</strong> We try it with real people, change it based on
-            feedback, and compare it with the best training anywhere, free or paid.</li>
+          <li><strong>Checked and improved.</strong> We check the facts against the sources shown, and fix
+            what's wrong. It hasn't been tested with the public yet, so tell us what you find.</li>
         </ul>
 
         <section className={s.section}>
@@ -65,9 +65,8 @@ export default function About() {
           <p className={s.p}>
             The scenarios draw on documented incidents and published research, organised
             by <a href="https://airisk.mit.edu/" target="_blank" rel="noreferrer">the MIT AI Risk Repository</a>.
-            The characters and organisations are fictional. Where a scenario states a fact
-            with a date or a law, its source is shown at the end. It was built with AI and
-            every part was reviewed by a person.
+            The characters and organisations are fictional. The sources are shown at the end of each one.
+            It was built with AI, which also did most of the checking, and one person decides what goes live.
           </p>
           <p className={s.p}>
             The drawings were made with AI. They show no real people and set the scene only.

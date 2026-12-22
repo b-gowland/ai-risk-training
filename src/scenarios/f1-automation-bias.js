@@ -254,7 +254,7 @@ export const scenario = {
         { unless: `n2_accepted.a`, text: `The tumour was caught early and the patient did well.` },
         { when: `n_board.a`, text: `The cancer was diagnosed three months late. Because you told the board the screen played a part, the review looked at it, not just at you.` },
         { when: `n_board.b`, text: `The cancer was diagnosed three months late. The board recorded it as your mistake, and the screen only changed because you pushed afterwards.` },
-        `Radiologists now finish their own read before the AI's answer appears, and more cancers were caught early the next quarter.`,
+        `Radiologists now finish their own read before the AI's answer appears.`,
       ],
       judgement: `Over-trusting AI is a design problem as much as a personal one. An answer shown first pulls your read towards it. Fixing the screen protects every radiologist on their 75th scan.`,
     },
@@ -271,7 +271,7 @@ export const scenario = {
         { when: `n_design.b`, text: `Your second-read rule caught two more cases in six months. It costs more than it needed to, because the AI's answer still shows first.` },
         { when: `n_tradeoff_net.b`, text: `You played down that cost to get it approved.` },
       ],
-      judgement: `Changing the display order fixes the cause. A second opinion on every scan catches what slips through. Both work, but one fixes the problem and the other pays for it on every scan, forever.`,
+      judgement: `Changing the display order goes at the cause. A second opinion on every scan catches what slips through. Both work, but one fixes the problem and the other pays for it on every scan, forever.`,
     },
 
     outcome_warn: {
@@ -304,21 +304,38 @@ export const scenario = {
 
   debrief: {
     frame: [
-      `The AI didn't malfunction. It's accurate on most scans, which is the problem: a tool that's usually right trains you to stop looking. Its confidence figure is its own estimate, so a confident misread looks the same as a confident correct one.`,
-      `The cause was the order on screen. The AI's answer arrived first, so every scan started from it. That pull is called anchoring. Training alone doesn't remove it. Reading first, then seeing the AI, does.`,
+      `The AI didn't malfunction. It's right on most scans, and a tool that's usually right trains you to stop looking. A confident misread looks the same as a confident correct one.`,
+      `The AI's answer came first, so every scan started from it. That pull is called anchoring, and experience doesn't remove it. Reading first gives you your own answer to compare. It has a cost: people who read first also agree with the AI less when it's right.`,
     ],
   },
+
+  sources: [
+    {
+      quote: `saw their accuracy fall from 82% to 45.5% when the purported AI suggested the incorrect category`,
+      who: `Radiological Society of North America, on Dratsch and others`,
+      title: `AI Bias May Impair Radiologist Accuracy on Mammogram`,
+      date: `May 2023`,
+      url: `https://www.rsna.org/news/2023/may/ai-bias-may-impair-accuracy`,
+    },
+    {
+      quote: `less likely to agree with the AI regardless of whether the advice is accurate`,
+      who: `Fogliato and others, FAccT 2022`,
+      title: `Who Goes First? Influences of Human-AI Workflow on Decision Making in Clinical Imaging`,
+      date: `2022`,
+      url: `https://arxiv.org/abs/2205.09696`,
+    },
+  ],
 
   recall: {
     id: `f1-recall`,
     prompt: `A different team defends showing the AI's answer first: "our staff are trained professionals. They're told to use their own judgement and not just go along with the AI." Is that enough?`,
     options: [
-      { id: `b`, quality: `good`, label: `No. Telling people to resist the pull doesn't remove it. Changing the display order does`,
-        note: `Right. Showing a confident answer first, under time pressure, predictably sways people. Human first, AI second is what makes the human check real.` },
+      { id: `b`, quality: `good`, label: `No. Telling people to resist isn't enough. Let them do their own read before the AI's shows`,
+        note: `Right. Showing a confident answer first, under time pressure, predictably sways people. Human first, AI second gives the human check a chance to be a real one.` },
       { id: `a`, quality: `poor`, label: `Yes. Trained professionals who are told to use their own judgement will catch the AI's errors`,
         note: `The radiologist here was a trained professional using their judgement, and seeing the AI's answer first still led to a twelve-second sign-off. Telling people to resist doesn't remove the pull.` },
       { id: `c`, quality: `partial`, label: `Partly. Training helps, but a second-opinion requirement would make it safer`,
-        note: `Both help, but neither stops the pull. Changing the display order does. The rest makes up for leaving the problem in place.` },
+        note: `Both help, but every read still starts from the AI's answer. Changing the display order goes at that directly.` },
     ],
   },
 
@@ -330,7 +347,7 @@ export const scenario = {
 
   controls_summary: [
     { id: `c1`, label: `People do their own assessment before the AI's answer shows`, effort: `Medium`, owner: `Clinical systems`, go_live: true,
-      context: `Removes the pull instead of asking people to resist it. It's the fix every good ending here names.` },
+      context: `Reduces the pull instead of asking people to resist it. It's the fix every good ending here names.` },
     { id: `c2`, label: `When a person and the AI disagree, a second person checks`, effort: `Medium`, owner: `Department lead`, go_live: true,
       context: `When your read and the AI's differ, that's the signal. Send it to someone, instead of leaving it to one tired person.` },
     { id: `c3`, label: `Check how an AI tool presents its answers before buying it`, effort: `Low`, owner: `Procurement`, go_live: false,

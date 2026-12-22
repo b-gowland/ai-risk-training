@@ -181,7 +181,7 @@ export const scenario = {
 
     n_pass_it_on: {
       prose: [
-        `Whatever you did about your own application, you now know two things most people don't: this happens, and you're allowed to ask why.`,
+        `Whatever you did about your own application, you now know two things: this happens, and you're allowed to ask why.`,
         `You get chances to pass that on: a friend in HR, someone job-hunting, a comment thread full of people who got the same blank rejection.`,
       ],
       decision: {
@@ -265,7 +265,7 @@ export const scenario = {
         `You passed on the usable part: candidates can ask for reasons, and a requirement that wasn't in the ad is fair to question.`,
         `Someone checked their screening tool, or someone job-hunting asked a question they wouldn't have, because you were specific.`,
       ],
-      judgement: `Screening errors last because most people accept the blank no and move on. The most useful thing you did was help make asking normal.`,
+      judgement: `Screening errors last when people accept the blank no and move on. The most useful thing you did was help make asking normal.`,
     },
 
     outcome_silent: {
@@ -274,7 +274,7 @@ export const scenario = {
       score: 40,
       reaction: `"AI hiring is dodgy" feels like saying something. It leaves the listener wary but no better able to act.`,
       description: [
-        { when: `start.b`, text: `You learned that asking often works, and that a requirement missing from the ad is fair to raise. Then you kept it to yourself, or turned it into a grumble.` },
+        { when: `start.b`, text: `You learned that asking can work, and that a requirement missing from the ad is fair to raise. Then you kept it to yourself, or turned it into a grumble.` },
         { unless: `start.b`, text: `You'd seen that a requirement missing from the ad is fair to question, and that candidates can ask why. Then you turned it into a grumble.` },
         `The next person meets the same blank rejection with the same blank options.`,
       ],
@@ -296,8 +296,8 @@ export const scenario = {
 
   debrief: {
     frame: [
-      `The rejection told you nothing: no reason, no name. When a tool filters you on a bar you never saw, you can't tell if it's fair, arbitrary, or tracking age or a career break.`,
-      `Employers don't have to give reasons, but asking is free and often works. From 10 December 2026, employers covered by the Privacy Act must say in their privacy policy which significant decisions they automate. A filter that looks discriminatory goes to an anti-discrimination commission.`,
+      `The rejection told you nothing: no reason, no name. When a tool filters you on a bar you never saw, you can't tell if it's fair or tracking age or a career break.`,
+      `Employers generally don't have to give reasons, but asking sometimes works. Since 10 December 2026, employers covered by the Privacy Act must say in their privacy policy if computers help make decisions that significantly affect people. A filter that looks discriminatory goes to an anti-discrimination commission.`,
     ],
   },
 
@@ -311,6 +311,13 @@ export const scenario = {
       date: `30 September 2026`,
       url: `https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making`,
     },
+    {
+      quote: `there are serious risks of discrimination against women, older applicants and minority groups`,
+      who: `Natalie Sheard, University of Melbourne`,
+      title: `Discrimination by recruitment algorithms is a real problem`,
+      date: `15 May 2025`,
+      url: `https://pursuit.unimelb.edu.au/articles/discrimination-by-recruitment-algorithms-is-a-real-problem`,
+    },
   ],
 
   recall: {
@@ -320,7 +327,7 @@ export const scenario = {
       { id: `b`, quality: `good`, label: `Ask why, and if a rule turns up that wasn't in the ad, put it back to them`,
         note: `Yes. You can ask why, and a requirement that wasn't in the ad is fair to question. It can get a person to look again, for them and later applicants.` },
       { id: `a`, quality: `poor`, label: `Not much they can do. Automated hiring is a black box, so move on`,
-        note: `This is the resignation the scenario warns against. A rejection within the hour is exactly the case worth asking about. Nobody has to answer, but plenty do.` },
+        note: `This is the resignation the scenario warns against. A rejection within the hour is exactly the case worth asking about. Nobody has to answer, but some will.` },
       { id: `c`, quality: `partial`, label: `Tell them AI hiring tools are often biased so they shouldn't take it personally`,
         note: `Kind, and one step short of useful. "Don't take it personally" eases the sting. "You can ask why" gives them something to do.` },
     ],
@@ -328,7 +335,7 @@ export const scenario = {
 
   act: [
     { id: `a1`, label: `Next time an automated rejection gives you no reason, send four lines asking for one` },
-    { id: `a2`, label: `Tell one person job-hunting that asking why is allowed, free, and often answered` },
+    { id: `a2`, label: `Tell one person job-hunting that asking why is allowed, free and sometimes answered` },
     { id: `a3`, label: `If you're ever on the hiring side, check that every screening requirement is in the ad` },
   ],
 
@@ -336,7 +343,7 @@ export const scenario = {
     { id: `c1`, label: `Ask for the reasons behind an automated rejection`, effort: `Low`, owner: `You`, go_live: true,
       context: `The whole scenario turns on the opaque no. Asking is the only lever the applicant holds, and it costs four lines.` },
     { id: `c2`, label: `Question any requirement that wasn't in the job ad`, effort: `Low`, owner: `You`, go_live: true,
-      context: `A hidden requirement is a fair thing to question, and often the fastest way to get a person to look again.` },
+      context: `A hidden requirement is a fair thing to question, and one way to get a person to look again.` },
     { id: `c3`, label: `Pass on that asking is allowed`, effort: `Low`, owner: `You`, go_live: true,
       context: `Screening errors persist because people accept the blank rejection. Making it ordinary to ask is what corrects them.` },
   ],

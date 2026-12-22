@@ -276,7 +276,7 @@ export const scenario = {
         prompt: `Do you do anything about that?`,
         choices: [
           { id: `b`, label: `Just tell your aunt, privately`, quality: `partial`,
-            consequence: `She is grateful, and a little embarrassed. Embarrassment is why most people don't pass a warning on.` },
+            consequence: `She is grateful, and a little embarrassed. Embarrassment can stop people passing a warning on.` },
           { id: `c`, label: `Nothing. It's your family, not a public service announcement.`, quality: `poor`,
             consequence: `Fair enough. Six weeks later your cousin gets a call from the same voice and sends four hundred dollars to a car park.` },
           { id: `a`, label: `Tell the family group chat what happened, in plain terms`, quality: `good`,
@@ -333,33 +333,33 @@ export const scenario = {
         { when: `n3_who.b`, unless: `n4_after_caught.b`, text: `Your mum read the real story in the chat, and asked why you hadn't told her.` },
         { when: `n4_after_caught.b`, text: `Then you told your aunt, privately. The cousins and the family friend in the same address book still don't know.` },
       ],
-      judgement: `You didn't need to spot the fake. Calling back on a number you already have works however good the fake voice is. Telling the family matters as much: a scam that works once on a family gets tried on the rest of it.`,
+      judgement: `You didn't need to spot the fake. Calling back on a number you already have works however good the fake voice is. Telling the family matters as much: a scam that works once on a family can be tried on the rest of it.`,
     },
 
     outcome_caught_alone: {
       heading: `You caught it. Your cousin didn't.`,
       tone: `warn`,
       score: 65,
-      reaction: `It's your family, not a public service announcement. Most people feel the same.`,
+      reaction: `It's your family, not a public service announcement. Plenty of people would feel the same.`,
       description: [
         { unless: `n2_callback.c`, text: `You lost nothing. You checked against a number you already had and the call went nowhere.` },
         { when: `n2_callback.c`, text: `You lost nothing. You rang back, and redial reached her only because the call showed her real number.` },
         `Six weeks later your cousin sent four hundred dollars to a car park, to the same voice, from the same address book.`,
       ],
-      judgement: `These scams run on shame. People who nearly fall for one rarely mention it, so each relative meets the same call cold. One message about what happened to you means the next person knows what to expect.`,
+      judgement: `Shame helps these scams. When nobody mentions a near miss, each relative meets the same call cold. One message about what happened to you means the next person knows what to expect.`,
     },
 
     outcome_late: {
       heading: `Eight hundred gone. The rest stopped, and your aunt lost nothing.`,
       tone: `warn`,
       score: 70,
-      reaction: `The second ask is where most people stop. Stopping there matters, because the script depends on you not stopping.`,
+      reaction: `Stopping is hard once you've already paid. It matters, because scammers keep asking until you do.`,
       description: [
         { when: `n2_sent.b`, text: `The first transfer went. When the caller came back for twelve hundred more, you rang her real number instead of sending.` },
         { when: `n2_sent.c`, text: `The first transfer went. When the caller came back for twelve hundred more, you rang the bank instead of sending it.` },
         `On Tuesday your aunt got the same call and rang you halfway through.`,
       ],
-      judgement: `A story that needs a second payment will need a third. What helps the next person in the family is somewhere to check, and someone who has already said out loud that this happens.`,
+      judgement: `If you'd paid twice, they'd have asked again. What helps the next person in the family is somewhere to check, and someone who has already said out loud that this happens.`,
     },
 
     outcome_loss: {
@@ -391,6 +391,20 @@ export const scenario = {
       title: `Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers`,
       date: `5 January 2023`,
       url: `https://arxiv.org/abs/2301.02111`,
+    },
+    {
+      quote: `Scammers will keep asking for more money until you stop.`,
+      who: `Scamwatch`,
+      title: `What to do if you've been scammed`,
+      date: `Read 22 December 2026`,
+      url: `https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed`,
+    },
+    {
+      quote: `Disguise their phone number to make it look like they're calling from somewhere local.`,
+      who: `Australian Communications and Media Authority`,
+      title: `Phone and SMS scams`,
+      date: `Read 22 December 2026`,
+      url: `https://www.acma.gov.au/phone-scams`,
     },
   ],
 
@@ -436,7 +450,7 @@ export const scenario = {
     { id: `c2`, label: `Treat "don't tell anyone" as the signal`, effort: `Low`, owner: `You`, go_live: true,
       context: `The secrecy request was doing more work in this script than the story about the car park.` },
     { id: `c3`, label: `Say out loud that it happened`, effort: `Low`, owner: `You`, go_live: true,
-      context: `Cloned audio gets reused across an address book. Embarrassment is what lets the second attempt land.` },
+      context: `Copied audio can be used on everyone in an address book. Embarrassment is what lets the second attempt land.` },
   ],
 
   tell: `If someone you love rings needing money urgently, hang up and call them back on a number you already have. It costs thirty seconds if you're wrong.`,

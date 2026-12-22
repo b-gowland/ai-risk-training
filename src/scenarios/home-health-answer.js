@@ -174,7 +174,7 @@ export const scenario = {
           { id: `c`, label: `Book the first GP appointment you can get`, quality: `partial`,
             consequence: `The first one online is Monday afternoon. You book it and get the heat pack out.` },
           { id: `a`, label: `Ring the health line and describe it to a nurse`, quality: `good`,
-            consequence: `The nurse asks three questions about your breathing and your temperature. She says to see a GP today, and to go to emergency if you get short of breath.` },
+            consequence: `The nurse asks about your breathing, your temperature and when it hurts. She says to see a GP today, and to call an ambulance if the pain gets worse or you're short of breath.` },
           { id: `b`, label: `Try the heat pack and see how you go`, quality: `poor`,
             consequence: `The heat pack is nice. The pain is the same on Friday, and worse on Saturday.` },
         ],
@@ -203,7 +203,7 @@ export const scenario = {
 
     n4_hospital: {
       prose: [
-        `By Saturday night you're short of breath walking to the kitchen, and you get a lift to emergency.`,
+        `By Saturday night you're short of breath walking to the kitchen, and you call an ambulance.`,
         `It's pneumonia. You go home on Sunday with antibiotics, after a night on a drip.`,
         { when: `n3_symptom.b`, text: `The doctor asks why you waited.` },
         { when: `n3_symptom.c`, text: `The doctor says Monday's appointment would have been too late, and that a health line would have sent you to a GP on Thursday.` },
@@ -284,16 +284,16 @@ export const scenario = {
       reaction: `It said yes, and you felt fine. There was nothing to make you stop.`,
       description: [
         `By Thursday you'd had about twice the daily limit of paracetamol for two days running. You felt sick and blamed the cold.`,
-        `Your sister asked what you were taking and drove you to emergency for a blood test. It was caught in time.`,
+        `Your sister asked what you were taking and called an ambulance. A blood test showed it was caught in time.`,
       ],
-      judgement: `Too much paracetamol can harm your liver without you feeling it at first. Many cold and flu tablets contain paracetamol. Read the label, count every product, and ask a pharmacist before you mix them.`,
+      judgement: `Too much paracetamol can harm your liver before you feel anything, so call an ambulance even if you feel fine. Many cold and flu tablets contain it. Read the label, count every product, and ask a pharmacist before you mix them.`,
     },
   },
 
   debrief: {
     frame: [
-      `The first answer was friendly, fast and partly right, and it even said to ask a pharmacist. But it answered cold tablets in general, not your box. On Thursday it answered "pain when breathing", not your fever and your breathing.`,
-      `The gap was what it couldn't ask you. A pharmacist or a nurse can, in two minutes.`,
+      `The first answer was friendly and partly right, and even said to ask a pharmacist. But it answered cold tablets in general, not your box. On Thursday it answered "pain when breathing", not your fever and your breathing.`,
+      `The gap was what it couldn't ask you. A pharmacist or a nurse can. Call an ambulance if chest pain is severe, getting worse or lasts 10 minutes. Do the same if you've taken too much paracetamol, even if you feel fine.`,
     ],
   },
 
@@ -327,6 +327,27 @@ export const scenario = {
       title: `Paracetamol for adults`,
       date: `Last reviewed 24 March 2026`,
       url: `https://www.nhs.uk/medicines/paracetamol-for-adults/`,
+    },
+    {
+      quote: `Call triple zero (000) immediately and ask for an ambulance if your chest pain is severe, getting worse or has lasted for 10 minutes.`,
+      who: `Healthdirect Australia`,
+      title: `Chest pain`,
+      date: `Read 22 December 2026`,
+      url: `https://www.healthdirect.gov.au/chest-pain`,
+    },
+    {
+      quote: `If you have taken too much paracetamol call triple zero (000) immediately and ask for an ambulance, even if you have no symptoms.`,
+      who: `Healthdirect Australia`,
+      title: `Paracetamol - uses, side effects and how to take it`,
+      date: `Read 22 December 2026`,
+      url: `https://www.healthdirect.gov.au/paracetamol`,
+    },
+    {
+      quote: `participants using the same LLMs identified relevant conditions in fewer than 34.5% of cases and disposition in fewer than 44.2%, both no better than the control group`,
+      who: `Bean and others, Nature Medicine`,
+      title: `Reliability of LLMs as medical assistants for the general public: a randomized preregistered study`,
+      date: `9 February 2026`,
+      url: `https://www.nature.com/articles/s41591-025-04074-y`,
     },
   ],
 

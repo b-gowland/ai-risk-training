@@ -247,7 +247,7 @@ export const scenario = {
         { unless: `n_scope.a`, text: `The other client documents came out later from IT's records, not from you.` },
         `Your fix, an approved tool plus a firm rule, went out to the team that afternoon.`,
       ],
-      judgement: `Pasting into a free AI tool is a common mistake, and you can recover from it. What decides the outcome is whether the first account is complete. The firm can only respond as accurately as you let it.`,
+      judgement: `Pasting into a free AI tool is an easy mistake to make, and you can recover from it. What decides the outcome is whether the first account is complete. The firm can only respond as accurately as you let it.`,
     },
 
     outcome_good: {
@@ -290,7 +290,7 @@ export const scenario = {
         `The security logs showed the connection to the AI tool from your device that day. The evidence in the room contradicted you.`,
         `The partner now has two problems: the leak, and a team member whose word doesn't match the record. Only the first was recoverable.`,
       ],
-      judgement: `Connections to outside services are routinely logged. A contract pasted into a public tool is something firms handle. Lying when the evidence says otherwise is far worse, because it's a choice, and it becomes the story.`,
+      judgement: `Connections to outside services are often logged. A contract pasted into a public tool is something firms handle. Lying when the evidence says otherwise is far worse, because it's a choice, and it becomes the story.`,
     },
   },
 
@@ -300,6 +300,23 @@ export const scenario = {
       `After that, every decision was an ordinary test of honesty under pressure, and the logs meant only one account would survive. Free AI tools are outside the firm's control. Confidential text stays out of them, however good the result.`,
     ],
   },
+
+  sources: [
+    {
+      quote: `rolled back a feature that allowed ChatGPT conversations shared via link to appear in Google Search results`,
+      who: `Search Engine Journal`,
+      title: `OpenAI Is Pulling Shared ChatGPT Chats From Google Search`,
+      date: `31 July 2025`,
+      url: `https://www.searchenginejournal.com/openai-is-pulling-shared-chatgpt-chats-from-google-search/552671/`,
+    },
+    {
+      quote: `uploaded data containing personal information to an unsecured AI tool which was not authorised by the department`,
+      who: `NSW Reconstruction Authority`,
+      title: `Northern Rivers Resilient Homes Program data breach`,
+      date: `October 2025`,
+      url: `https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/media-releases/northern-rivers-resilient-homes-program-data-breach`,
+    },
+  ],
 
   recall: {
     id: `d2-recall`,

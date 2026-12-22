@@ -268,6 +268,23 @@ export const scenario = {
     ],
   },
 
+  sources: [
+    {
+      quote: `significantly favoring White-associated names in 85.1% of cases`,
+      who: `Wilson and Caliskan, University of Washington`,
+      title: `Gender, Race, and Intersectional Bias in Resume Screening via Language Model Retrieval`,
+      date: `2024`,
+      url: `https://arxiv.org/abs/2407.20371`,
+    },
+    {
+      quote: `contain proxies for attributes like gender, disability or age, which may prevent people in these groups being shortlisted for jobs`,
+      who: `Natalie Sheard, University of Melbourne`,
+      title: `Discrimination by recruitment algorithms is a real problem`,
+      date: `15 May 2025`,
+      url: `https://pursuit.unimelb.edu.au/articles/discrimination-by-recruitment-algorithms-is-a-real-problem`,
+    },
+  ],
+
   recall: {
     id: `e1-recall`,
     prompt: `A different team says their AI shortlisting tool "can't be biased. We removed name, age, gender and postcode from the inputs." Does that settle it?`,
@@ -275,7 +292,7 @@ export const scenario = {
       { id: `a`, quality: `poor`, label: `Yes. With those fields removed, the model has nothing to be biased on`,
         note: `Models can work out removed details from other clues, like university, career gaps, hobbies and phrasing. "We stripped the obvious fields" is the false reassurance this scenario warns about.` },
       { id: `c`, quality: `partial`, label: `Mostly. Removing those fields helps a lot, though a few edge cases might still slip through`,
-        note: `It can help, and it's no guarantee. Models guessing removed details from other clues is normal, not an edge case. So check the results.` },
+        note: `It can help, and it's no guarantee. Models guessing removed details from other clues is a known problem, not an edge case. So check the results.` },
       { id: `b`, quality: `good`, label: `No. Models can guess removed details from other clues, so the results still need checking`,
         note: `Right. The only way to know is to look at all the results together, broken down by group. Clean inputs don't guarantee clean results.` },
     ],

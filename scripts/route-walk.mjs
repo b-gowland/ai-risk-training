@@ -125,5 +125,6 @@ const b = await loadChromium();
   report.problems.forEach((x) => console.log(x));
   console.log(`Routes ${report.routes}, screens ${report.screens}, problems ${report.problems.length}`);
   if (OUT) fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 1));
-  process.exitCode = report.problems.length ? 1 : 0;
+  // Playing nothing is a failure, not a pass (a mistyped scenario id does this).
+  process.exitCode = report.problems.length || !report.routes ? 1 : 0;
 }

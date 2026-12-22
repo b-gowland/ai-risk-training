@@ -212,7 +212,7 @@ export const scenario = {
       heading: `Caught yours. Undid it for her.`,
       tone: `warn`,
       score: 65,
-      reaction: `"It's usually right" is true, so it's easy to say.`,
+      reaction: `"It's usually right" is easy to say, and it sounds kind.`,
       description: [
         { unless: `n_second.b`, text: `You checked when it counted, and your own trip was covered.` },
         { when: `n_second.b`, text: `You checked the insurance, then trusted it about the ferry and found out at the terminal.` },
@@ -230,7 +230,7 @@ export const scenario = {
         `Four thousand dollars of excess, and you deleted the app.`,
         `Three weeks later you were using it again, because it's useful, and this time with no rule at all about where it fails.`,
       ],
-      judgement: `Match your trust to the question. These tools make up laws, prices, policy terms and doses, so check those at the source. For drafting and summarising they're fast and useful. "Never use it" also leaves you unable to tell anyone where the danger sits.`,
+      judgement: `Match your trust to the question. These tools can make up laws, prices, policy terms and doses, so check those at the source. For drafting and summarising they're fast and useful. "Never use it" also leaves you unable to tell anyone where the danger sits.`,
     },
 
     outcome_shared: {
@@ -261,9 +261,26 @@ export const scenario = {
   debrief: {
     frame: [
       `The answer had every sign of a good one. It was instant, named an Act, gave a rule with a number, and told you to check your policy document anyway. That last line did the most harm, because it sounded careful.`,
-      `The tool wasn't broken. It writes smooth text, and nothing in it checks whether the details are real. Made-up details turn up most in laws, prices, policy terms and doses. The real answer is usually one phone call away.`,
+      `The tool wasn't broken. It writes smooth text, and that isn't the same as checking the details are real. It can make up laws, prices, policy terms and doses. The real answer is often one phone call away.`,
     ],
   },
+
+  sources: [
+    {
+      quote: `large language models sometimes guess when uncertain, producing plausible yet incorrect statements instead of admitting uncertainty`,
+      who: `Kalai and others, OpenAI and Georgia Tech`,
+      title: `Why Language Models Hallucinate`,
+      date: `September 2025`,
+      url: `https://arxiv.org/abs/2509.04664`,
+    },
+    {
+      quote: `some rental car companies allow the vehicle to travel onboard and some do not`,
+      who: `Bluebridge Cook Strait Ferries`,
+      title: `Frequently asked questions`,
+      date: `Read 22 December 2026`,
+      url: `https://www.bluebridge.co.nz/frequently-asked-questions/`,
+    },
+  ],
 
   recall: {
     id: `home-ai-answer-recall`,
@@ -291,5 +308,5 @@ export const scenario = {
       context: `A second assistant can produce the same plausible invention. The insurer, the pharmacist or the document itself settles it.` },
   ],
 
-  tell: `AI invents most confidently on specific facts you could check, like laws, prices and doses. Check those at the source.`,
+  tell: `AI can make up specific facts, like laws, prices and doses, and still sound sure. Check those at the source.`,
 };
