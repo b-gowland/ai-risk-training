@@ -19,16 +19,11 @@
 }
 .skipLink:focus { transform: translateY(0); }
 
-/* The service bar: ink in light mode, a raised dark sheet in dark mode. The
-   focus ring on it is the marker yellow, which holds 3:1 on both. */
+/* A light bar on the page's own paper; dark only when the reader picks it. */
 .head {
-  background: #14161a;
-  color: #ffffff;
-  border-bottom: 3px solid var(--marker);
-  --focus: var(--marker);
-}
-@media (prefers-color-scheme: dark) {
-  .head { background: var(--sheet-2); color: var(--ink); }
+  background: var(--sheet);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .headInner {
   max-width: var(--wide);
@@ -70,9 +65,9 @@
 .navLink:hover { text-decoration: underline; }
 .barBtn, .sizeBtn {
   background: transparent;
-  border: 2px solid currentColor;
+  border: 1px solid var(--control);
 }
-.barBtn:hover, .sizeBtn:hover { background: rgba(255, 255, 255, 0.12); }
+.barBtn:hover, .sizeBtn:hover { background: var(--sheet-2); }
 
 /* On a narrow phone the bar wraps: the name on the first row, the buttons
    on the second, so nothing runs off the edge at 360 px or at a larger text
@@ -101,6 +96,15 @@
   align-items: center;
   gap: var(--sp-2) var(--sp-5);
   font-size: 0.9375rem;
+}
+.themeBtn {
+  min-height: var(--target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .footNav a {
   display: inline-flex;

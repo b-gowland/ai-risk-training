@@ -13,7 +13,9 @@ import { trackRoundFinished, trackRoundStarted } from '../utils/analytics.js';
 import { ROUNDS, RULE, TITLE, resultWords, roundUrl, tally, toneOf } from './cases.js';
 import s from './Round.module.css';
 
-export default function Round({ set = 'a', onList }) {
+// `nested`: the round sits under a page section with its own h2.
+export default function Round({ set = 'a', nested = false, onList }) {
+  const H = nested ? 'h3' : 'h2';
   const round = ROUNDS[set];
   const total = round.cases.length;
   const [answers, setAnswers] = useState([]);
@@ -45,11 +47,14 @@ export default function Round({ set = 'a', onList }) {
     setAt(at + 1);
   };
 
-  if (!c) return <End round={round} answers={answers} endRef={endRef} onList={onList} />;
+  if (!c) return <End H={H} round={round} answers={answers} endRef={endRef} onList={onList} />;
 
   const tone = answer && toneOf(c, answer);
   return (
     <section className={s.round} ref={caseRef} tabIndex={-1} aria-label={`${at + 1} of ${total}`} data-testid="round">
+      <div className={s.steps} aria-hidden="true">
+        {round.cases.map((x, i) => <span key={x.id} data-on={i <= at || undefined} />)}
+      </div>
       <div className={s.message}>
         <p className={s.messageHead}>
           <span><span className={s.kind}>{c.kind}</span> {c.from}</span>
@@ -60,7 +65,7 @@ export default function Round({ set = 'a', onList }) {
         </blockquote>
       </div>
 
-      <h2 className={s.question}>{c.question}</h2>
+      <H className={s.question}>{c.question}</H>
 
       {!answer ? (
         <ul className={s.choices}>
@@ -101,7 +106,7 @@ function verdict(c, answer) {
   return answer === 'go' ? `This one was fine to act on.` : `You didn't need to check this one.`;
 }
 
-function End({ round, answers, endRef, onList }) {
+function End({ H, round, answers, endRef, onList }) {
   const [copied, setCopied] = useState(false);
   const t = tally(round, answers);
   const url = roundUrl(round.id);
@@ -120,7 +125,7 @@ function End({ round, answers, endRef, onList }) {
 
   return (
     <section className={s.round} ref={endRef} tabIndex={-1} aria-labelledby="round-end" data-testid="round-end">
-      <h2 id="round-end" className={s.endTitle}>How you went</h2>
+      <H id="round-end" className={s.endTitle}>How you went</H>
       <dl className={s.counts}>
         <div>
           <dt>Needed a check, and you checked</dt>

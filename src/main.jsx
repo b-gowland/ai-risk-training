@@ -11,10 +11,12 @@ import Cards from './pages/Cards.jsx';
 import { NotFound } from './pages/NotFound.jsx';
 import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary.jsx';
 import { applyStoredTextSize } from './components/textSize.js';
+import { applyStoredTheme } from './components/theme.js';
 import './index.css';
 
-// Before the first paint, so a chosen text size doesn't jump.
+// Before the first paint, so a chosen text size or colour doesn't jump.
 applyStoredTextSize();
+applyStoredTheme();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

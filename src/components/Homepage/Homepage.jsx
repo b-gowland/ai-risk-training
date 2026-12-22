@@ -1,12 +1,15 @@
-// Home: one page. A round of five quick cases first (21 Dec 2026; it replaced
-// the single opening call, O5), then what the site is, the two featured situations (one per door, fixed, §3), then every
-// situation listed by door.
+// Home: one page, in the order a stranger needs it (22 Dec 2026, owner: "there
+// is nothing saying what that is, what to do after").
+//   1. What this is, with the kitchen-table picture and one button.
+//   2. The quick round, with how it works beside it.
+//   3. Whole situations: one At home, one At work, then the full list.
+//   4. The printable cards.
+// Before this, the round opened the page with no introduction, because the home
+// page was scored on how fast a visitor could play and not on whether they knew
+// what they were playing.
 //
-// Layout from the 6 Dec 2026 design sprint (prototype D, "civic workbook").
-// Stage 1 (14 Dec 2026, owner: light pictures and colour): each featured
-// situation opens with its door's setting picture, and each door has its
-// colour (rust for home, Prussian blue for work), always next to its words.
-// The pictures sit here and on the start screen, never beside a decision.
+// Pictures show a door's setting and sit here and on the start screen, never
+// beside a decision (placement rule I6), so none sits beside the round.
 
 import { Link } from 'react-router-dom';
 import { scenarios, FEATURED_PAIR } from '../../scenarios/index.js';
@@ -16,11 +19,11 @@ import Round from '../../round/Round.jsx';
 import { ROUNDS, TITLE, roundMinutesWords } from '../../round/cases.js';
 import s from './Homepage.module.css';
 
-// The app routes on the hash, so "#all" can't be a plain link.
-function toList() {
-  const list = document.getElementById('all');
-  list?.scrollIntoView({ block: 'start' });
-  list?.querySelector('h2')?.focus({ preventScroll: true });
+// The app routes on the hash, so "#all" and "#quick" can't be plain links.
+function goTo(id) {
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ block: 'start' });
+  el?.querySelector('h2')?.focus({ preventScroll: true });
 }
 
 export default function Homepage() {
@@ -31,27 +34,40 @@ export default function Homepage() {
   return (
     <main id="main-content" className={s.page} tabIndex={-1}>
       <section className={s.hero} aria-labelledby="home-title">
-        <h1 id="home-title" className={s.headline}>{TITLE}</h1>
-        <p className={s.intro}>Five messages and AI answers, {roundMinutesWords(ROUNDS.a)}. Some are fine to act on.</p>
-        <Round set="a" onList={toList} />
-        <p className={s.lede}>
-          Free practice for when AI goes wrong: a call that sounds like family, an AI answer
-          that&rsquo;s confidently wrong, a shortcut at work. You decide, then see what follows.
-        </p>
-        <p className={s.facts}>
-          The longer situations take {rangeDigits(scenarios)} each. Free, no sign-up, no grades.
-        </p>
+        <div className={s.heroWords}>
+          <h1 id="home-title" className={s.headline}>Free practice for AI scams and AI mistakes</h1>
+          <p className={s.lede}>
+            You get a message or an answer from AI, decide what you&rsquo;d do, and see what
+            happens. No sign-up and nothing to install.
+          </p>
+          <div className={s.heroFoot}>
+            <button type="button" className={s.start} onClick={() => goTo('quick')}>Try five quick ones</button>
+            <span>Takes {roundMinutesWords(ROUNDS.a)}</span>
+          </div>
+        </div>
+        <DoorArt door="home" className={s.heroArt} eager sizes="(min-width: 760px) 28rem, 100vw" />
+      </section>
 
+      <section className={s.quick} id="quick" aria-labelledby="quick-title">
+        <div className={s.quickWords}>
+          <h2 id="quick-title" className={s.sectionTitle} tabIndex={-1}>{TITLE}</h2>
+          <p>Five short messages and AI answers. For each one, choose what you&rsquo;d do. Some are fine to act on.</p>
+          <p>At the end you see how you went and get one rule to keep.</p>
+        </div>
+        <Round set="a" nested onList={() => goTo('all')} />
+      </section>
+
+      <section className={s.whole} aria-labelledby="whole-title">
+        <h2 id="whole-title" className={s.sectionTitle}>Then try a whole situation</h2>
+        <p className={s.sectionLine}>
+          You&rsquo;re in the story, and your choices change how it ends. Each takes {rangeDigits(scenarios)}.
+        </p>
         <div className={s.featured}>
           {pair.map((sc) => (
             <section key={sc.id} className={s.feature} data-door={sc.door} aria-labelledby={`f-${sc.id}`}>
-              <div className={s.featureTop}>
-                <DoorArt door={sc.door} className={s.featureArt} eager sizes="9rem" />
-                <div>
-                  <p className={s.kicker}>{sc.door === 'home' ? 'At home' : 'At work'}</p>
-                  <h2 id={`f-${sc.id}`} className={s.featureTitle}>{sc.title}</h2>
-                </div>
-              </div>
+              <DoorArt door={sc.door} className={s.featureArt} />
+              <p className={s.kicker}>{sc.door === 'home' ? 'At home' : 'At work'}</p>
+              <h3 id={`f-${sc.id}`} className={s.featureTitle}>{sc.title}</h3>
               <p className={s.featureHook}>{sc.hook}</p>
               <div className={s.featureFoot}>
                 <Link className={s.start} to={`/scenario/${sc.id}`} aria-describedby={`f-${sc.id}`}>
@@ -65,15 +81,15 @@ export default function Homepage() {
       </section>
 
       <section className={s.index} id="all" aria-labelledby="all-title">
-        <h2 id="all-title" className={s.indexTitle} tabIndex={-1}>All {scenarios.length} situations</h2>
-        <p className={s.indexSub}>Start with whichever one sounds most like your week.</p>
+        <h2 id="all-title" className={s.sectionTitle} tabIndex={-1}>All {scenarios.length} situations</h2>
+        <p className={s.sectionLine}>Start with whichever one sounds most like your week.</p>
         <div className={s.directory}>
           <Group label="At home" items={home} />
           <Group label="At work" items={work} />
         </div>
 
         <Link to="/cards" className={s.cards}>
-          <span className={s.cardsTitle}>Running a session?</span>
+          <span className={s.cardsTitle}>Running a group session?</span>
           <span className={s.cardsLine}>
             Every situation also comes as printable discussion cards for a table of three to
             six, at work, in a class or at a community group.

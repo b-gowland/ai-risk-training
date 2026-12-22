@@ -8,6 +8,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import RouteFocus from './components/RouteFocus.jsx';
 import RoutePageview from './components/RoutePageview.jsx';
 import TextSize from './components/TextSize.jsx';
+import Theme from './components/Theme.jsx';
 import s from './Shell.module.css';
 
 // HashRouter owns the URL fragment, so the browser's default jump to
@@ -26,7 +27,7 @@ function Mark() {
     <svg className={s.mark} width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
       <rect x="2" y="2" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
       <path d="M6 8h10M6 12h10" stroke="currentColor" strokeWidth="2" />
-      <path d="M6 16h6" stroke="var(--marker)" strokeWidth="2.5" />
+      <path d="M6 16h6" stroke="var(--marker)" strokeWidth="3" />
     </svg>
   );
 }
@@ -73,6 +74,7 @@ export default function App() {
               <Link to="/privacy">What we don&rsquo;t collect</Link>
               <a href="https://github.com/b-gowland/ai-risk-training" target="_blank" rel="noreferrer">Source code</a>
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Free to reuse (CC BY 4.0)</a>
+              <Theme className={s.themeBtn} />
               <span>Not legal or security advice.</span>
             </nav>
           </div>

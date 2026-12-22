@@ -114,7 +114,7 @@ export function Privacy() {
       <hr style={s.divider}/>
       <h2 style={s.h2}>Cookies and consent</h2>
       <p style={s.p}>This site sets no analytics cookies and does not create persistent visitor identifiers. It therefore does not show an analytics-cookie consent banner. You can inspect your browser's storage at any time.</p>
-      <p style={s.p}>If you change the text size, your browser remembers your choice on this device so the next page opens at the same size. It is stored only in your browser and is never sent to us or anyone else.</p>
+      <p style={s.p}>If you change the text size or switch to dark colours, your browser remembers your choice on this device so the next page opens the same way. It is stored only in your browser and is never sent to us or anyone else.</p>
 
       <hr style={s.divider}/>
       <h2 style={s.h2}>Contact</h2>
