@@ -1,4 +1,4 @@
-// The quick round, "Go ahead, or check first?" (Dec 2026).
+// The five quick questions on the phone at the top of the home page.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
@@ -12,7 +12,7 @@ import { byId, scenarios } from '../scenarios/index.js';
 
 const sets = Object.values(ROUNDS);
 const all = sets.flatMap((r) => r.cases);
-const button = (c, k) => screen.getByRole('button', { name: `${k === 'go' ? 'Go ahead:' : 'Check first:'} ${c[k].label}` });
+const button = (c, k) => screen.getByRole('button', { name: c[k].label });
 const renderRound = (set) => render(<MemoryRouter><Round set={set} /></MemoryRouter>);
 const play = (round, choose) => round.cases.forEach((c, i) => {
   fireEvent.click(button(c, choose(c, i)));
@@ -103,16 +103,29 @@ describe('playing a round', () => {
         });
         const t = tally(r, r.cases.map(() => k));
         const end = screen.getByTestId('round-end');
-        expect(document.activeElement).toBe(end);
-        expect(end.textContent).toContain(`${t.checked.n} of ${t.checked.of}`);
-        expect(end.textContent).toContain(`${t.went.n} of ${t.went.of}`);
+        expect(end.contains(document.activeElement)).toBe(true);
+        expect(screen.getByRole('heading', { name: `You read ${t.checked.n + t.went.n} of 5 right` })).toBeTruthy();
+        expect(end.textContent).toContain(`${t.checked.n} of the ${t.checked.of}`);
+        expect(end.textContent).toContain(`${t.went.n} of the ${t.went.of}`);
         expect(end.textContent).toContain(RULE);
         expect(screen.getByRole('link', { name: 'Play the other five' }).getAttribute('href')).toBe(`/round/${r.other}`);
       });
     }
   }
 
-  it('uses no grading word on any screen', () => {
+  it('always says what to do next: a story, the full list, or the other five', () => {
+    for (const r of sets) {
+      const onList = vi.fn();
+      render(<MemoryRouter><Round set={r.id} onList={onList} /></MemoryRouter>);
+      play(r, () => 'go');
+      expect(screen.getByRole('link', { name: `Now try a story: ${byId(r.longer).title}` }).getAttribute('href')).toBe(`/scenario/${r.longer}`);
+      fireEvent.click(screen.getByRole('button', { name: 'See all the stories' }));
+      expect(onList).toHaveBeenCalledTimes(1);
+      cleanup();
+    }
+  });
+
+  it('praises and scolds nobody', () => {
     for (const r of sets) {
       const { container } = renderRound(r.id);
       const seen = [];
@@ -120,7 +133,7 @@ describe('playing a round', () => {
         fireEvent.click(button(c, 'go')); seen.push(container.textContent);
         fireEvent.click(screen.getByRole('button', { name: /See (the next one|how you went)/ })); seen.push(container.textContent);
       });
-      expect(seen.join(' ')).not.toMatch(/\b(correct|incorrect|wrong!|well done|score|points)\b/i);
+      expect(seen.join(' ')).not.toMatch(/\b(incorrect|wrong!|well done|congratulations|score|points)\b/i);
       cleanup();
     }
   });
@@ -184,19 +197,32 @@ describe('where the round lives', () => {
     <MemoryRouter initialEntries={[path]}><Routes><Route path="/round/:set" element={<RoundPage />} /></Routes></MemoryRouter>
   );
 
-  it('opens the home page, before the situations', () => {
+  it('opens the home page, before the stories', () => {
     render(<MemoryRouter><Homepage /></MemoryRouter>);
-    const start = screen.getAllByRole('link', { name: /Start this situation/ })[0];
-    expect(screen.getByTestId('round').compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const stories = screen.getByRole('heading', { name: 'Then try a whole story' });
+    expect(screen.getByTestId('round').compareDocumentPosition(stories) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.body.textContent).toContain(roundMinutesWords(ROUNDS.a));
   });
 
-  it('from the home page, the result leads to the full list', () => {
+  it('the first words on the page say what this is and what to do', () => {
+    render(<MemoryRouter><Homepage /></MemoryRouter>);
+    const words = screen.getByRole('heading', { level: 1 }).parentElement.textContent;
+    for (const w of ['Free practice', 'AI scams', 'AI mistakes', 'Pick what you', 'No sign-up']) expect(words).toContain(w);
+  });
+
+  it('from the home page, the result leads to the story list', () => {
     Element.prototype.scrollIntoView = Element.prototype.scrollIntoView || (() => {});
     render(<MemoryRouter><Homepage /></MemoryRouter>);
     play(ROUNDS.a, () => 'go');
-    fireEvent.click(screen.getByRole('button', { name: /pick from the full list/ }));
-    expect(document.activeElement.id).toBe('all-title');
+    fireEvent.click(screen.getByRole('button', { name: 'See all the stories' }));
+    expect(document.activeElement.id).toBe('stories-title');
+  });
+
+  it('a shared link shows the whole home page, with that set on the phone', () => {
+    page('/round/b');
+    expect(screen.getByText(ROUNDS.b.cases[0].question)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Then try a whole story' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Play five more' }).getAttribute('href')).toBe('/round/a');
   });
 
   it('"Play the other five" starts the other set from its first case', () => {
@@ -216,7 +242,7 @@ describe('where the round lives', () => {
   });
 });
 
-describe('start screens (cleanup, 14 Dec 2026)', () => {
+describe('start screens', () => {
   it('pins the begin bar to the bottom while the player reads', () => {
     const rule = readFileSync('src/player/Player.module.css', 'utf8').match(/\.beginBar \{[^}]*\}/)?.[0] || '';
     expect(rule).toMatch(/position: sticky/);

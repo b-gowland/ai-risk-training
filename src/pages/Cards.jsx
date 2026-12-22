@@ -243,7 +243,7 @@ function FacilitatorSheet() {
         answer. The cards carry it.
       </p>
       <ol className={s.steps}>
-        <li><b>Deal the deck in order.</b> Cards 4, 5 and 7 have an orange band. Put those face down in a pile beside you.</li>
+        <li><b>Deal the deck in order.</b> Cards 4, 5 and 7 have an orange band at the top that says when to turn them over. Put those face down in a pile beside you.</li>
         <li><b>Read cards 1 and 2 aloud</b>, or pass them round. Let people look at the evidence properly; most of the discussion lives there.</li>
         <li><b>Card 3: everyone chooses privately.</b> Count to three and hold up fingers for A, B, C or D. Deciding before talking stops the loudest person setting the answer.</li>
         <li><b>Talk before you turn anything over.</b> Why did people pick differently? What would change their mind?</li>
@@ -311,12 +311,19 @@ export default function Cards() {
     let t;
     const onResize = () => { clearTimeout(t); t = setTimeout(fit, 150); };
     window.addEventListener('resize', onResize);
+    // Refit whenever the deck itself changes width, not only the window.
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onResize);
+    if (deckRef.current) watch?.observe(deckRef.current);
+    // A typeface can finish loading after the first fit, and change the wrapping.
     document.fonts?.ready?.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
     const after = () => setAll(false);
     window.addEventListener('afterprint', after);
     return () => {
       document.body.classList.remove(s.printScope);
       window.removeEventListener('resize', onResize);
+      watch?.disconnect();
+      document.fonts?.removeEventListener?.('loadingdone', fit);
       window.removeEventListener('afterprint', after);
       clearTimeout(t);
     };
@@ -335,10 +342,10 @@ export default function Cards() {
   return (
     <main id="main-content" className={`${a.page} ${s.page}`} tabIndex={-1}>
       <div className={`${a.inner} ${s.intro} ${s.screenOnly}`}>
-        <Link to="/" className={a.back}>← Back to the situations</Link>
+        <Link to="/" className={a.back}>Back to the stories</Link>
         <h1 className={a.h1}>Discussion cards</h1>
         <p className={a.lede}>
-          Every situation also comes as eight printable cards, for a table of three to six people
+          Every story also comes as eight printable cards, for a table of three to six people
           at work, in a class or at a community session. The group reads the situation, looks at
           the evidence, and everyone makes the call privately before anyone argues. Then the
           face-down cards come over.

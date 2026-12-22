@@ -1,4 +1,4 @@
-.page { width: 100%; background: var(--ground); }
+.page { width: 100%; background: linear-gradient(var(--sky), var(--ground) 20rem); }
 
 .inner {
   max-width: 44rem;
@@ -20,10 +20,10 @@
 
 .h1 {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   margin: 0 0 var(--sp-5);
 }
 
@@ -39,12 +39,10 @@
 
 .h2 {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: 800;
   font-size: var(--step-2);
   letter-spacing: -0.02em;
   margin: 0 0 var(--sp-4);
-  padding-bottom: var(--sp-3);
-  border-bottom: 3px solid var(--ink);
 }
 
 .p {
@@ -69,9 +67,10 @@
   position: absolute;
   left: 0;
   top: calc(var(--sp-3) + 0.7em);
-  width: 6px;
-  height: 6px;
-  background: var(--ink);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home);
 }
 .list li strong { font-family: var(--display); font-weight: 700; }
 
@@ -80,8 +79,9 @@
   font-size: var(--step-0);
   line-height: 1.55;
   color: var(--ink-2);
-  border-left: 3px solid var(--control);
-  padding: var(--sp-1) 0 var(--sp-1) var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--sheet-2);
+  border-radius: var(--r);
   margin: var(--sp-5) 0 0;
 }
 
@@ -94,11 +94,13 @@
 
 .primary {
   font-family: var(--display);
-  font-size: var(--step--1);
-  letter-spacing: 0;
+  font-size: 1.0625rem;
   background: var(--action);
   color: var(--action-ink);
   padding: 0.8rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -108,11 +110,15 @@
 
 .secondary {
   font-family: var(--display);
-  font-size: var(--step--1);
-  letter-spacing: 0;
+  font-size: 1.0625rem;
   border: 2px solid var(--ink);
   color: var(--ink);
-  padding: 0.7rem 1.15rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 18px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 .secondary:hover { background: var(--action); color: var(--action-ink); }

@@ -25,9 +25,9 @@ import sharp from 'sharp';
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'public', 'og.png');
 const WIDTH = 1200, HEIGHT = 630;
-// Captured at its real size: the first quick case and both answers fit, and
-// the words stay readable in a small preview.
-const SCALE = 1;
+// Captured a little larger than the picture, so the headline, the whole message
+// and both answers fit.
+const SCALE = 1.14;
 
 if (!existsSync(join(ROOT, 'dist', 'index.html'))) {
   console.error('No dist/. Run `npm run build` first.');
@@ -35,7 +35,8 @@ if (!existsSync(join(ROOT, 'dist', 'index.html'))) {
 }
 
 const mod = process.env.PLAYWRIGHT_MODULE;
-const { chromium } = await import(mod ? pathToFileURL(mod).href : 'playwright');
+const pw = await import(mod ? pathToFileURL(mod).href : 'playwright');
+const chromium = pw.chromium ?? pw.default.chromium;
 
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'error' });
 const url = server.resolvedUrls.local[0];
@@ -53,11 +54,12 @@ try {
   });
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(900); // the messages finish arriving
   // A font that was never declared also "checks" true, so look for faces
   // that actually loaded, and for the homepage itself.
   const loaded = await page.evaluate(() => [...document.fonts]
     .filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-  const missing = ['Schibsted Grotesk', 'Atkinson Hyperlegible Next'].filter((f) => !loaded.includes(f));
+  const missing = ['Gabarito', 'Atkinson Hyperlegible Next'].filter((f) => !loaded.includes(f));
   const isHome = await page.locator('a[href="#/scenario/home-voice-clone"], a[href*="/scenario/"]').count();
   if (!isHome) {
     console.error(`${url} did not serve the homepage. Not overwriting ${OUT}.`);

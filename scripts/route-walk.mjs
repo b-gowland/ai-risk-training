@@ -1,15 +1,13 @@
-// route-walk.mjs: play every choice of every scenario in a real browser and
-// check every screen on the way. It plans routes that together take each
-// choice at every decision at least once (about 70 routes), then plays each one
-// at a rotating size and colour scheme (360 light, 960x600, 360 dark, 1280x720),
-// so each scenario is seen at all four. On every screen it runs axe (WCAG 2.2
-// AA and best practice), and checks focus after each key press, 44 px targets,
-// focus-ring and button-edge contrast, sideways scroll, decision buttons in view
-// at 960x600, page errors, and that the ending shown is the one the route leads to.
+// route-walk.mjs: play every choice of every story in a real browser and check
+// every screen on the way. It plans routes that together take each choice at
+// every decision at least once (about 70 routes), then plays each one by
+// keyboard in a rotating set-up: a small phone, a learning platform's frame, a
+// phone whose device asks for dark mode, a laptop, and a phone at the largest
+// text size. On every screen it runs the shared checks (lib/page-audit.mjs), and
+// checks that focus is kept, that the decision buttons are in view at 960x600,
+// that nothing errors, and that the ending is the one the route leads to.
 // It also varies the warning-sign ticks, the takeaway answers and the reminder.
-//
-// Added 7 Dec 2026 after a one-route walk missed a dark-mode contrast fault
-// that only showed with every warning sign ticked.
+// site-check.mjs does the same for every other page.
 //
 //   npm run build && npx vite preview   (then, in another shell)
 //   PLAYWRIGHT_MODULE=... AXE_PATH=.../axe.min.js npm run route-walk -- [base-url] [scenario-id] [screenshot-dir]
@@ -20,14 +18,13 @@
 // The base URL defaults to http://localhost:4173/; the live site works too.
 import fs from 'node:fs';
 import { scenarios } from '../src/scenarios/index.js';
+import { auditPage, loadChromium, muteAnalytics, pool } from './lib/page-audit.mjs';
 
-const pw = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const chromium = pw.chromium ?? pw.default.chromium;
-const AXE = fs.readFileSync(process.env.AXE_PATH || 'node_modules/axe-core/axe.min.js', 'utf8');
 const BASE = process.argv[2] || 'http://localhost:4173/';
 const ONLY = process.argv[3] || '';
 const OUT = process.argv[4] || '';
-const VPS = [['360x740', 360, 740, 'light'], ['960x600', 960, 600, 'light'], ['360x740', 360, 740, 'dark'], ['1280x720', 1280, 720, 'light']];
+const VPS = [['360x740', 360, 740, 'light'], ['960x600', 960, 600, 'light'], ['390x844', 390, 844, 'dark'], ['1280x720', 1280, 720, 'light'], ['360x740', 360, 740, 'largest']];
+const AT_ONCE = Number(process.env.AT_ONCE) || 8; // most of each step is waiting, so eight fit on four cores
 
 const plans = [];
 for (const sc of scenarios) {
@@ -49,50 +46,25 @@ for (const sc of scenarios) {
 }
 const PLANS = plans;
 
-const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+const b = await loadChromium();
 {
   const report = { routes: 0, screens: 0, problems: [] };
   const firstOf = new Set();
-  for (const [ri, plan] of PLANS.entries()) {
-    if (ONLY && plan.scenario !== ONLY) continue;
+  await pool(PLANS, AT_ONCE, async (plan, ri) => {
+    if (ONLY && plan.scenario !== ONLY) return;
     const [k, w, h, scheme] = VPS[ri % VPS.length];
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: 'reduce', bypassCSP: true, acceptDownloads: true });
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, colorScheme: scheme === 'dark' ? 'dark' : 'light', reducedMotion: 'reduce', bypassCSP: true, acceptDownloads: true });
     const pg = await ctx.newPage();
     const errs = []; pg.on('pageerror', (x) => errs.push(x.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-    await pg.route('**/plausible.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
-    await pg.route('**/static.cloudflareinsights.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
-    const r = { axe: [], focusLost: [], small: [], hscroll: [], ring: [], edge: [], lms: [], wrong: [] };
+    await muteAnalytics(ctx);
+    if (scheme === 'largest') await pg.addInitScript(() => localStorage.setItem('airp-text-size', 'larger'));
+    const r = { page: [], focusLost: [], lms: [], wrong: [] };
     const tag = `${plan.scenario} r${ri} ${k} ${scheme}`;
     const shoot = OUT && !firstOf.has(plan.scenario + k + scheme) && (firstOf.add(plan.scenario + k + scheme), true);
     const audit = async (n, question = false) => {
       await pg.waitForTimeout(120);
       if (shoot) await pg.screenshot({ path: `${OUT}/${plan.scenario}-r${ri}-${k}-${scheme}-${n}.png`, fullPage: k !== '960x600' });
-      await pg.addScriptTag({ content: AXE });
-      const v = await pg.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] } })).violations.filter((x) => ['serious', 'critical', 'moderate'].includes(x.impact)).map((x) => `${x.id} ${x.nodes[0].target.join(' ')}`));
-      v.forEach((x) => r.axe.push(`${tag} ${n}: ${x}`));
-      const nt = await pg.evaluate(() => {
-        const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : null; };
-        const lum = ([R, G, B]) => [R, G, B].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-        const bgOf = (el) => { for (let p = el; p; p = p.parentElement) { const c = rgb(getComputedStyle(p).backgroundColor); if (c && (c.length < 4 || c[3] > 0.5)) return c.slice(0, 3); } return [255, 255, 255]; };
-        const out = { ring: [], edge: [], small: [] };
-        for (const el of document.querySelectorAll('main button, main a, header a, header button, footer a')) {
-          if (!el.offsetParent) continue;
-          const cs = getComputedStyle(el); const behind = bgOf(el.parentElement);
-          // the focus ring colour as the page sets it (outline when focused)
-          const fv = getComputedStyle(el).getPropertyValue('--focus').trim(); const probe = document.createElement('i'); probe.style.color = fv; el.parentElement.appendChild(probe); const oc = rgb(getComputedStyle(probe).color); probe.remove();
-          if (oc && ratio(oc.slice(0, 3), behind) < 3) out.ring.push(`${ratio(oc.slice(0, 3), behind).toFixed(2)} ${el.innerText.trim().slice(0, 25)}`);
-          const fill = rgb(cs.backgroundColor); const filled = fill && (fill.length < 4 || fill[3] > 0.5) && ratio(fill.slice(0, 3), behind) >= 3;
-          const boxed = ['Top', 'Right', 'Bottom', 'Left'].every((d) => parseFloat(cs['border' + d + 'Width']) > 0);
-          if (!filled && boxed) { const bc = rgb(cs.borderTopColor); if (bc && ratio(bc.slice(0, 3), behind) < 3) out.edge.push(`${ratio(bc.slice(0, 3), behind).toFixed(2)} ${el.innerText.trim().slice(0, 25)}`); }
-          const q = el.getBoundingClientRect();
-          const inline = cs.display === 'inline' && el.closest('p, li') && !el.closest('nav');
-          if (!inline && (q.height < 44 || q.width < 44)) out.small.push(`${el.innerText.trim().slice(0, 25)} ${Math.round(q.width)}x${Math.round(q.height)}`);
-        }
-        return out;
-      });
-      nt.ring.forEach((x) => r.ring.push(`${tag} ${n}: ${x}`)); nt.edge.forEach((x) => r.edge.push(`${tag} ${n}: ${x}`)); nt.small.forEach((x) => r.small.push(`${tag} ${n}: ${x}`));
-      if (await pg.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) r.hscroll.push(tag + ' ' + n);
+      for (const x of await auditPage(pg)) r.page.push(`${tag} ${n}: ${x}`);
       if (question && k === '960x600') {
         await pg.evaluate(() => window.scrollTo(0, 0));
         const hid = await pg.evaluate(() => [...document.querySelectorAll('main section[aria-label="Your decision"] button')].filter((e) => e.offsetParent && e.getBoundingClientRect().bottom > innerHeight).map((e) => e.innerText.trim().slice(0, 25)));
@@ -148,7 +120,7 @@ const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: proc
     report.routes++;
     process.stdout.write(`${ri + 1}/${PLANS.length} ${tag} -> ${Object.values(r).flat().length} problems\n`);
     await ctx.close();
-  }
+  });
   await b.close();
   report.problems.forEach((x) => console.log(x));
   console.log(`Routes ${report.routes}, screens ${report.screens}, problems ${report.problems.length}`);

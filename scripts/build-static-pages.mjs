@@ -67,6 +67,7 @@ const server = await createServer({
 const { scenarios } = await server.ssrLoadModule('/src/scenarios/index.js');
 // Times come from the content (src/engine/timing.js), never typed in.
 const { minutesWords, minutesShort, isoDuration, spell } = await server.ssrLoadModule('/src/engine/timing.js');
+const { sceneSvg } = await server.ssrLoadModule('/src/scenes/scenes.js');
 const { ROUNDS, TITLE: ROUND_TITLE, RULE: ROUND_RULE, roundMinutes, roundMinutesWords } = await server.ssrLoadModule('/src/round/cases.js');
 await server.close();
 
@@ -76,62 +77,53 @@ const esc = (s) =>
   String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ── Shared chrome ────────────────────────────────────────────────────
-// Minimal, inline, on-brand: the app's "civic workbook" look and the shared
-// brand tokens (design sprint, 6 Dec 2026). Ink and paper, Schibsted
-// Grotesk for headings, Atkinson Hyperlegible Next for text, no all-capitals
-// labels. Values follow src/tokens.css (generated from the brand tokens);
-// they are written out here so these pages carry no build-hash CSS
-// dependency that an unrelated asset rename could break.
+// Minimal and inline. Values follow src/tokens.css; they are written out here
+// so these pages carry no build-hash CSS dependency that an unrelated asset
+// rename could break.
 const STYLE = `
-:root{--ground:#fff;--sheet:#fff;--sheet-2:#f5f5f3;--ink:#14161a;--ink-2:#3c4048;--muted:#5d626b;
---rule:#dddfe2;--control:#80858d;--marker:#ffe14d;--focus:#2457d6;
---display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+:root{--ink:#2b0a3d;--ink-2:#4d3560;--muted:#5f4a70;--rule:#e5dbec;--sky:#bfe6f8;--focus:#1236a8;
+--display:Gabarito,'Trebuchet MS',Arial,sans-serif;
 --body:'Atkinson Hyperlegible Next',-apple-system,'Segoe UI',Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root{--ground:#121417;--sheet:#1a1d21;--sheet-2:#202328;
---ink:#ecebe7;--ink-2:#c9c8c3;--muted:#9c9fa6;--rule:#2c3036;--control:#767b84;--marker:#f2d43c;--focus:#7aa2ff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:1.0625rem;
-line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff linear-gradient(var(--sky),#fff 24rem) no-repeat;color:var(--ink);font-family:var(--body);
+font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--ink);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 header.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 1rem;
-padding:2px 1rem;min-height:52px;background:#14161a;color:#fff;border-bottom:3px solid var(--marker)}
-header.bar a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;
-font-family:var(--display);font-weight:700}
-header.bar nav{display:flex;align-items:center;gap:1rem}
-header.bar nav a{font-family:var(--body);font-weight:600;font-size:.9375rem}
-header.bar :focus-visible{outline-color:#ffe14d}
-main{max-width:44rem;margin:1.5rem auto;padding:1.5rem;background:var(--sheet);
-border:1px solid var(--rule);border-top:4px solid var(--ink);border-radius:3px}
-main.wide{max-width:60rem}
-@media (max-width:30rem){main{margin:.75rem;padding:1rem}}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.15;
-letter-spacing:-.01em;margin:0 0 1rem}
-h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.25;
-border-bottom:2px solid var(--ink);padding-bottom:.4rem;margin:2rem 0 1rem}
-p{font-size:1.0625rem;line-height:1.6;margin:0 0 1rem;max-width:40rem}
-.tell{font-family:var(--display);font-size:1.25rem;line-height:1.4;font-weight:700;
-padding-left:1rem;border-left:4px solid var(--ink);margin:1.5rem 0}
-h2.q{font-size:1.25rem;border-bottom:none;padding:0;margin:2rem 0 .5rem}
-h2.q+.tell{margin-top:.5rem}
-.meta{font-size:.9375rem;font-weight:700;color:var(--ink-2);margin:0 0 .25rem}
+max-width:72rem;margin:0 auto;padding:.5rem 1.5rem;min-height:60px}
+header.bar a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;text-decoration:none;
+font-family:var(--display);font-weight:800;font-size:1.1875rem}
+header.bar nav{display:flex;align-items:center;gap:1.25rem}
+header.bar nav a{font-family:var(--body);font-weight:600;font-size:1rem}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.5rem 2rem}
+main.wide{max-width:72rem}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(2.25rem,6vw,3.5rem);line-height:1.02;
+letter-spacing:-.025em;margin:0 0 1rem;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:1.625rem;line-height:1.15;margin:2.25rem 0 .75rem}
+p{line-height:1.6;margin:0 0 1rem;max-width:40rem}
+.scene{display:block;width:min(22rem,100%);height:auto;border-radius:18px;margin:0 0 1.5rem}
+.field{border-radius:26px;padding:1.5rem 1.5rem .5rem;margin:0 0 1.5rem}
+.field.home{background:#f58a70}.field.work{background:#ffcf52}
+.tell{font-family:var(--display);font-size:1.375rem;line-height:1.35;font-weight:700;
+padding:1.25rem 1.5rem;background:#ffd84a;border-radius:20px;margin:1rem 0 1.5rem}
+h2.q{font-size:1.375rem;margin:2rem 0 .5rem}
+.meta{font-weight:700;margin:0 0 .25rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-.btn{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:1rem;
-padding:0 1.25rem;text-decoration:none;border:2px solid var(--control);border-radius:3px;color:var(--ink)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.btn{display:inline-flex;align-items:center;min-height:52px;font-family:var(--display);font-weight:700;font-size:1.125rem;
+padding:.5rem 1.5rem;text-decoration:none;border:2px solid var(--ink);border-radius:18px;color:var(--ink);background:#fff}
+.btn.primary{background:var(--ink);color:#fff}
 .rows{list-style:none;margin:0;padding:0}
 .rows li{border-bottom:1px solid var(--rule);padding:.6rem 0}
 .rows a.play{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;min-height:44px;
-padding-top:.3rem;text-decoration:none;color:var(--ink);font-weight:700}
+padding-top:.3rem;text-decoration:none;font-weight:700}
 .rows a.play:hover span:first-child{text-decoration:underline}
-.rows .go{flex-shrink:0;font-size:.9375rem;font-weight:600;color:var(--ink-2);white-space:nowrap}
-.rows a.about{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;color:var(--ink-2)}
-.doorlabel{display:inline-block;font-weight:700;font-size:.9375rem;margin-bottom:.5rem;color:var(--ink-2)}
-p.door{font-weight:600;font-size:.9375rem;color:var(--ink-2);margin:0 0 .5rem}
-h1.title{margin:0 0 1rem}
+.rows .go{flex-shrink:0;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.rows a.about{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2)}
+p.door{font-weight:700;margin:0 0 .5rem}
 .coldOpen p{font-size:1.25rem;line-height:1.5;margin:0 0 .75rem}
-footer{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:var(--muted);font-size:.9375rem}
-footer a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+footer{background:var(--ink);color:#fff;margin-top:3rem;padding:1.75rem 1.5rem 2.5rem;--focus:#ffd84a}
+footer p{max-width:69rem;margin:0 auto}
+footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 `.trim();
 
 // Structured data is generated from the scenario registry. If a field it
@@ -171,7 +163,7 @@ function checkLd(where, ld) {
 // are served from this site (public/fonts), not Google Fonts (26 Nov).
 const FONTS = `<link href="/fonts/fonts.css" rel="stylesheet">`;
 
-const OG_ALT = 'AI Risk Practice: Go ahead, or check first? A voice message that sounds like your son asks for $400.';
+const OG_ALT = 'AI Risk Practice: Would you act on this? A voice message on a phone, from someone who sounds like your son, asks for $400.';
 const HEAD = ({ title, description, canonical, jsonLd, image = `${SITE}/og.png`, imageAlt = OG_ALT }) => `<meta charset="UTF-8" />
 ${CSP_META}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -197,8 +189,8 @@ ${PLAUSIBLE}
 ${FONTS}
 <style>${STYLE}</style>`;
 
-const CHROME_HEAD = `<header class="bar"><a href="/">AI Risk Practice</a><nav aria-label="Site"><a href="/cards/">Run a session</a><a href="/#/about">About</a></nav></header>`;
-const CHROME_FOOT = `<footer><p style="max-width:none;margin:0">
+const CHROME_HEAD = `<header class="bar"><a href="/">AI Risk Practice</a><nav aria-label="Site"><a href="/cards/">Printable cards</a><a href="/#/about">About</a></nav></header>`;
+const CHROME_FOOT = `<footer><p>
 AI Risk Practice. Not legal or security advice.
 <a href="https://github.com/b-gowland/ai-risk-training">Source code</a></p></footer>`;
 
@@ -225,7 +217,7 @@ function scenarioRows(door) {
       // decision (5 Oct). The quiet "about" link keeps the static page one
       // tap away and crawlable from here.
       (s) => `<li><a class="play" href="/#/scenario/${s.id}"><span>${esc(s.shelfLine)}</span>
-<span class="go">${minutesShort(s)} &rarr;</span></a>
+<span class="go">${minutesShort(s)}</span></a>
 <a class="about" href="/scenarios/${s.id}/">About this one</a></li>`
     )
     .join('\n');
@@ -233,9 +225,9 @@ function scenarioRows(door) {
 
 const scenariosIndexHtml = page({
   head: HEAD({
-    title: `All ${spell(scenarios.length)} situations — AI Risk Practice`,
+    title: `All ${spell(scenarios.length)} stories — AI Risk Practice`,
     description:
-      `${cap(spell(scenarios.length))} short, specific situations about AI going wrong, at home and at work. Free, no login, nothing to install.`,
+      `${cap(spell(scenarios.length))} short stories about AI going wrong, at home and at work. You make the choices. Free, no login, nothing to install.`,
     canonical: `${SITE}/scenarios/`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -249,8 +241,8 @@ const scenariosIndexHtml = page({
     },
   }),
   body: `<main class="wide">
-<h1>All ${spell(scenarios.length)} situations</h1>
-<p>Short, specific situations about AI going wrong, at home and at work. You decide
+<h1>All ${spell(scenarios.length)} stories</h1>
+<p>Short stories about AI going wrong, at home and at work. You decide
 with incomplete information, then see what follows. Nothing is scored. Pick whichever one
 sounds most like your week.</p>
 <h2>At home</h2>
@@ -268,9 +260,8 @@ writeFileSync(join(DIST, 'scenarios', 'index.html'), scenariosIndexHtml);
 // Link previews on Reddit, LinkedIn, Slack and email are mostly the image.
 // Each scenario has its own 1200×630 JPG (WebP previews are unreliable on
 // LinkedIn): a card with the door, the title and the hook, in the brand
-// fonts, rendered by `npm run share-cards` into public/og/ and committed, as
-// og.png is. They replaced crops of the starter watercolours (design sprint,
-// 6 Dec 2026). A missing card fails the build rather than shipping a broken
+// type, rendered by `npm run share-cards` into public/og/ and committed, as
+// og.png is. A missing card fails the build rather than shipping a broken
 // preview.
 
 for (const s of scenarios) {
@@ -288,13 +279,14 @@ for (const s of scenarios) {
   const standing = s.standing ? `<p><span class="meta">You are</span><br>${esc(s.standing)}</p>` : '';
 
   const body = `<main>
-<p class="door">${DOOR[s.door]}</p>
-<h1 class="title">${esc(s.title)}</h1>
+<div class="field ${s.door}"><p class="door">${DOOR[s.door]}</p>
+<h1>${esc(s.title)}</h1>
+${sceneSvg(s.id, 'class="scene" width="240" height="180"')}</div>
 <div class="coldOpen">${s.coldOpen.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 <div class="actions">
 <a class="btn primary" href="/#/scenario/${s.id}">${esc(s.begin || 'Start')}</a>
 </div>
-<p class="meta">${cap(minutesWords(s))} · no login · nothing scored</p>
+<p class="meta">${cap(minutesWords(s))}, no login, nothing scored</p>
 ${standing}
 ${canWhat}
 <h2 class="q">${esc(s.question)}</h2>
@@ -390,8 +382,8 @@ for (const r of Object.values(ROUNDS)) {
 <div class="coldOpen">${c.lines.map((l) => `<p>${esc(l)}</p>`).join('\n')}</div>
 <p>${esc(c.question)}</p>
 <div class="actions"><a class="btn primary" href="/#/round/${r.id}">Play the five</a></div>
-<p class="meta">${cap(roundMinutesWords(r))} · no login · nothing graded</p>
-<div class="actions"><a class="btn" href="/scenarios/">See all situations</a></div>
+<p class="meta">${cap(roundMinutesWords(r))}, no login</p>
+<div class="actions"><a class="btn" href="/scenarios/">See all the stories</a></div>
 </main>`,
   }));
 }
@@ -402,7 +394,7 @@ const cardsHtml = page({
   head: HEAD({
     title: 'Discussion cards — AI Risk Practice',
     description:
-      'Every situation also comes as eight printable cards for a table of three to six people, at work, in a class, or at a community session.',
+      'Every story also comes as eight printable cards for a table of three to six people, at work, in a class, or at a community session.',
     canonical: `${SITE}/cards/`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -416,7 +408,7 @@ const cardsHtml = page({
   }),
   body: `<main>
 <h1>Discussion cards</h1>
-<p>Every situation also comes as eight printable cards, for a table of three to six people
+<p>Every story also comes as eight printable cards, for a table of three to six people
 at work, in a class or at a community session. The group reads the situation, looks at the
 evidence, and everyone makes the call privately before anyone argues. Then the face-down
 cards come over.</p>
@@ -504,10 +496,9 @@ if (!indexHtml.includes('<div id="root"></div>')) {
 
 const fallback = `<div id="root"><main class="wide">
 <h1>${ROUND_TITLE}</h1>
-<p>Five quick messages and AI answers, ${roundMinutesWords(ROUNDS.a)}. Some are fine.</p>
+<p>Free practice for AI scams and AI mistakes. Five messages and AI answers, ${roundMinutesWords(ROUNDS.a)}. Some are traps and some are fine.</p>
 <div class="actions"><a class="btn primary" href="/#/round/a">Play the five</a></div>
-<p>Short, specific situations about AI going wrong, at home and at work. You decide
-with incomplete information, then see what follows. Free, no login, nothing to
+<p>Then pick a story. You make the choices, and they change how it ends. Free, no login, nothing to
 install.</p>
 <h2>At home</h2>
 <ul class="rows">${scenarioRows('home')}</ul>

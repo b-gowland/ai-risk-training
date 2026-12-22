@@ -1,12 +1,13 @@
-// Stage 1 (14 Dec 2026): pictures and colour on today's product, the ringing
-// call card (text only) and clearer feedback after a choice (O2).
+// The ringing call card, feedback after a choice, and where the drawings go.
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { readFileSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import Decision from '../player/Decision.jsx';
 import Debrief from '../player/Debrief.jsx';
 import Homepage from '../components/Homepage/Homepage.jsx';
+import Setup from '../player/Setup.jsx';
+import { SCENES } from '../scenes/scenes.js';
 import { scenarios, byId } from '../scenarios/index.js';
 
 const noop = () => {};
@@ -71,39 +72,34 @@ describe('feedback after a choice (O2)', () => {
   });
 });
 
-describe('where pictures may appear (I6, 14 Dec 2026)', () => {
-  it('home page: one setting picture per featured door, all with empty alt text', () => {
-    render(<MemoryRouter><Homepage /></MemoryRouter>);
-    const art = [...document.querySelectorAll('img[src*="/art/"]')];
-    expect(art.length).toBeGreaterThan(0);
-    for (const img of art) expect(img.getAttribute('alt')).toBe('');
-    expect(screen.getByTestId('door-art-home')).toBeTruthy();
-    expect(screen.getByTestId('door-art-work')).toBeTruthy();
+describe('the drawings', () => {
+  it('every story has its own, in the list and on its start screen, hidden from screen readers', () => {
+    for (const sc of scenarios) expect(SCENES[sc.id], sc.id).toBeTruthy();
+    expect(new Set(Object.values(SCENES)).size).toBe(Object.keys(SCENES).length);
+    const { unmount } = render(<MemoryRouter><Homepage /></MemoryRouter>);
+    for (const sc of scenarios) expect(screen.getByTestId(`scene-${sc.id}`).closest('[aria-hidden="true"]') || screen.getByTestId(`scene-${sc.id}`).querySelector('[aria-hidden="true"]'), sc.id).toBeTruthy();
+    unmount();
+    render(<Setup scenario={home} onBegin={noop} />);
+    expect(screen.getByTestId('scene-home-voice-clone')).toBeTruthy();
   });
 
-  it('never beside a decision or an outcome', () => {
+  it('never sit beside a decision or an outcome, where they could hint at the answer', () => {
     for (const sc of scenarios) for (const n of Object.values(sc.nodes)) {
       if (!n.decision) continue;
       const { container, unmount } = render(<Decision node={n} path={[]} index={1} minDepth={3} onCommit={noop} onAdvance={noop} />);
-      expect(container.querySelector('img'), `${sc.id}`).toBeNull();
+      expect(container.querySelector('img, [data-testid^="scene-"]'), `${sc.id}`).toBeNull();
       unmount();
     }
-    const outcome = Object.values(home.outcomes || {})[0];
-    if (outcome) {
-      const { container } = render(<Debrief outcome={outcome} path={[]} onClose={noop} />);
-      expect(container.querySelector('img')).toBeNull();
-    }
+    const { container } = render(<Debrief outcome={Object.values(home.outcomes)[0]} path={[]} onClose={noop} />);
+    expect(container.querySelector('img, [data-testid^="scene-"]')).toBeNull();
   });
 
-  it('keeps every picture small: under 100 kB each, under 260 kB together', () => {
-    const files = readdirSync('public/art');
-    const sizes = files.map((f) => statSync(`public/art/${f}`).size);
-    for (const [i, b] of sizes.entries()) expect(b, files[i]).toBeLessThan(100_000);
-    expect(sizes.reduce((a, b) => a + b, 0)).toBeLessThan(260_000);
+  it('stay small: every drawing together is under 40 kB', () => {
+    expect(statSync('src/scenes/scenes.js').size).toBeLessThan(40_000);
   });
 
-  it('says on the About page that the drawings were made with AI', () => {
-    expect(readFileSync('src/pages/About.jsx', 'utf8')).toMatch(/made with an AI image tool/);
+  it('are declared on the About page as made with AI', () => {
+    expect(readFileSync('src/pages/About.jsx', 'utf8')).toMatch(/drawings were made with AI/);
   });
 });
 

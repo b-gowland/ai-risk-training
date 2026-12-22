@@ -35,6 +35,7 @@ import Setup from './Setup.jsx';
 import Decision from './Decision.jsx';
 import Debrief from './Debrief.jsx';
 import Close from './Close.jsx';
+import useField from '../components/useField.js';
 import s from './Player.module.css';
 
 export default function ScenarioPlayer() {
@@ -96,6 +97,9 @@ function ScenarioMachine({ id }) {
     }
   }, [state.phase, state.outcomeId, scenario, outcome]);
 
+  const wash = scenario ? `var(--${scenario.door}-wash)` : 'var(--sky)';
+  useField(wash, scenario && wash);
+
   if (!scenario) {
     // An old link to a retired scenario is a real and common case, not an
     // error. Say so plainly and offer what can be played now, and where to
@@ -104,11 +108,11 @@ function ScenarioMachine({ id }) {
     return (
       <main id="main-content" className={s.missing} tabIndex={-1} ref={stageRef}>
         <h1 className={s.title}>
-          {retired ? 'This scenario has been retired' : 'That situation isn\u2019t here'}
+          {retired ? 'This story has been retired' : 'That story isn\u2019t here'}
         </h1>
         <p>
           {retired
-            ? 'It was part of an earlier version of the app. The situations you can play now are one tap away.'
+            ? 'It was part of an earlier version of the app. The stories you can play now are one tap away.'
             : 'The link may be old or mistyped. Everything that is playable is one tap away.'}
         </p>
         <p className={s.missingLinks}>
@@ -158,7 +162,7 @@ function ScenarioMachine({ id }) {
   };
 
   return (
-    <main id="main-content" className={s.stage} tabIndex={-1} ref={stageRef}>
+    <main id="main-content" className={s.stage} data-door={scenario.door} tabIndex={-1} ref={stageRef}>
       {state.phase === STATES.SETUP && (
         <Setup scenario={scenario} onBegin={begin} />
       )}

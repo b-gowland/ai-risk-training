@@ -16,14 +16,12 @@ import { fileURLToPath } from 'node:url';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'fonts');
 
-// The brand fonts since the 6 Dec 2026 design sprint: Schibsted Grotesk for
-// headings, Atkinson Hyperlegible Next for text (made for low-vision readers),
-// IBM Plex Mono for addresses inside artefacts. They replaced Archivo, Archivo
-// Black and Newsreader.
-const CSS_URL = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap';
+// Gabarito for headings and buttons, Atkinson Hyperlegible Next for text (made
+// for low-vision readers), IBM Plex Mono for addresses inside the evidence.
+const CSS_URL = 'https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap';
 // A current browser's user agent, so Google returns woff2 with unicode ranges.
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const LICENCES = { 'Schibsted Grotesk': 'schibstedgrotesk', 'Atkinson Hyperlegible Next': 'atkinsonhyperlegiblenext', 'IBM Plex Mono': 'ibmplexmono' };
+const LICENCES = { 'Gabarito': 'gabarito', 'Atkinson Hyperlegible Next': 'atkinsonhyperlegiblenext', 'IBM Plex Mono': 'ibmplexmono' };
 
 const get = async (url, as = 'text') => {
   const res = await fetch(url, { headers: { 'User-Agent': UA } });

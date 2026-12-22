@@ -27,7 +27,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { scenarios } from '../scenarios/index.js';
 import { downloadReminder, scenarioUrl } from './reminder.js';
-import { DoorTile } from '../components/DoorArt/DoorArt.jsx';
+import Scene from '../scenes/Scene.jsx';
 import { minutesWords } from '../engine/timing.js';
 import { groupSources } from './sources.js';
 import s from './Player.module.css';
@@ -234,7 +234,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
               {nextUp.map((sc) => (
                 <li key={sc.id}>
                   <Link to={`/scenario/${sc.id}`} className={s.nextRow} data-door={sc.door}>
-                    <DoorTile door={sc.door} className={s.nextTile} />
+                    <Scene id={sc.id} className={s.nextTile} />
                     <span className={s.nextText}>
                       <span className={s.nextDoor}>{sc.door === 'home' ? 'At home' : 'At work'}</span>
                       <span className="srOnly">: </span>
@@ -244,7 +244,7 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
                 </li>
               ))}
             </ul>
-            <Link className={s.allLink} to="/">See all situations</Link>
+            <Link className={s.allLink} to="/" state={{ to: 'stories' }}>See all the stories</Link>
           </section>
         )}
 

@@ -1,20 +1,5 @@
-/* ─────────────────────────────────────────────────────────────────────────
-   AI Risk Practice: one system for the free app, the paid module and the
-   commercial site (design sprint, 6 Dec 2026).
-
-   The structure is the "civic workbook" (prototype D, proto/d/): a plain
-   service bar, sheets of paper with one strong top rule, the evidence beside
-   the question on wide screens, and the takeaway as a card you can print.
-   The colours, type and motion are the shared brand tokens in tokens.css
-   (generated; never edit it). Ink and paper; the marker yellow is kept for
-   flagged evidence only.
-
-   What it avoids, on purpose (frontend-design trait list, sprint M5): cream
-   grounds, serif display type, all-capitals labels, monospace eyebrows,
-   middle dots and arrow glyphs as decoration. Decoration is extraneous load
-   for learners (Sundararajan and Adesope, 2020), so pictures in the player
-   are the scenario's own objects (artefacts), never illustration.
-   ───────────────────────────────────────────────────────────────────────── */
+/* AI Risk Practice: the base styles. Colours, type and corners are in
+   tokens.css; the drawings are in scenes/. */
 
 @import './tokens.css';
 
@@ -27,12 +12,11 @@
   --sp-6: 2rem;
   --sp-7: 3rem;
   --sp-8: 4rem;
-  --wide: 62rem;
+  --wide: 72rem;
   --target: 44px;
 }
 
-/* Text size (sprint experience review, 6 Dec: Be Connected and Take Five
-   offer one; M4). Set from the header, remembered on this device only. */
+/* Text size: set from the header, remembered on this device only. */
 html[data-size='large'] { font-size: 112.5%; }
 html[data-size='larger'] { font-size: 125%; }
 
@@ -52,9 +36,9 @@ body {
 
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }
@@ -96,9 +80,11 @@ img { max-width: 100%; display: block; }
   border: 0;
 }
 
-/* Door colours (Stage 1, 14 Dec 2026; Ink & Proof, brand §16, free app
-   only). Any element with data-door gets --door for its edges and labels.
-   Always paired with the door's words ("At home", "At work"), never colour
-   alone. */
-[data-door='home'] { --door: var(--door-home); }
-[data-door='work'] { --door: var(--door-work); }
+/* Every story is at home or at work. Any element with data-door gets those
+   colours; the words "At home" or "At work" are always there too. */
+[data-door='home'] { --door: var(--door-home); --door-field: var(--home); --door-wash: var(--home-wash); }
+[data-door='work'] { --door: var(--door-work); --door-field: var(--work); --door-wash: var(--work-wash); }
+
+/* The text size button: the words where there's room, "Aa" on a phone. */
+.textSizeShort { display: none; font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+@media (max-width: 40rem) { .textSizeLong { display: none; } .textSizeShort { display: inline; } }

@@ -1,5 +1,4 @@
-// The civic-workbook port (design sprint, 6 Dec 2026): what it added that the
-// older tests don't cover.
+// Text size, printing, marked lines and other details the older tests don't cover.
 
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
@@ -73,7 +72,7 @@ describe('the takeaway card', () => {
 });
 
 describe('marked transcript lines', () => {
-  it('turns every grey in a marked line to the marker ink, so it passes contrast in dark mode', async () => {
+  it('turns every grey in a marked line to the marker ink', async () => {
     const { readFileSync } = await import('node:fs');
     const css = readFileSync('src/components/Artefact/Artefact.module.css', 'utf8');
     expect(css).toMatch(/\.lines li\.marked \.time[^{]*\{ color: var\(--marker-ink\)/);

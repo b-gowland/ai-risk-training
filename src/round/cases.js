@@ -1,5 +1,5 @@
-// "Go ahead, or check first?": two sets of five quick cases (Dec 2026).
-// It opens the home page and replaced the single opening call (O5).
+// "Would you act on this?": two sets of five quick questions (Dec 2026).
+// Set A is on the phone at the top of the home page.
 //
 // Why it exists: practice where every case is a trap teaches people to
 // distrust everything. Here about half the cases are fine to act on, and the
@@ -9,7 +9,7 @@
 // Writing a case:
 // - `needs` is 'check' or 'go'. A 'go' case must be honestly safe: it asks
 //   for nothing, or a mistake costs nothing, or waiting is the danger.
-// - Both buttons keep their order in every case ("Go ahead", "Check first"),
+// - The act-on-it button always comes first and the checking one second,
 //   so position says nothing. round.test.jsx holds the balance and lengths.
 // - `needless` is the tone of checking when there was no need: 'partial'
 //   (some time lost) unless the delay itself does harm.
@@ -21,7 +21,7 @@
 import { WORDS_PER_MINUTE, SECONDS_PER_DECISION, wordCount, spell } from '../engine/timing.js';
 import { SITE } from '../player/reminder.js';
 
-export const TITLE = `Go ahead, or check first?`;
+export const TITLE = `Would you act on this?`;
 
 // The page a link or a reminder opens (scripts/build-static-pages.mjs).
 export const roundUrl = (id) => `${SITE}/round/${id}/`;

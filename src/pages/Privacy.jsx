@@ -6,11 +6,15 @@ import { Link } from 'react-router-dom';
 
 const s = {
   page: {
-    maxWidth: 640,
+    width: '100%',
+    background: 'linear-gradient(var(--sky), var(--ground) 20rem)',
+  },
+  inner: {
+    maxWidth: '44rem',
     margin: '0 auto',
-    padding: '40px 24px 64px',
+    padding: '2rem 1rem 4rem',
     fontFamily: 'var(--body)',
-    lineHeight: 1.75,
+    lineHeight: 1.6,
     color: 'var(--ink)',
   },
   back: {
@@ -18,15 +22,15 @@ const s = {
     alignItems: 'center',
     minHeight: 44,
     marginBottom: 32,
-    fontSize: 16,
-    color: 'var(--muted)',
+    fontSize: '1rem',
+    color: 'var(--ink)',
     textDecoration: 'none',
   },
-  h1: { fontSize: 26, fontWeight: 700, marginBottom: 8, color: 'var(--ink)' },
-  h2: { fontSize: 17, fontWeight: 600, marginTop: 36, marginBottom: 8, color: 'var(--ink)' },
-  p:  { marginBottom: 14, fontSize: 17, color: 'var(--ink-2)' },
+  h1: { fontSize: 'clamp(2.25rem, 8vw, 3.75rem)', fontWeight: 800, lineHeight: 1.02, marginBottom: 12, color: 'var(--ink)' },
+  h2: { fontSize: '1.625rem', fontWeight: 800, marginTop: 36, marginBottom: 8, color: 'var(--ink)' },
+  p:  { marginBottom: 14, fontSize: '1.0625rem', color: 'var(--ink-2)' },
   ul: { paddingLeft: 20, marginBottom: 14 },
-  li: { fontSize: 17, color: 'var(--ink-2)', marginBottom: 6 },
+  li: { fontSize: '1.0625rem', color: 'var(--ink-2)', marginBottom: 6 },
   strong: { fontWeight: 600, color: 'var(--ink)' },
   a:  { color: 'var(--ink)', textDecoration: 'underline' },
   divider: { border: 'none', borderTop: '1px solid var(--rule)', margin: '28px 0' },
@@ -35,7 +39,8 @@ const s = {
 export function Privacy() {
   return (
     <main id="main-content" style={s.page} tabIndex={-1}>
-      <Link to="/" style={s.back}>← Back</Link>
+      <div style={s.inner}>
+      <Link to="/" style={s.back}>Back to the stories</Link>
       <h1 style={s.h1}>Privacy notice</h1>
       <p style={s.p}>This notice covers the AI Risk Practice app (<a style={s.a} href="https://app.airiskpractice.org/" target="_blank" rel="noopener noreferrer">app.airiskpractice.org</a>). The reference library and the governance baseline closed on 28 November 2026; their addresses now redirect and collect nothing.</p>
 
@@ -119,6 +124,7 @@ export function Privacy() {
       <hr style={s.divider}/>
       <h2 style={s.h2}>Contact</h2>
       <p style={s.p}>Questions about this privacy notice or the data practices described here: <a style={s.a} href="mailto:hello@airiskpractice.org">hello@airiskpractice.org</a></p>
+      </div>
     </main>
   );
 }

@@ -123,13 +123,11 @@ for (const sc of targets) {
   }
 
   /* ── Featured on the home page ──────────────────────────────── */
-  // The door pictures are shared per door (public/art, Stage 1, 14 Dec
-  // 2026); the old per-scenario watercolours and their fields were removed.
   if (FEATURED.includes(sc.id)) {
     if (!sc.hook) fail('door', `featured on the doorway but has no hook`);
     else if (sc.hook.length > 105) warn('door', `hook is ${sc.hook.length} chars — long for display size`);
   }
-  if (sc.scene || sc.doorScene) fail('fields', `scene and doorScene were removed on 14 Dec 2026; the door pictures live in public/art`);
+  if (sc.scene || sc.doorScene) fail('fields', `scene and doorScene are gone; every story's drawing is in src/scenes/scenes.js`);
 
   /* ── Graph integrity ─────────────────────────────────────────── */
   const nodes = sc.nodes || {};

@@ -1,7 +1,7 @@
 // Text size: three steps, remembered on this device only (localStorage; never
 // sent anywhere, as the Privacy page says). Older-adult services offer one
 // (Be Connected, Take Five), and browser zoom is not something every player
-// knows about (design sprint experience review, 6 Dec 2026, M4).
+// knows about.
 
 import { useEffect, useState } from 'react';
 import { KEY, stored } from './textSize.js';
@@ -31,7 +31,8 @@ export default function TextSize({ className }) {
       onClick={() => setSize(next.id)}
       aria-label={`Text size: ${SIZES[i].label}. Change to ${next.label}`}
     >
-      <span aria-hidden="true">Text size: {SIZES[i].label}</span>
+      <span aria-hidden="true" className="textSizeLong">Text size</span>
+      <span aria-hidden="true" className="textSizeShort">Aa</span>
     </button>
   );
 }
