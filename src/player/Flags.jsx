@@ -4,8 +4,8 @@
 // product review (kept privately) had listed as a trial. Tapping
 // details before choosing is a small forcing step: it asks the player to look
 // at the evidence before acting on the feeling. After the choice, the reveal
-// separates the warning signs from the details that settle nothing either
-// way, which is the transferable part.
+// separates the warning signs from the details that don't prove
+// anything, which is the transferable part.
 //
 // Nothing is recorded. The step is skippable, and choices never depend on it.
 

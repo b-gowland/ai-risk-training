@@ -287,7 +287,7 @@ export const scenario = {
 
   recall: {
     id: `e1-recall`,
-    prompt: `A different team says their AI shortlisting tool "can't be biased. We removed name, age, gender and postcode from the inputs." Does that settle it?`,
+    prompt: `A different team says their AI shortlisting tool "can't be biased. We removed name, age, gender and postcode from the inputs." Does that make it fair?`,
     options: [
       { id: `a`, quality: `poor`, label: `Yes. With those fields removed, the model has nothing to be biased on`,
         note: `Models can work out removed details from other clues, like university, career gaps, hobbies and phrasing. "We stripped the obvious fields" is the false reassurance this scenario warns about.` },

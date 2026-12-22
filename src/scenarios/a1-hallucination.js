@@ -217,7 +217,7 @@ export const scenario = {
       heading: `The client held. The fix is with the partners.`,
       tone: `warn`,
       score: 75,
-      reaction: `Asking whether the tool belongs in client work at all is the right instinct, and it isn't yours to settle.`,
+      reaction: `Asking whether the tool belongs in client work at all is the right instinct, and it isn't yours to decide.`,
       description: [
         { when: `n_response.a`, text: `You admitted it fast, and the relationship held.` },
         { when: `n_response.b`, text: `You checked before calling back, then told them straight, and the relationship held.` },

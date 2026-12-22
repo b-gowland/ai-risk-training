@@ -90,6 +90,7 @@ On top of those:
 - **Consequences show what happened.** The debrief explains why. Don't end a consequence on a lesson.
 - **Dialogue and artefacts are judged on realism.** Lower case, typos and fragments are right in a text message or a log line.
 - **Quotations of law are never reworded.**
+- **Name the question.** A heading or question has to say what is being checked, on its own. A player couldn't tell what "What settles it?" and "What settles nothing either way" were settling, or why (23 Dec 2026). Write "How do you make sure it's him?" and "These don't prove it's Mum". A test stops "settles it" coming back.
 
 ### 3.4 Endings and takeaways (tells, cards, the last line people remember)
 

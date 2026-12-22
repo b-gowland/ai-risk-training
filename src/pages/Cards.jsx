@@ -203,7 +203,7 @@ export function Deck({ sc, printedOn }) {
       </ol>
     </Card>,
 
-    <Card key={7} sc={sc} n={7} role="What settles it" reveal="Face down until everyone has answered card 6"
+    <Card key={7} sc={sc} n={7} role="The answers" reveal="Face down until everyone has answered card 6"
       prompt="Where does this show up in your own week?">
       <ol className={`${s.opts} ${s.revealOpts}`}>
         {sc.recall.options.map((o, i) => (
