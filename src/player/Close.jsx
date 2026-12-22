@@ -1,9 +1,9 @@
-// Close — one screen. Why it worked, does it transfer, what to take.
+// Close — one screen. What to take, why it worked, does it transfer.
 //
-// The frame analysis moved here from the debrief so the whole ending is two
-// screens rather than five. It leads, because it is the transferable half:
-// what made this look legitimate is the thing that shows up again in a
-// different disguise.
+// The check to keep leads, with its share buttons (Dec 2026). It used to sit
+// below the analysis and a question, past the first screen on a phone, where
+// most people would never see it. The analysis comes next: what made this look
+// legitimate is the thing that shows up again in a different disguise.
 //
 // §4.6 Recall: one item, formative, ungated, never scored. Retrieval practice
 //   is the strongest-evidenced mechanic in the research (g≈0.50–0.61), and it
@@ -45,16 +45,16 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
 
   // Answering or skipping unmounts the button that was pressed. Move focus to
   // what appeared in its place (the answer, else the next question, else the
-  // tell), so keyboard and screen-reader users keep their place (WCAG 2.4.3).
+  // next section), so keyboard and screen-reader users keep their place (WCAG 2.4.3).
   const recallRef = useRef(null);
   const twinRef = useRef(null);
   const twinHeadRef = useRef(null);
-  const tellRef = useRef(null);
+  const actRef = useRef(null);
   const focusAfter = (...refs) => requestAnimationFrame(() => refs.find((r) => r.current)?.current.focus());
   const seen = useRef({ recallAnswer, twinAnswer });
   useEffect(() => {
-    if (recallAnswer && recallAnswer !== seen.current.recallAnswer) focusAfter(recallRef, twinHeadRef, tellRef);
-    if (twinAnswer && twinAnswer !== seen.current.twinAnswer) focusAfter(twinRef, tellRef);
+    if (recallAnswer && recallAnswer !== seen.current.recallAnswer) focusAfter(recallRef, twinHeadRef, actRef);
+    if (twinAnswer && twinAnswer !== seen.current.twinAnswer) focusAfter(twinRef, actRef);
     seen.current = { recallAnswer, twinAnswer };
   }, [recallAnswer, twinAnswer]);
 
@@ -92,34 +92,70 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
   return (
     <article className={`${s.screen} ${s.sheet} ${s.medium}`} tabIndex={-1} aria-labelledby="close-title">
       <div className={s.body}>
-        <h1 id="close-title" className={s.beatTitle}>Why this was easy to get wrong</h1>
-        {(() => {
-          const frame = scenario.debrief.frame;
-          const explicit = scenario.debrief.keyLine;
-          // Derive a lead line from the first sentence if none is given.
-          const first = frame[0] || '';
-          const m = first.match(/^(.*?[.!?])(\s+)(.*)$/s);
-          const lead = explicit || (m ? m[1] : first);
-          const rest = explicit ? frame : (m ? [m[3], ...frame.slice(1)] : frame.slice(1));
-          return (
-            <>
-              <p className={s.keyLine}>{lead}</p>
-              <div className={s.proseSoft}>
-                {rest.filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
-              </div>
-              {scenario.sources?.length > 0 && (
-                <ul className={s.sources} aria-label="Sources">
-                  {groupSources(scenario.sources).map((src) => (
-                    <li key={src.url}>
-                      Source: {src.who}, <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>,
-                      {' '}{src.date}: {src.quotes.map((q, i) => <span key={i}>{i > 0 && ' '}&ldquo;{q}&rdquo;</span>)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          );
-        })()}
+        {/* The check to keep, as a card you can print on A6 on its own.
+            Printing it prints this card alone (named page). */}
+        <section className={s.tellBlock} aria-labelledby="close-title">
+          <h1 id="close-title" className={s.beatTitle}>The check to keep</h1>
+          <div className={s.card}>
+            <div className={s.cardHead}>
+              <span>AI Risk Practice</span>
+              <span>{scenario.title}</span>
+            </div>
+            <blockquote className={s.tell}>{scenario.tell}</blockquote>
+            <p className={s.cardFoot}>{link}</p>
+          </div>
+          <div className={s.shareRow}>
+            <a
+              className={s.primaryLink}
+              href={`https://wa.me/?text=${encodeURIComponent(familyText)}`}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => onShared?.('whatsapp')}
+            >
+              {whatsappLabel}
+            </a>
+            <button type="button" className={s.secondary} onClick={shareTell}>
+              {copied ? 'Copied' : 'Share this'}
+            </button>
+            <button type="button" className={s.secondary} onClick={() => window.print()}>
+              Print it as a card
+            </button>
+            <button type="button" className={s.secondary} onClick={addReminder}>
+              Add a calendar reminder for two weeks
+            </button>
+          </div>
+        </section>
+
+        <section className={s.closeSection}>
+          <h2 className={s.sectionHead}>Why this was easy to get wrong</h2>
+          {(() => {
+            const frame = scenario.debrief.frame;
+            const explicit = scenario.debrief.keyLine;
+            // Derive a lead line from the first sentence if none is given.
+            const first = frame[0] || '';
+            const m = first.match(/^(.*?[.!?])(\s+)(.*)$/s);
+            const lead = explicit || (m ? m[1] : first);
+            const rest = explicit ? frame : (m ? [m[3], ...frame.slice(1)] : frame.slice(1));
+            return (
+              <>
+                <p className={s.keyLine}>{lead}</p>
+                <div className={s.proseSoft}>
+                  {rest.filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
+                </div>
+                {scenario.sources?.length > 0 && (
+                  <ul className={s.sources} aria-label="Sources">
+                    {groupSources(scenario.sources).map((src) => (
+                      <li key={src.url}>
+                        Source: {src.who}, <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>,
+                        {' '}{src.date}: {src.quotes.map((q, i) => <span key={i}>{i > 0 && ' '}&ldquo;{q}&rdquo;</span>)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            );
+          })()}
+        </section>
 
         <section className={s.closeSection}>
           <h2 className={s.sectionHead}>{scenario.recall.prompt}</h2>
@@ -175,42 +211,8 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
           </section>
         )}
 
-        {/* The check to keep, as a card you can print on A6 on its own.
-            Printing it prints this card alone (named page). */}
-        <section className={s.tellBlock} aria-labelledby="tell-head">
-          <h2 id="tell-head" className={s.sectionHead}>The check to keep</h2>
-          <div className={s.card}>
-            <div className={s.cardHead}>
-              <span>AI Risk Practice</span>
-              <span>{scenario.title}</span>
-            </div>
-            <blockquote className={s.tell} ref={tellRef} tabIndex={-1}>{scenario.tell}</blockquote>
-            <p className={s.cardFoot}>{link}</p>
-          </div>
-          <div className={s.shareRow}>
-            <a
-              className={s.primaryLink}
-              href={`https://wa.me/?text=${encodeURIComponent(familyText)}`}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => onShared?.('whatsapp')}
-            >
-              {whatsappLabel}
-            </a>
-            <button type="button" className={s.secondary} onClick={shareTell}>
-              {copied ? 'Copied' : 'Share this'}
-            </button>
-            <button type="button" className={s.secondary} onClick={() => window.print()}>
-              Print it as a card
-            </button>
-            <button type="button" className={s.secondary} onClick={addReminder}>
-              Add a calendar reminder for two weeks
-            </button>
-          </div>
-        </section>
-
         <section className={s.closeSection}>
-          <h2 className={s.sectionHead}>One thing you could do this week</h2>
+          <h2 className={s.sectionHead} ref={actRef} tabIndex={-1}>One thing you could do this week</h2>
           <ul className={s.options}>
             {[...scenario.act, { id: 'none', label: `None of these fits` }].map((a) => (
               <li key={a.id}>

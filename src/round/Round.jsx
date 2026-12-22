@@ -33,8 +33,10 @@ export default function Round({ set = 'a', onStep, onList }) {
     const el = !c ? endRef.current : answer ? resultRef.current : caseRef.current;
     if (!el) return;
     el.focus({ preventScroll: true });
-    // Bring the top of the phone back only if the reader has scrolled past it.
-    if (el.getBoundingClientRect().top < 0) el.scrollIntoView?.({ block: 'start' });
+    // Bring the top of the phone up if the reader has scrolled past it, or if
+    // what happened would run off the bottom of the screen.
+    const { top, bottom } = el.getBoundingClientRect();
+    if (top < 0 || (answer && bottom > window.innerHeight)) (caseRef.current ?? el).scrollIntoView?.({ block: 'start' });
   }, [at, answer, c]);
 
   const pick = (choice) => {
@@ -56,9 +58,10 @@ export default function Round({ set = 'a', onStep, onList }) {
     <section className={s.phone} aria-label={`Question ${at + 1} of ${total}`} data-testid="round">
       <div className={s.screen} ref={caseRef} tabIndex={-1}>
         <Steps now={at + 1} total={total} />
+        {/* The message stays, so you can look at it again knowing what it was. */}
+        <Message c={c} answered={Boolean(answer)} />
         {!answer ? (
           <>
-            <Message c={c} />
             <h2 className={s.question}>{c.question}</h2>
             <ul className={s.choices}>
               {['go', 'check'].map((k) => (
@@ -78,6 +81,7 @@ export default function Round({ set = 'a', onStep, onList }) {
                 {verdict(c, answer)}
               </p>
               <p>{c[answer].reaction}</p>
+              <p className={s.keep}><strong>{c.needs === 'check' ? 'The check:' : 'How to tell:'}</strong> {c.keep}</p>
             </div>
             <button type="button" className={s.full} onClick={next}>
               {at + 1 < total ? 'See the next one' : 'See how you went'}
@@ -167,13 +171,15 @@ function End({ round, answers, endRef, onList }) {
         </ul>
         <span className="srOnly" role="status">{copied ? 'Copied' : ''}</span>
 
-        <ul className={s.sources} aria-label="Sources">
-          {round.sources.map((src) => (
-            <li key={src.url}>
-              Source for {src.claim}: {src.who}, <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>
-            </li>
-          ))}
-        </ul>
+        {round.sources.length > 0 && (
+          <ul className={s.sources} aria-label="Sources">
+            {round.sources.map((src) => (
+              <li key={src.url}>
+                Source for {src.claim}: {src.who}, <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

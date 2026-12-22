@@ -78,3 +78,9 @@
   .lines p, .asked { padding-block: 0.3rem; }
   .who { margin-bottom: 6px; }
 }
+/* Once answered, the words stay and the drawing makes room for the result. */
+@media (max-height: 700px) {
+  [data-answered] .wave { display: none; }
+  [data-answered] .who { margin-bottom: 6px; }
+  [data-answered] .lines { margin-bottom: 6px; }
+}

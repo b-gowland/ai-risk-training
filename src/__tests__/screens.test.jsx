@@ -194,6 +194,15 @@ describe('Close', () => {
     }
   });
 
+  it('puts the check and its share buttons before everything else', () => {
+    render(<Close {...props} />);
+    const why = screen.getByRole('heading', { name: 'Why this was easy to get wrong' });
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('The check to keep');
+    for (const el of [screen.getByText(f2.tell), screen.getByRole('button', { name: 'Share this' })]) {
+      expect(el.compareDocumentPosition(why) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it('offers a skip on recall — it is never gated', () => {
     render(<Close {...props} />);
     expect(screen.getByText('Skip this')).toBeTruthy();

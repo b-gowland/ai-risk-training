@@ -11,10 +11,10 @@ const ICON = {
 // Heights of a voice message's bars, in twentieths.
 const BARS = [6, 12, 8, 16, 20, 11, 7, 14, 18, 9, 13, 19, 10, 6, 15, 12, 17, 8, 11, 5, 14, 9, 6];
 
-export default function Message({ c }) {
+export default function Message({ c, answered }) {
   const icon = ICON[c.look];
   return (
-    <div className={s.message} data-look={c.look}>
+    <div className={s.message} data-look={c.look} data-answered={answered || undefined}>
       <div className={s.who}>
         <span className={s.avatar} aria-hidden="true">
           {icon ? <svg viewBox="0 0 24 24" width="24" height="24"><path d={icon} /></svg> : c.from[0]}
