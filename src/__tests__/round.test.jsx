@@ -143,9 +143,39 @@ describe('playing a round', () => {
     expect(file).toContain('DTSTART;VALUE=DATE:20270104');
   });
 
-  it('stores nothing and sends nothing', () => {
+  it('stores nothing, and loads nothing that could send an answer', () => {
     const src = ['Round.jsx', 'RoundPage.jsx', 'cases.js'].map((f) => readFileSync(`src/round/${f}`, 'utf8')).join('');
-    expect(src).not.toMatch(/<audio|new Audio|speechSynthesis|localStorage|sessionStorage|fetch\(|track[A-Z]|plausible/);
+    expect(src).not.toMatch(/<audio|new Audio|speechSynthesis|localStorage|sessionStorage|fetch\(|plausible/);
+  });
+
+  // The Privacy page: "started or finished, and which of the two sets …
+  // your answers and your result are not sent".
+  it.each(sets.map((r) => [r.id, r]))('set %s: sends one start and one finish, whatever the answers', async (id, round) => {
+    const sent = [];
+    for (const choose of [() => 'go', () => 'check', (c) => c.needs]) {
+      window.plausible = vi.fn();
+      renderRound(id);
+      expect(window.plausible).not.toHaveBeenCalled();
+      play(round, choose);
+      sent.push(window.plausible.mock.calls);
+      cleanup();
+    }
+    delete window.plausible;
+    const expected = [['Round Started', { props: { set: id } }], ['Round Finished', { props: { set: id } }]];
+    for (const calls of sent) expect(calls).toEqual(expected);
+    const { Privacy } = await import('../pages/Privacy.jsx');
+    const { container } = render(<MemoryRouter><Privacy /></MemoryRouter>);
+    expect(container.textContent).toContain('a round of five quick cases was started or finished');
+  });
+
+  it('a round left part-way counts as started, not finished', () => {
+    window.plausible = vi.fn();
+    renderRound('a');
+    fireEvent.click(button(ROUNDS.a.cases[0], 'go'));
+    fireEvent.click(screen.getByRole('button', { name: 'See the next one' }));
+    fireEvent.click(button(ROUNDS.a.cases[1], 'go'));
+    expect(window.plausible.mock.calls.map((c) => c[0])).toEqual(['Round Started']);
+    delete window.plausible;
   });
 });
 

@@ -16,7 +16,7 @@ paths; the static pages and existing links depend on it, so it stays.
 | Route | Renders |
 |---|---|
 | `/` | `Homepage` — the first round of five quick cases, then every scenario by door |
-| `/round/:set` | `RoundPage` — one round (`a` or `b`) on its own, for shared links and the reminder. Cases and rules for writing them: `src/round/cases.js`. Nothing is stored or sent |
+| `/round/:set` | `RoundPage` — one round (`a` or `b`) on its own, for shared links and the reminder. Cases and rules for writing them: `src/round/cases.js`. Answers are never stored or sent; two anonymous events count rounds started and finished |
 | `/scenario/:id` | `ScenarioPlayer` |
 | `/cards` | `Cards` — printable discussion cards |
 | `/about`, `/privacy` | Static pages |
@@ -72,7 +72,7 @@ closed; an unknown type throws in development.
 
 ## Scenarios
 
-`src/scenarios/index.js` is the registry, and the nine files it imports are
+`src/scenarios/index.js` is the registry, and the files it imports are
 the only scenarios in the repo. The pre-rebuild scenarios were deleted in
 October 2026; they are in git history before that if ever needed.
 
