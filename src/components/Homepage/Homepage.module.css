@@ -9,9 +9,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 25rem);
   gap: var(--sp-7);
-  align-items: center;
+  align-items: start;
 }
-.words { padding-bottom: var(--sp-6); }
+/* Pinned by its top, so the headline stays put when the phone grows. */
+.words { padding: clamp(3rem, 14vh, 8.5rem) 0 var(--sp-6); }
 .headline { font-size: var(--step-4); font-weight: 900; line-height: 0.96; letter-spacing: -0.03em; margin-bottom: var(--sp-5); }
 .lede { font-size: 1.3125rem; line-height: 1.45; max-width: 27em; margin-bottom: var(--sp-4); }
 .facts { font-weight: 600; }

@@ -5,6 +5,7 @@
 .list { display: flex; flex-direction: column; background: var(--door-field); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-4) var(--sp-4); }
 .door { font-size: 1.75rem; margin: 0 var(--sp-2) var(--sp-4); }
 .rows { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--sp-2); }
+.rows li { display: grid; }
 .row {
   display: grid;
   grid-template-columns: minmax(5rem, 7.5rem) minmax(0, 1fr);
@@ -15,7 +16,11 @@
   color: var(--ink);
   border-radius: 18px;
   text-decoration: none;
+  transition: transform var(--t-base) var(--ease);
 }
+.pic svg { transition: transform var(--t-slow) var(--ease); }
+.row:hover .pic svg { transform: scale(1.07); }
+.row:active { transform: scale(0.985); }
 .row:hover { background: var(--door-wash); }
 .row:hover .name { text-decoration: underline; text-decoration-thickness: 2px; }
 .name { display: block; font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; text-wrap: balance; }

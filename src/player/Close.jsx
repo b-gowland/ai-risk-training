@@ -175,8 +175,8 @@ export default function Close({ scenario, recallAnswer, actChoice, onRecall, onR
           </section>
         )}
 
-        {/* The check to keep, as a card you can print on A6 (design sprint,
-            6 Dec 2026). Printing it prints this card alone (named page). */}
+        {/* The check to keep, as a card you can print on A6 on its own.
+            Printing it prints this card alone (named page). */}
         <section className={s.tellBlock} aria-labelledby="tell-head">
           <h2 id="tell-head" className={s.sectionHead}>The check to keep</h2>
           <div className={s.card}>

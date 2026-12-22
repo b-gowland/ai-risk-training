@@ -130,15 +130,13 @@ apostrophes.
 an `at`: where that sign is in the node's artefact. It is a line index in a
 transcript, or `source` (the caller line) or `note` (the note under it).
 Ticking the item highlights that place before the reveal, so the checklist
-and the artefact teach the same thing (design sprint, 6 Dec 2026). Give `at`
+and the artefact teach the same thing. Give `at`
 to every item on a node or to none: if only the right signs highlighted, the
 highlight would give the answer away. Each value must point at something
 that exists.
 
-**Pictures** come from the door (`door: home | work`), not the scenario:
-`public/art/` holds one picture per door. The old per-scenario watercolours
-and the `scene` and `doorScene` fields were removed on 14 Dec 2026; the audit
-fails if either field comes back.
+**Pictures:** each story has one small drawing in `src/scenes/scenes.js`, keyed by
+its id. A new story needs one; a test checks.
 
 ---
 

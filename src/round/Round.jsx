@@ -11,6 +11,7 @@ import { downloadReminder } from '../player/reminder.js';
 import { byId } from '../scenarios/index.js';
 import { trackRoundFinished, trackRoundStarted } from '../utils/analytics.js';
 import { ROUNDS, RULE, TITLE, resultWords, roundUrl, tally, toneOf } from './cases.js';
+import Message from './Message.jsx';
 import s from './Round.module.css';
 
 export default function Round({ set = 'a', onStep, onList }) {
@@ -57,17 +58,7 @@ export default function Round({ set = 'a', onStep, onList }) {
         <Steps now={at + 1} total={total} />
         {!answer ? (
           <>
-            <div className={s.who}>
-              <span className={s.avatar} aria-hidden="true">{c.from[0]}</span>
-              <p>
-                <strong>{c.from}</strong>
-                <span className="srOnly">, </span>
-                <span className={s.kind}>{c.kind}</span>
-              </p>
-            </div>
-            <blockquote className={s.lines}>
-              {c.lines.map((l) => <p key={l}>{l}</p>)}
-            </blockquote>
+            <Message c={c} />
             <h2 className={s.question}>{c.question}</h2>
             <ul className={s.choices}>
               {['go', 'check'].map((k) => (
@@ -135,6 +126,18 @@ function End({ round, answers, endRef, onList }) {
         <Steps now={answers.length} total={answers.length} />
         <h2 id="round-end" className={s.endTitle}>You read {read} of {answers.length} right</h2>
         <p className={s.counts}>You {resultWords(t)}.</p>
+        <ul className={s.recap}>
+          {round.cases.map((c, i) => {
+            const tone = toneOf(c, answers[i]);
+            return (
+              <li key={c.id} data-tone={tone}>
+                <ToneMark tone={tone} />
+                <span>{c.short}</span>
+                <span className="srOnly">: {verdict(c, answers[i])}</span>
+              </li>
+            );
+          })}
+        </ul>
         <div className={s.rule}>
           <h3>One rule to keep</h3>
           <p>{RULE}{round.extra && ` ${round.extra}`}</p>

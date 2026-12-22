@@ -4,14 +4,11 @@
 // place: the screen does not change to deliver a verdict, and no word in it
 // grades the choice. The player draws the conclusion.
 //
-// O2 (owner, 14 Dec 2026): the play-through found players couldn't tell a
-// good choice from a poor one, because the tone was a thin side border that
-// all but vanished in dark mode. The consequence now sits on a tinted panel
-// with a strong edge and a shape (a tick, a half circle, a warning triangle),
-// still with no grading word on screen. The shape has a short text
-// equivalent for screen readers (WCAG 1.1.1), worded as what happened.
+// The consequence sits on a tinted panel with a strong edge and a shape (a
+// tick, a half circle, a warning triangle) and no grading word on screen. The
+// shape has a short text equivalent for screen readers (WCAG 1.1.1).
 //
-// Layout (design sprint, 6 Dec 2026, prototype D): when there is evidence (an
+// Layout: when there is evidence (an
 // artefact) and a question, they sit side by side on wide screens, so the
 // player can look at the call while they answer, and the question is in view
 // in a 960x600 LMS frame. On a phone they stack in reading order.
@@ -47,7 +44,7 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     setFlagState({ node, picked, done: picked });
     requestAnimationFrame(() => promptRef.current?.focus());
   };
-  // The ringing call card (Stage 1, 14 Dec 2026): a call artefact with `ring`
+  // The ringing call card: a call artefact with `ring`
   // shows the phone ringing first. The question waits until the call is read.
   const [callRead, setCallRead] = useState(null);
   const evidenceRef = useRef(null);
@@ -67,12 +64,12 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     return set;
   }, [node.flags, mine.picked, revealedChoice]);
 
-  // After a choice, "Keep going" can sit below the fold on a laptop (found in
-  // a play-through at 1536x730, 14 Dec 2026), so the player sees the
+  // After a choice, "Keep going" can sit below the fold on a laptop
+  // (1536x730), so the player sees the
   // consequence and no way on. Focus the consequence without jumping, then
   // bring the button into view with the least scrolling that shows it.
   //
-  // Stage 1 QA (14 Dec 2026): scrolling the button into view could push the
+  // Scrolling the button into view could push the
   // consequence itself off the top at 1536x730 (125%), so the player saw the
   // warning signs but not what their choice did. Scroll only as far as keeps
   // the top of the consequence in view; the consequence wins over the button.
@@ -87,8 +84,8 @@ export default function Decision({ node, path, revealedChoice, onCommit, onAdvan
     const needed = a.bottom - window.innerHeight + 16;
     const room = r.top - 16;
     // The consequence opens where the choices were, so if the page was
-    // already scrolled down its top can sit above the screen (live QA,
-    // 14 Dec: the voice-clone call at 960x600 hid "You chose:"). Then
+    // already scrolled down its top can sit above the screen (the
+    // voice-clone call at 960x600 hid "You chose:"). Then
     // scroll up to it; otherwise scroll down as far as the rule above allows.
     const by = room < 0 ? room : Math.min(needed, room);
     if (by !== 0) window.scrollBy({ top: by, behavior: 'auto' });

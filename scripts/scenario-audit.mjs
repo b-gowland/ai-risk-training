@@ -81,8 +81,6 @@ const REQUIRED = [
 // plain Node — importing it here would couple this audit to the bundler.
 const registrySrc = readFileSync(join(ROOT, 'src/scenarios/index.js'), 'utf8');
 const registryIds = [...registrySrc.matchAll(/from\s+'\.\/([a-z0-9-]+)\.js'/g)].map((m) => m[1]);
-const FEATURED = [...(registrySrc.match(/FEATURED_PAIR = \[([\s\S]*?)\]/)?.[1] || '')
-  .matchAll(/[`'"]([a-z0-9-]+)[`'"]/g)].map((m) => m[1]);
 
 const scenarios = [];
 for (const fileId of registryIds) {
@@ -122,11 +120,9 @@ for (const sc of targets) {
     warn('setup', `coldOpen is ${sc.coldOpen.length} lines; §3 says three or four`);
   }
 
-  /* ── Featured on the home page ──────────────────────────────── */
-  if (FEATURED.includes(sc.id)) {
-    if (!sc.hook) fail('door', `featured on the doorway but has no hook`);
-    else if (sc.hook.length > 105) warn('door', `hook is ${sc.hook.length} chars — long for display size`);
-  }
+  /* ── The hook, on the story's page and share picture ─────────── */
+  if (!sc.hook) fail('hook', 'no hook');
+  else if (sc.hook.length > 105) warn('hook', `hook is ${sc.hook.length} chars — long for a share picture`);
   if (sc.scene || sc.doorScene) fail('fields', `scene and doorScene are gone; every story's drawing is in src/scenes/scenes.js`);
 
   /* ── Graph integrity ─────────────────────────────────────────── */

@@ -1,0 +1,80 @@
+.who { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.who p { margin: 0; line-height: 1.25; min-width: 0; }
+.who strong { display: block; font-family: var(--display); font-size: 1.1875rem; }
+.kind { color: var(--ink-2); }
+.avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--field, var(--pink));
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.375rem;
+}
+.avatar path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+[data-look='ai'] .avatar { background: var(--ink); }
+[data-look='ai'] .avatar path { fill: #fff; stroke: none; }
+
+.lines { margin: 0 0 var(--sp-3); display: grid; gap: 6px; justify-items: start; }
+.lines p, .asked {
+  margin: 0;
+  padding: 0.6rem 0.95rem;
+  background: var(--chat-in);
+  border-radius: 6px 20px 20px 20px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.lines p { animation: arrive 0.4s var(--ease) both; }
+.lines p:nth-last-child(2):not(:only-child) { animation-delay: 0.25s; }
+.lines p:last-child:not(:only-child) { animation-delay: 0.5s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+
+/* What you asked sits on your side of the chat. */
+.asked { width: fit-content; max-width: 88%; margin: 0 0 6px auto; background: var(--ink); color: #fff; border-radius: 20px 6px 20px 20px; }
+[data-look='ai'] .lines p { background: none; border: 2px solid var(--rule); }
+
+/* A voice message: the bars, then what it says. */
+.wave { display: flex; align-items: center; gap: 3px; height: 40px; padding: 0 0.95rem; background: var(--ink); border-radius: 6px 20px 20px 20px; }
+.wave i { width: 4px; border-radius: 4px; background: #fff; transform-origin: center; animation: speak 0.5s var(--ease) 4 alternate; }
+.wave i:nth-child(3n) { animation-delay: 0.12s; }
+.wave i:nth-child(3n + 1) { animation-delay: 0.24s; }
+@keyframes speak { to { transform: scaleY(0.45); } }
+
+/* An email or notes: a page, with a coloured edge. */
+[data-look='email'] .lines, [data-look='notes'] .lines {
+  display: block;
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--rule-strong);
+  border-top: 8px solid var(--field, var(--pink));
+  border-radius: 14px;
+}
+[data-look='email'] .lines p, [data-look='notes'] .lines p { padding: 0; background: none; border-radius: 0; }
+[data-look='notes'] .lines p + p { margin-top: var(--sp-2); }
+
+/* A call: her words, large, and the line still open. */
+.live { margin-left: auto; display: flex; align-items: center; gap: 4px; height: 28px; }
+.live i { width: 5px; height: 100%; border-radius: 5px; background: var(--strong); animation: speak 0.6s var(--ease) 5 alternate; }
+.live i:nth-child(2) { height: 60%; animation-delay: 0.15s; }
+.live i:nth-child(3) { height: 80%; animation-delay: 0.3s; }
+[data-look='call'] .lines p { background: var(--ink); color: #fff; padding: var(--sp-4); border-radius: 20px; font-size: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) { .lines p, .wave i, .live i { animation: none; } }
+@media (max-width: 52rem) {
+  .avatar { width: 40px; height: 40px; }
+  .who { margin-bottom: var(--sp-2); }
+  .lines { gap: 5px; margin-bottom: var(--sp-2); }
+  .lines p, .asked { font-size: 1.0625rem; padding: 0.45rem 0.85rem; line-height: 1.35; }
+  .wave { height: 34px; }
+}
+@media (min-width: 52.01rem) and (max-height: 760px) {
+  .lines p, .asked { font-size: 1.0625rem; padding: 0.4rem 0.85rem; }
+  .wave { height: 32px; }
+}
+@media (max-width: 52rem) and (max-height: 800px) {
+  .wave { height: 22px; }
+  .lines p, .asked { padding-block: 0.3rem; }
+  .who { margin-bottom: 6px; }
+}

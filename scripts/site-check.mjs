@@ -196,7 +196,13 @@ jobs.push(() => guard('print', async () => {
     await pg.waitForTimeout(300);
     for (const media of ['screen', 'print']) {
       await pg.emulateMedia({ media });
-      const over = await pg.evaluate(() => [...document.querySelectorAll('[class*="_body_"]')].filter((x) => x.scrollHeight > x.clientHeight + 1).length);
+      // Cards refit when a typeface arrives or the width changes, so give them
+      // two seconds to settle before calling it a fault.
+      let over = 1;
+      for (let i = 0; over && i < 10; i++) {
+        over = await pg.evaluate(() => [...document.querySelectorAll('[class*="_body_"]')].filter((x) => x.scrollHeight > x.clientHeight + 1).length);
+        if (over) await pg.waitForTimeout(200);
+      }
       if (over) bad('print', `${sc.id}: ${over} cards hold more words than fit (${media})`);
     }
     await pg.emulateMedia({ media: 'screen' });

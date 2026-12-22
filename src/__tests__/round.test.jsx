@@ -63,6 +63,20 @@ describe('the cases', () => {
     }
   });
 
+  it('an answer never looks picked because the pointer is resting on it', () => {
+    for (const [f, cls] of [['src/round/Round.module.css', 'choice'], ['src/player/Player.module.css', 'option']]) {
+      const rule = readFileSync(f, 'utf8').match(new RegExp(`\\.${cls}:hover \\{[^}]*\\}`))[0];
+      expect(rule, f).not.toMatch(/background|[^-]color/);
+    }
+  });
+
+  it('the phone draws every message as what it is', () => {
+    for (const c of all) {
+      expect(['voice', 'call', 'text', 'email', 'ai', 'notes'], c.id).toContain(c.look);
+      expect(c.short, c.id).toBeTruthy();
+    }
+  });
+
   it('works its time out from the content', () => {
     for (const r of sets) {
       expect(roundMinutes(r), r.id).toBeGreaterThanOrEqual(3);

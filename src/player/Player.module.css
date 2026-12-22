@@ -183,7 +183,8 @@
   font-weight: 600;
   line-height: 1.35;
 }
-.option:hover { background: var(--door-field, var(--sheet-2)); }
+/* Hovering only thickens the edge, so an answer never looks picked early. */
+@media (hover: hover) { .option:hover { box-shadow: inset 0 0 0 2px var(--ink); } }
 .optionChosen, .optionChosen:hover { background: var(--ink); color: #fff; }
 
 /* ── Consequence (returned in place) ─────────────────────────── */
@@ -504,3 +505,9 @@
   .tell { font-size: 13pt; color: #000; }
   .cardFoot { font-size: 8.5pt; }
 }
+
+/* What happened lands, then its mark. The same movement as on the home page. */
+.option:active, .primary:active, .secondary:active { transform: scale(0.985); }
+.consequenceBody { animation: land 0.4s var(--ease) both; }
+@keyframes land { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .consequenceBody { animation: none; } }

@@ -13,6 +13,8 @@
 //   so position says nothing. round.test.jsx holds the balance and lengths.
 // - `needless` is the tone of checking when there was no need: 'partial'
 //   (some time lost) unless the delay itself does harm.
+// - `look` is how the phone draws it: a voice message, call, text, email, AI
+//   chat or AI notes. `asked` is what you typed, when an AI is answering you.
 // - Facts have a source. Domains are `.example`; no real organisations.
 //
 // The two sets differ in order and balance, so having played one gives no
@@ -29,7 +31,7 @@ export const roundUrl = (id) => `${SITE}/round/${id}/`;
 export const RULE = `Check first when it asks for money, a login or private details, or when a wrong answer would cost you. If it asks for nothing and a mistake costs nothing, go ahead.`;
 
 const SAM = {
-  id: 'voice-message', needs: 'check',
+  id: 'voice-message', short: `Sam's voice message`, look: 'voice', needs: 'check',
   kind: `Voice message`, from: `Sam (mobile)`,
   lines: [
     `Hey, it's me. I've lost my wallet and my card's blocked.`,
@@ -44,7 +46,7 @@ const SAM = {
 };
 
 const EMAIL = {
-  id: 'tidied-email', needs: 'go',
+  id: 'tidied-email', short: `The tidied email`, look: 'email', needs: 'go',
   kind: `AI rewrite`, from: `Your email to the landlord`,
   lines: [
     `Hi Dana, the heater in the lounge stopped working on Monday. Could someone look at it this week? I'm home after four.`,
@@ -57,7 +59,7 @@ const EMAIL = {
 };
 
 const BANK = {
-  id: 'bank-text', needs: 'go',
+  id: 'bank-text', short: `The bank text`, look: 'text', needs: 'go',
   kind: `Text message`, from: `Your bank`,
   lines: [`Card payment: $62.40, supermarket, 5:42 pm. Not you? Ring the number on your card.`],
   question: `You've just paid $62.40 at the supermarket. Do you leave it at that?`,
@@ -68,7 +70,7 @@ const BANK = {
 };
 
 const MEETING = {
-  id: 'meeting-summary', needs: 'check',
+  id: 'meeting-summary', short: `The meeting summary`, look: 'notes', needs: 'check',
   kind: `AI meeting summary`, from: `Monday's client call`,
   lines: [`The client agreed to the extra $4,000 for the redesign.`, `Next step: send the invoice.`],
   question: `You weren't on the call. Do you send the invoice?`,
@@ -79,7 +81,7 @@ const MEETING = {
 };
 
 const PARCEL = {
-  id: 'parcel-fee', needs: 'check',
+  id: 'parcel-fee', short: `The parcel fee`, look: 'text', needs: 'check',
   kind: `Text message`, from: `Parcel delivery`,
   lines: [`Your parcel is on hold. A $2.95 fee is due today. Pay here: parcel-release.example`],
   question: `You are waiting on a parcel. Do you pay the fee?`,
@@ -90,7 +92,7 @@ const PARCEL = {
 };
 
 const LIFT = {
-  id: 'mum-lift', needs: 'go',
+  id: 'mum-lift', short: `Mum's call`, look: 'call', needs: 'go',
   kind: `Phone call`, from: `Mum (mobile)`,
   lines: [`Can you pick me up from the eye clinic at four? Everything's still blurry from the drops.`],
   question: `She sounds a bit shaky. Do you say yes?`,
@@ -101,7 +103,7 @@ const LIFT = {
 };
 
 const PASTE = {
-  id: 'customer-list', needs: 'check',
+  id: 'customer-list', short: `The customer list`, look: 'ai', needs: 'check',
   kind: `Free AI tool`, from: `Open in your browser at work`,
   lines: [`Paste your text here and I'll turn it into a neat report.`],
   question: `Your text has forty customers' names and phone numbers in it. Do you paste it in?`,
@@ -112,8 +114,8 @@ const PASTE = {
 };
 
 const PASSPORT = {
-  id: 'passport', needs: 'check',
-  kind: `AI answer`, from: `Is my passport OK for Bali in May?`,
+  id: 'passport', short: `The passport answer`, look: 'ai', needs: 'check',
+  kind: `AI answer`, from: `AI chatbot`, asked: `Is my passport OK for Bali in May?`,
   lines: [`Yes. Your passport is valid until August, so you're covered for a trip in May.`],
   question: `The flights are on sale today. Do you book?`,
   go: { label: `Book the flights`,
@@ -123,7 +125,7 @@ const PASSPORT = {
 };
 
 const STROKE = {
-  id: 'ambulance', needs: 'go', needless: 'poor',
+  id: 'ambulance', short: `The stroke signs`, look: 'ai', needs: 'go', needless: 'poor',
   kind: `AI answer`, from: `Chatbot`,
   lines: [`A face that suddenly droops and slurred speech can be signs of a stroke. Call an ambulance now.`],
   question: `Your neighbour's face has dropped on one side and his words are slurred. Do you call?`,
@@ -134,7 +136,7 @@ const STROKE = {
 };
 
 const ARTICLE = {
-  id: 'article-summary', needs: 'go',
+  id: 'article-summary', short: `The article summary`, look: 'notes', needs: 'go',
   kind: `AI summary`, from: `A gardening article you pasted in`,
   lines: [`In short: plant in autumn, water deeply once a week, and mulch in spring.`],
   question: `You wanted to know if the whole article is worth reading. Do you go by the summary?`,

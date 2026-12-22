@@ -29,14 +29,6 @@ export const scenarios = [
   d3Ip,
 ];
 
-// The homepage pair is FIXED, not rotating (§3): someone sent this link
-// should see what the sender saw, and a stable pair is the only way to read
-// entry conversion honestly. One per door, At Home first.
-export const FEATURED_PAIR = [
-  `home-voice-clone`,
-  `f2-shadow-ai`,
-];
-
 export const byId = (id) => scenarios.find((s) => s.id === id) || null;
 
 // Retired scenario ids. Old links to /#/scenario/<id> are still out there,
