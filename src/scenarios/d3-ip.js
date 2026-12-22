@@ -194,7 +194,7 @@ export const scenario = {
       reaction: `A scan that blocks problem code, with five minutes on why it's there, is the fix people don't work around.`,
       description: [
         { when: `n_remediate.a`, text: `The full scan found two more GPL matches. Both were rewritten from scratch, and Legal handled the LGPL one.` },
-        { when: `n_remediate.b`, text: `The full scan found two more GPL matches. Your heavy rewrite didn't settle them, so Legal had them redone.` },
+        { when: `n_remediate.b`, text: `The full scan found two more GPL matches. Your heavy rewrite didn't fix them, so Legal had them redone.` },
         { when: `n_remediate.c`, text: `The full scan found two more GPL matches, both fixed. The LGPL one sat ignored until Legal found it.` },
         `An automatic scan now blocks new ones, and a short briefing explained why.`,
         { when: `n2_flagged.a`, text: `Your prompt helped Legal find two others who asked the same thing.` },

@@ -110,7 +110,7 @@ describe('flags: what makes you pause', () => {
     expect(screen.getByText(start.decision.choices[0].label)).toBeTruthy();
   });
 
-  it('after the choice, separates warning signs from what settles nothing', async () => {
+  it('after the choice, separates warning signs from what doesn\'t help you decide', async () => {
     const { default: Decision } = await import('../player/Decision.jsx');
     const chosen = start.decision.choices[0];
     render(<Decision node={start} path={[]} revealedChoice={chosen} onCommit={() => {}} onAdvance={() => {}} index={1} minDepth={4} />);

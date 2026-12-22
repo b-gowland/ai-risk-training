@@ -129,6 +129,18 @@ describe('times shown to players are worked out from the content', () => {
   });
 });
 
+// Player feedback, 23 Dec 2026: "What settles it?" and "What settles nothing
+// either way" kept coming up and didn't make sense. Say what the check tells you.
+describe('plain wording', () => {
+  it('never says something "settles it" or "settles nothing"', () => {
+    for (const s of scenarios) {
+      expect(JSON.stringify(s), s.id).not.toMatch(/\bsettl(?:e|es|ed|ing) (?:it|this|that|them|nothing|the|whether)\b/i);
+    }
+    expect(readFileSync('src/pages/Cards.jsx', 'utf8')).not.toMatch(/settles it/i);
+    expect(readFileSync('src/round/cases.js', 'utf8')).not.toMatch(/\bsettl/i);
+  });
+});
+
 describe('invented names stay invented', () => {
   const strings = (v) => (typeof v === 'string' ? [v]
     : Array.isArray(v) ? v.flatMap(strings)

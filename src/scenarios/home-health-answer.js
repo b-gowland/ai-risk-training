@@ -72,8 +72,8 @@ export const scenario = {
           { id: `common`, label: `"Commonly used together"`, matters: false },
         ],
         signsHead: `What should make you check`,
-        neutralHead: `What settles nothing either way`,
-        note: `How sure it sounds tells you nothing. It answered the words you typed, and it has never seen your box. The small print and a pharmacist can settle it.`,
+        neutralHead: `What doesn't help you decide`,
+        note: `How sure it sounds tells you nothing. It answered the words you typed, and it has never seen your box. The small print on the box can tell you, and so can a pharmacist.`,
       },
       decision: {
         prompt: `Do you take the cold and flu tablets?`,
@@ -185,7 +185,7 @@ export const scenario = {
     n4_seen: {
       prose: [
         `The GP fits you in at four. She listens to your chest for a long time.`,
-        `It's an early chest infection, the kind that settles with antibiotics when it's caught early, not after a week. You're back on your feet by the next week.`,
+        `It's an early chest infection, the kind that clears up with antibiotics when it's caught early, not after a week. You're back on your feet by the next week.`,
       ],
       decision: {
         prompt: `Next time you're unwell, what do you use the chatbot for?`,
@@ -353,7 +353,7 @@ export const scenario = {
 
   recall: {
     id: `home-health-answer-recall`,
-    prompt: `Your new blood pressure tablets came with a leaflet you didn't read. You ask a chatbot whether they're fine with your morning grapefruit juice, and it says yes. What settles it?`,
+    prompt: `Your new blood pressure tablets came with a leaflet you didn't read. You ask a chatbot whether they're fine with your morning grapefruit juice, and it says yes. How do you make sure?`,
     options: [
       { id: `c`, quality: `poor`, label: `Ask the chatbot again in different words`,
         note: `It's the same chatbot, and it still hasn't seen your prescription. A second wording gets you a second guess.` },

@@ -90,6 +90,7 @@ On top of those:
 - **Consequences show what happened.** The debrief explains why. Don't end a consequence on a lesson.
 - **Dialogue and artefacts are judged on realism.** Lower case, typos and fragments are right in a text message or a log line.
 - **Quotations of law are never reworded.**
+- **No "settles it".** A player found "What settles it?" and "What settles nothing either way" repeated and confusing (23 Dec 2026). Say what the check tells you: "How do you make sure it's him?", "What doesn't help you decide". A test checks for it.
 
 ### 3.4 Endings and takeaways (tells, cards, the last line people remember)
 

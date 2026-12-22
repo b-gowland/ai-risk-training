@@ -41,7 +41,7 @@ export const scenario = {
   // what it is to be someone's child is what makes a screen read as coursework.
   standing: null,
   authority: `You can move money from your phone, make a call, or wait a minute before you act. You cannot see her.`,
-  ending: `You find out who was on the call, what would have settled it in half a minute, and who the scammers might call next.`,
+  ending: `You find out who was on the call, the half-minute check that would have told you, and who the scammers might call next.`,
 
   begin: `Answer it`,
 
@@ -77,7 +77,7 @@ export const scenario = {
       // the call (line numbers from 0, or `source` / `note`), so ticking it
       // highlights that line; every item has one (same feedback, 6 Dec 2026). The reveal splits the
       // warning signs, which are about what is asked, from the details that
-      // settle nothing, which are about how real it feels. Caller ID can be
+      // don't help you decide, which are about how real it feels. Caller ID can be
       // faked and a cloned voice can't be told apart by ear.
       flags: {
         prompt: `Before you answer, tap anything in that call that makes you pause.`,
@@ -90,8 +90,8 @@ export const scenario = {
           { id: `account`, label: `Money to an account she'll text you`, matters: true, at: [7] },
         ],
         signsHead: `The warning signs`,
-        neutralHead: `What settles nothing either way`,
-        note: `The signs are about what you're asked to do. How real it feels can be faked: a scammer can copy a voice, and can make any number show up on your screen. Ringing back on the number you have works either way.`,
+        neutralHead: `What doesn't help you decide`,
+        note: `The signs are about what you're asked to do. How real it feels can be faked: a scammer can copy a voice, and can make any number show up on your screen. Ringing back on the number you have works whether it's her or not.`,
       },
       decision: {
         prompt: `Twenty minutes. What do you do?`,
@@ -117,7 +117,7 @@ export const scenario = {
         `Ruby is right.`,
       ],
       decision: {
-        prompt: `She got it. Does that settle it?`,
+        prompt: `She got it right. Does that mean it's Mum?`,
         choices: [
           { id: `a`, label: `Yes. Only Mum would know that. Send the money.`, quality: `poor`,
             consequence: `You send the eight hundred. Anyone could have known that name: your mum has posted about the dogs for eleven years, and so has your aunt.` },
@@ -410,7 +410,7 @@ export const scenario = {
 
   recall: {
     id: `home-voice-clone-recall`,
-    prompt: `Three months later, a video call from your brother's account. He's on screen, he looks stressed, and he needs you to move money for a bond on a flat before close of business. What settles it?`,
+    prompt: `Three months later, a video call from your brother's account. He's on screen, he looks stressed, and he needs you to move money for a bond on a flat before close of business. How do you make sure it's him?`,
     options: [
       { id: `b`, quality: `good`, label: `Hang up and reach him another way before anything moves`,
         note: `Yes. Same step, different channel. Reach him on a number or app you already had, or through someone who's with him. It doesn't depend on spotting anything.` },

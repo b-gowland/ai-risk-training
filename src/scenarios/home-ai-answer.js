@@ -305,7 +305,7 @@ export const scenario = {
     { id: `c1`, label: `One rule: check insurance, legal and medical details with the real source`, effort: `Low`, owner: `You`, go_live: true,
       context: `The whole failure is treating a confident answer as a checked one. A standing habit for the answers with money or health behind them is the entire fix.` },
     { id: `c2`, label: `Check with the source, not a second AI`, effort: `Low`, owner: `You`, go_live: true,
-      context: `A second assistant can produce the same plausible invention. The insurer, the pharmacist or the document itself settles it.` },
+      context: `A second assistant can produce the same plausible invention. Go to the insurer, the pharmacist or the document itself.` },
   ],
 
   tell: `AI can make up specific facts, like laws, prices and doses, and still sound sure. Check those at the source.`,

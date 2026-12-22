@@ -40,7 +40,7 @@ export const scenario = {
 
   standing: null,
   authority: `You can click, search, look the company up, or scroll past. You can't tell from the video whether Bev ever said any of it.`,
-  ending: `You find out who was behind the ad, what would have settled it in five minutes, and who else in your family saw it.`,
+  ending: `You find out who was behind the ad, the five-minute check that would have told you, and who else in your family saw it.`,
 
   begin: `Read the captions`,
 
@@ -78,8 +78,8 @@ export const scenario = {
           { id: `call`, label: `Leave your number and they'll call you`, matters: true, at: [5, `note`] },
         ],
         signsHead: `The warning signs`,
-        neutralHead: `What settles nothing either way`,
-        note: `The signs are about what's offered and how. How real it looks can be faked: a video of a well-known face can be made with AI. Looking the company up yourself works either way.`,
+        neutralHead: `What doesn't help you decide`,
+        note: `The signs are about what's offered and how. How real it looks can be faked: a video of a well-known face can be made with AI. Looking the company up yourself works whether the video is real or not.`,
       },
       decision: {
         prompt: `What do you do?`,
@@ -358,7 +358,7 @@ export const scenario = {
       { id: `a`, quality: `poor`, label: `Try a small amount, since she's a friend`,
         note: `A small first deposit is exactly how these start, and a friend's name is the new celebrity face.` },
       { id: `c`, quality: `good`, label: `Look the platform up on the register yourself, and ring her on her number`,
-        note: `Yes. The register settles the platform, and a call settles whether it's really her. Neither needs you to judge the link.` },
+        note: `Yes. The register shows whether the platform is licensed, and a call tells you whether it's really her. Neither needs you to judge the link.` },
     ],
   },
 
