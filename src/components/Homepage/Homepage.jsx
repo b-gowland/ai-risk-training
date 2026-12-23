@@ -42,7 +42,7 @@ export default function Homepage({ set = 'a' }) {
             <h1 id="home-title" className={s.headline}>{TITLE}</h1>
             <p className={s.lede}>
               Free practice for AI scams and AI mistakes. Some of these five are traps and some are
-              fine. Pick what you&rsquo;d do and see what happens.
+              fine. Pick what you&rsquo;d do.
             </p>
             <p className={s.facts}>Takes {roundMinutesWords(ROUNDS[set])}. No sign-up.</p>
           </div>

@@ -24,6 +24,14 @@
   .lede { font-size: 1rem; line-height: 1.4; margin-bottom: var(--sp-1); max-width: none; }
   .facts { font-size: 1rem; margin: 0; }
 }
+/* A link opened inside Instagram or Facebook loses the top and bottom of the
+   screen to the app's own bars, so the words make room for the answers. */
+@media (max-width: 52rem) and (max-height: 700px) {
+  .heroIn { gap: var(--sp-2); }
+  .headline { font-size: 1.75rem; margin-bottom: var(--sp-1); }
+  .lede, .facts { line-height: 1.3; }
+  .lede { margin-bottom: 2px; }
+}
 @media (min-width: 52.01rem) and (max-height: 760px) {
   .heroIn { padding-top: 0; }
   .headline { font-size: clamp(2.5rem, 5.4vw, 4.25rem); margin-bottom: var(--sp-4); }
