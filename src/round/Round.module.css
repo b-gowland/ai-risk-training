@@ -118,6 +118,14 @@
 @media (max-width: 52rem) and (max-height: 800px) {
   .screen { min-height: 27.5rem; padding-top: var(--sp-3); }
 }
+/* The same, inside another app's browser (Homepage.module.css). */
+@media (max-width: 52rem) and (max-height: 700px) {
+  .screen { min-height: 25rem; padding-top: var(--sp-2); }
+  .steps { margin-bottom: var(--sp-2); }
+  .question { font-size: 1.1875rem; margin-bottom: 6px; }
+  .choices { gap: 6px; }
+  .choice { min-height: 46px; }
+}
 @media (max-height: 800px) {
   /* Room for the message, what happened and the line to keep, together. */
   .chosen { font-size: 1rem; margin-bottom: 6px; }

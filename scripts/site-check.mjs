@@ -1,7 +1,8 @@
 // site-check.mjs: everything outside the stories, checked in a real browser.
 // route-walk.mjs plays the stories; this covers the rest:
-//   pages    every page at five set-ups (small phone, phone asking for dark mode,
-//            learning-platform frame, laptop, phone at the largest text) plus
+//   pages    every page at seven set-ups (small phone, phone asking for dark mode,
+//            learning-platform frame, laptop, phone at the largest text, and two
+//            phones inside another app's browser) plus
 //            320 px wide, the width a page must reflow to at 400% zoom
 //   first    on the home page, both answers are on the first screen
 //   rounds   both sets of five, played by keyboard, always acting, always
@@ -34,6 +35,9 @@ const SETUPS = [
   { k: 'laptop', w: 1366, h: 700 },
   { k: 'phone-largest-text', w: 390, h: 844, largest: true },
   { k: 'reflow-320', w: 320, h: 640 },
+  // A link opened inside another app loses part of the screen to that app's bars.
+  { k: 'in-app-android', w: 360, h: 640 },
+  { k: 'in-app-iphone', w: 375, h: 620 },
 ];
 const PAGES = {
   home: '#/', 'round-b': '#/round/b', about: '#/about', privacy: '#/privacy', cards: '#/cards',
