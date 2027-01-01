@@ -187,7 +187,7 @@ jobs.push(() => guard('shared', async () => {
     if (size !== '1200x630') bad(tag, `the picture is ${size}`);
   }
   const icon = await ctx.request.get(`${BASE}favicon.svg`);
-  if (!/#ffd84a/.test(await icon.text())) bad('shared', 'the tab icon is not the site mark');
+  if (!/M10 6h12/.test(await icon.text())) bad('shared', 'the tab icon is not the site mark');
   await ctx.close();
 }));
 jobs.push(() => guard('print', async () => {

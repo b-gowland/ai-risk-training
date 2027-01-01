@@ -23,7 +23,7 @@ function Mark() {
   return (
     <svg className={s.mark} width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
       <rect width="32" height="32" rx="8" fill="#2b0a3d" />
-      <path fill="#ffd84a" d="M10 6h12a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5l-6 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z" />
+      <path fill="#fff" d="M10 6h12a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5l-6 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z" />
       <path fill="none" stroke="#2b0a3d" strokeWidth="2.4" strokeLinecap="round" d="M13.2 12.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3.9-1.3 1.7" />
       <circle cx="16" cy="19.6" r="1.5" fill="#2b0a3d" />
     </svg>
