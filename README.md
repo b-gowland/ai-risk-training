@@ -1,6 +1,6 @@
 # ai-risk-training
 
-**Would you act on this?** Free practice for AI scams and AI mistakes. No sign-up.
+**Don't get caught out by AI.** Free practice for AI scams and AI mistakes. No sign-up.
 
 **Live:** https://app.airiskpractice.org/
 

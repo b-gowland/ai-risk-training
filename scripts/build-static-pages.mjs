@@ -68,7 +68,7 @@ const { scenarios } = await server.ssrLoadModule('/src/scenarios/index.js');
 // Times come from the content (src/engine/timing.js), never typed in.
 const { minutesWords, minutesShort, isoDuration, spell } = await server.ssrLoadModule('/src/engine/timing.js');
 const { sceneSvg } = await server.ssrLoadModule('/src/scenes/scenes.js');
-const { ROUNDS, TITLE: ROUND_TITLE, RULE: ROUND_RULE, roundMinutes, roundMinutesWords } = await server.ssrLoadModule('/src/round/cases.js');
+const { OPENING, ROUNDS, TITLE: ROUND_TITLE, RULE: ROUND_RULE, roundMinutes, roundMinutesWords } = await server.ssrLoadModule('/src/round/cases.js');
 await server.close();
 
 const DOOR = { home: 'At home', work: 'At work' };
@@ -163,7 +163,7 @@ function checkLd(where, ld) {
 // are served from this site (public/fonts), not Google Fonts (26 Nov).
 const FONTS = `<link href="/fonts/fonts.css" rel="stylesheet">`;
 
-const OG_ALT = 'AI Risk Practice: Would you act on this? A voice message on a phone, from someone who sounds like your son, asks for $400.';
+const OG_ALT = "AI Risk Practice: Don't get caught out by AI. A voice message on a phone, from someone who sounds like your son, asks for $400.";
 const HEAD = ({ title, description, canonical, jsonLd, image = `${SITE}/og.png`, imageAlt = OG_ALT }) => `<meta charset="UTF-8" />
 ${CSP_META}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -495,8 +495,9 @@ if (!indexHtml.includes('<div id="root"></div>')) {
 }
 
 const fallback = `<div id="root"><main class="wide">
-<h1>${ROUND_TITLE}</h1>
-<p>Free practice for AI scams and AI mistakes. Five messages and AI answers, ${roundMinutesWords(ROUNDS.a)}. Some are traps and some are fine.</p>
+<h1>${OPENING.title}</h1>
+<p>${OPENING.lede}</p>
+<p>Free, ${roundMinutesWords(ROUNDS.a)}, no sign-up.</p>
 <div class="actions"><a class="btn primary" href="/#/round/a">Play the five</a></div>
 <p>Then pick a story. You make the choices, and they change how it ends. Free, no login, nothing to
 install.</p>

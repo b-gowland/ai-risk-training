@@ -1,5 +1,5 @@
 // Home, top to bottom:
-//   1. The phone: what this is, and five quick questions you can start at once.
+//   1. The phone: why you'd want this, and five quick questions you can start at once.
 //   2. The stories: two plain lists, at home and at work.
 //   3. More: the other five quick questions, and printable cards for a group.
 // /round/a and /round/b show the same page with that set on the phone, so a
@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Round from '../../round/Round.jsx';
-import { ROUNDS, TITLE, roundMinutesWords } from '../../round/cases.js';
+import { OPENING, ROUNDS, roundMinutesWords } from '../../round/cases.js';
 import Stories from './Stories.jsx';
 import useField from '../useField.js';
 import s from './Homepage.module.css';
@@ -39,12 +39,9 @@ export default function Homepage({ set = 'a' }) {
       <section className={s.hero} aria-labelledby="home-title">
         <div className={s.heroIn}>
           <div className={s.words}>
-            <h1 id="home-title" className={s.headline}>{TITLE}</h1>
-            <p className={s.lede}>
-              Free practice for AI scams and AI mistakes. Some of these five are traps and some are
-              fine. Pick what you&rsquo;d do.
-            </p>
-            <p className={s.facts}>Takes {roundMinutesWords(ROUNDS[set])}. No sign-up.</p>
+            <h1 id="home-title" className={s.headline}>{OPENING.title}</h1>
+            <p className={s.lede}>{OPENING.lede}</p>
+            <p className={s.facts}>Free, {roundMinutesWords(ROUNDS[set])}, no sign-up.</p>
           </div>
           <Round set={set} onStep={setStep} onList={toStories} />
         </div>

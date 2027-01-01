@@ -52,12 +52,12 @@ p{font-size:31px;line-height:1.32}
 .msg span{background:#f1ecf5;border-radius:6px 20px 20px 20px;padding:9px 14px}
 .foot{display:flex;justify-content:space-between;font-size:27px;font-weight:700}
 </style></head><body>
-<div class="bar"><svg width="44" height="44" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2b0a3d"/><path fill="#ffd84a" d="M10 6h12a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5l-6 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z"/><path fill="none" stroke="#2b0a3d" stroke-width="2.4" stroke-linecap="round" d="M13.2 12.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3.9-1.3 1.7"/><circle cx="16" cy="19.6" r="1.5" fill="#2b0a3d"/></svg>AI Risk Practice</div>
+<div class="bar"><svg width="44" height="44" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2b0a3d"/><path fill="#fff" d="M10 6h12a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-5l-6 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z"/><path fill="none" stroke="#2b0a3d" stroke-width="2.4" stroke-linecap="round" d="M13.2 12.2a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3.9-1.3 1.7"/><circle cx="16" cy="19.6" r="1.5" fill="#2b0a3d"/></svg>AI Risk Practice</div>
 <div class="sheet"><div><h1>${esc(s.title)}</h1><p>${esc(s.hook || s.shelfLine)}</p></div>${s.door ? sceneSvg(s.id, 'class="scene"') : bubble}</div>
 <div class="foot"><span>Free practice, ${esc(s.time ?? minutesWords(s))}</span><span>app.airiskpractice.org</span></div>
 </body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 // The quick round's card, used by /round/a/ and /round/b/.
 const roundCard = {

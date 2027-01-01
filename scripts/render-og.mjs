@@ -11,7 +11,7 @@
 //
 // Needs Playwright with Chromium (not a project dependency: install it
 // with `npx playwright install chromium`, or point PLAYWRIGHT_MODULE at an
-// existing install). Behind a proxy, set HTTPS_PROXY; if the proxy
+// existing install, and PW_CHROMIUM at a browser). Behind a proxy, set HTTPS_PROXY; if the proxy
 // re-signs TLS, also set OG_IGNORE_TLS=1. The script refuses to write the
 // image if the web fonts did not load, rather than saving a fallback-font
 // screenshot over the real one.
@@ -43,9 +43,10 @@ const url = server.resolvedUrls.local[0];
 // Behind a proxy, send only https (the fonts) through it: the preview server
 // is plain http on loopback, which Playwright's own proxy option would route
 // through the proxy too.
-const browser = await chromium.launch(process.env.HTTPS_PROXY
-  ? { args: [`--proxy-server=https=${new URL(process.env.HTTPS_PROXY).host}`] }
-  : {});
+const browser = await chromium.launch({
+  ...(process.env.PW_CHROMIUM && { executablePath: process.env.PW_CHROMIUM }),
+  ...(process.env.HTTPS_PROXY && { args: [`--proxy-server=https=${new URL(process.env.HTTPS_PROXY).host}`] }),
+});
 try {
   const page = await browser.newPage({
     viewport: { width: Math.round(WIDTH * SCALE), height: Math.round(HEIGHT * SCALE) },

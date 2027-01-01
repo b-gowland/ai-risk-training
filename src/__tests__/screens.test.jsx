@@ -370,7 +370,7 @@ describe('homepage index', () => {
   it('exposes the hero heading with natural word boundaries', async () => {
     const Homepage = (await import('../components/Homepage/Homepage.jsx')).default;
     render(<Homepage />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Would you act on this?' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: "Don't get caught out by AI" })).toBeTruthy();
   });
 
   it('shows every scenario without a toggle — the catalogue is not hidden', async () => {

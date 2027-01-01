@@ -27,7 +27,15 @@
 import { WORDS_PER_MINUTE, SECONDS_PER_DECISION, wordCount, spell } from '../engine/timing.js';
 import { SITE } from '../player/reminder.js';
 
+// The five questions by name: in a shared result, a reminder and a link card.
 export const TITLE = `Would you act on this?`;
+
+// The first words on the home page: why you'd want this, then what you get.
+// It mustn't grow into a promise: nobody can be made scam-proof.
+export const OPENING = {
+  title: `Don't get caught out by AI`,
+  lede: `It can fake a voice and get facts wrong. Practise what to check, with five quick questions. Some are traps and some are fine.`,
+};
 
 // The page a link or a reminder opens (scripts/build-static-pages.mjs).
 export const roundUrl = (id) => `${SITE}/round/${id}/`;
