@@ -230,10 +230,10 @@ describe('where the round lives', () => {
     expect(document.body.textContent).toContain(roundMinutesWords(ROUNDS.a));
   });
 
-  it('the first words on the page say what this is and what to do', () => {
+  it('the first words on the page say why it matters, what to do and what it costs', () => {
     render(<MemoryRouter><Homepage /></MemoryRouter>);
     const words = screen.getByRole('heading', { level: 1 }).parentElement.textContent;
-    for (const w of ['Free practice', 'AI scams', 'AI mistakes', 'Pick what you', 'No sign-up']) expect(words).toContain(w);
+    for (const w of ['caught out by AI', 'fake a voice', 'facts wrong', 'Practise what to check', 'five quick questions', 'Some are traps and some are fine', 'Free', 'no sign-up']) expect(words).toContain(w);
   });
 
   it('from the home page, the result leads to the story list', () => {
